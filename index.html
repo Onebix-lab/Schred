@@ -2,16 +2,19 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
     <title>Système de Rang Élite Natty</title>
-    
+
     <!-- CDNs -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
 </head>
 <body>
 
@@ -37,6 +40,15 @@
                     <button class="btn-auth" onclick="login()" data-i18n="login">Connexion</button>
                     <button class="btn-auth" onclick="register()" data-i18n="register">Inscription</button>
                 </div>
+                <button class="btn-google" onclick="quickGoogleLogin()">
+                    <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true">
+                        <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.4 6.1 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z"/>
+                        <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 15.9 18.9 13 24 13c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.4 6.1 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+                        <path fill="#4CAF50" d="M24 44c5.4 0 10.2-2 13.9-5.2l-6.4-5.4C29.4 35 26.8 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.6 39.6 16.2 44 24 44z"/>
+                        <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4 5.4l6.4 5.4C41.8 35.6 44 30.2 44 24c0-1.3-.1-2.7-.4-3.5z"/>
+                    </svg>
+                    <span data-i18n="google_login">Connexion rapide avec Google</span>
+                </button>
             </div>
             <div id="userInfo" style="display: none;" class="user-info">
                 <span id="userEmailDisplay"></span>
@@ -54,24 +66,73 @@
             </select>
         </div>
 
+        <!-- Thème d'accent (base Noir & Blanc) -->
+        <div class="sidebar-group">
+            <label data-i18n="theme_label">🎨 Thème d'accent :</label>
+            <div class="theme-swatches">
+                <button class="theme-swatch" data-theme="blue" style="--sw1:#00d9ff;--sw2:#00ffaa;" onclick="applyTheme('blue')" title="Bleu"></button>
+                <button class="theme-swatch" data-theme="purple" style="--sw1:#b76bff;--sw2:#7a2ee6;" onclick="applyTheme('purple')" title="Violet"></button>
+                <button class="theme-swatch" data-theme="orange" style="--sw1:#ff9a3c;--sw2:#ff5f1f;" onclick="applyTheme('orange')" title="Orange"></button>
+                <button class="theme-swatch" data-theme="green" style="--sw1:#39ff88;--sw2:#0ad66b;" onclick="applyTheme('green')" title="Vert"></button>
+                <button class="theme-swatch" data-theme="red" style="--sw1:#ff4d6d;--sw2:#c9184a;" onclick="applyTheme('red')" title="Rouge"></button>
+            </div>
+            <div class="color-wheel-row">
+                <div class="color-wheel" id="colorWheel" onclick="pickWheelColor(event)" title="Choisir une teinte personnalisée"></div>
+                <span class="color-wheel-label" data-i18n="theme_custom_label">Personnalisé</span>
+            </div>
+        </div>
+
         <!-- Navigation -->
         <div class="sidebar-group">
             <label for="tabSelect" data-i18n="nav_label">📌 Navigation :</label>
             <select id="tabSelect" onchange="switchTabFromSelect(this.value)">
-                <option value="evalTab" data-i18n="tab_eval">⚡ Évaluation Élite Natty</option>
+                <option value="homeTab" data-i18n="tab_home">🏠 Accueil</option>
+                <option value="evalTab" data-i18n="tab_eval">⚡ Évaluation</option>
                 <option value="profileTab" data-i18n="tab_profile">👤 Profil & Suivi</option>
+                <option value="nutritionTab" data-i18n="tab_nutrition">🍎 Nutrition & Pas</option>
+                <option value="routineTab" data-i18n="tab_routine">📋 Routine</option>
+                <option value="communityTab" data-i18n="tab_community">🤝 Communauté</option>
             </select>
         </div>
     </aside>
 
     <!-- Contenu Principal -->
     <main class="main-content" id="mainContent">
-        <div id="evalTab" class="tab-content active">
+
+        <!-- ONGLET ACCUEIL -->
+        <div id="homeTab" class="tab-content active">
+            <div class="container">
+                <div class="panel">
+                    <h2 data-i18n="home_tips_title">💡 Conseil du Coach</h2>
+                    <div class="tip-carousel">
+                        <button class="tip-nav-btn" onclick="prevTip()">‹</button>
+                        <p id="tipText" class="tip-text"></p>
+                        <button class="tip-nav-btn" onclick="nextTip()">›</button>
+                    </div>
+
+                    <h3 class="category-title" data-i18n="home_todo_title">✅ Tâches du Jour</h3>
+                    <div class="todo-widget">
+                        <div class="todo-input-row">
+                            <input type="text" id="todoInput" data-i18n-placeholder="todo_placeholder" placeholder="Ajouter une tâche..." onkeydown="if(event.key==='Enter') addTodo()">
+                            <button class="action-btn small" onclick="addTodo()" data-i18n="todo_add">Ajouter</button>
+                        </div>
+                        <ul id="todoList" class="todo-list"></ul>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2 data-i18n="home_changelog_title">🆕 Nouveautés</h2>
+                    <div id="changelogList" class="changelog-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ONGLET ÉVALUATION -->
+        <div id="evalTab" class="tab-content">
             <div class="container">
                 <div class="panel">
                     <h2 data-i18n="title_epreuves">Épreuves Physiques (Standard Élite)</h2>
-                    
-                    <!-- Filtres -->
+
                     <div class="filter-container grid-3">
                         <div class="input-group">
                             <label data-i18n="filter_skill">🎯 Compétence</label>
@@ -98,25 +159,23 @@
                         </div>
                         <div class="input-group">
                             <label data-i18n="filter_search">🔍 Recherche</label>
-                            <input type="text" id="search-exo" placeholder="ex: Bench, Sprint..." oninput="filterExercises()">
+                            <input type="text" id="search-exo" placeholder="ex: bar, sprnt..." oninput="filterExercises()">
                         </div>
                     </div>
 
-                    <!-- Exercice sélectionné -->
                     <div class="exo-row">
                         <div class="input-group">
                             <label><span data-i18n="select_exo">Épreuve</span> (<span id="exo-count">0</span> disponibles)</label>
                             <select id="exo-select" onchange="setupExoFields()">
                             </select>
                         </div>
-                        
+
                         <div class="grid-3" id="dynamic-inputs">
                             <div class="input-group"><label id="label-val1">Objectif</label><input type="number" id="val1" placeholder="ex: 100"></div>
                             <div class="input-group"><label id="label-val2">Réalisé</label><input type="number" id="val2" placeholder="ex: 80"></div>
                             <div class="input-group"><label id="label-val3">Répétitions</label><input type="number" id="val3" value="1"></div>
                         </div>
 
-                        <!-- Barre de progression propre à l'exercice -->
                         <div class="exo-progress-wrapper">
                             <div class="exo-progress-label">
                                 <span>Progression de l'épreuve :</span>
@@ -135,7 +194,7 @@
 
                 <div class="panel">
                     <h2 data-i18n="title_rank">Rang & Compétences</h2>
-                    
+
                     <div class="chart-container radar-hud">
                         <canvas id="radarChart"></canvas>
                     </div>
@@ -164,10 +223,121 @@
             </div>
         </div>
 
+        <!-- ONGLET PROFIL -->
         <div id="profileTab" class="tab-content">
-            <div class="panel">
-                <h2 data-i18n="tab_profile">Profil & Suivi</h2>
-                <div class="input-group"><label>Nom / Pseudo</label><input type="text" id="nom" value="Athlète #1"></div>
+            <div class="container">
+                <div class="panel">
+                    <h2 data-i18n="tab_profile">Profil & Suivi</h2>
+                    <div class="input-group"><label>Nom / Pseudo</label><input type="text" id="nom" value="Athlète #1"></div>
+                </div>
+                <div class="panel">
+                    <h2 data-i18n="report_muscle_pentagon">Pentagone Musculaire du Mois</h2>
+                    <p class="panel-subtext">Répartition des groupes musculaires travaillés ce mois-ci, calculée à partir de vos séances enregistrées dans l'onglet Routine.</p>
+                    <div class="chart-container radar-hud">
+                        <canvas id="muscleRadarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ONGLET NUTRITION & PAS -->
+        <div id="nutritionTab" class="tab-content">
+            <div class="container">
+                <div class="panel">
+                    <h2 data-i18n="nutrition_title">Suivi d'Activité</h2>
+
+                    <h3 class="category-title" data-i18n="steps_title">🚶 Pas Quotidiens (Objectif 10 000)</h3>
+                    <div class="steps-widget">
+                        <div class="steps-count"><span id="stepsToday">0</span> <small>pas</small></div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="stepsGoalBar" style="width:0%;"></div>
+                        </div>
+                        <div class="steps-pct-row"><span id="stepsPct">0%</span> de l'objectif</div>
+                        <div class="steps-input-row">
+                            <input type="number" id="stepsInput" data-i18n-placeholder="steps_input_placeholder" placeholder="Ajouter des pas...">
+                            <button class="action-btn small" onclick="addSteps()" data-i18n="steps_add_btn">Ajouter</button>
+                        </div>
+                    </div>
+
+                    <h3 class="category-title" data-i18n="health_sync_title">🔗 Synchronisation Santé</h3>
+                    <p class="panel-subtext" data-i18n="health_connect_note">Connectez une application de santé externe pour importer vos données automatiquement.</p>
+                    <div class="health-sync-buttons">
+                        <button class="action-btn small" onclick="connectHealthApp('Samsung Health')">Samsung Health</button>
+                        <button class="action-btn small" onclick="connectHealthApp('Apple Health')">Apple Health</button>
+                    </div>
+                    <div id="healthSyncStatus" class="health-sync-status"></div>
+                </div>
+
+                <div class="panel">
+                    <h2 data-i18n="map_title">🗺️ Carte de Suivi</h2>
+                    <div id="stepsMap" class="steps-map"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ONGLET ROUTINE -->
+        <div id="routineTab" class="tab-content">
+            <div class="container">
+                <div class="panel">
+                    <h2 data-i18n="routine_title">Créer une Routine</h2>
+                    <div class="input-group">
+                        <input type="text" id="routineNameInput" data-i18n-placeholder="routine_name_placeholder" placeholder="Nom de la routine (ex: Push Day)">
+                    </div>
+                    <div class="input-group">
+                        <select id="routineExoSelect"></select>
+                    </div>
+                    <button class="action-btn small" onclick="addExoToDraft()" data-i18n="routine_add_exo">➕ Ajouter à la routine</button>
+                    <ul id="routineDraftList" class="routine-draft-list"></ul>
+                    <button class="action-btn save-exo-btn" onclick="saveRoutine()" data-i18n="routine_save_btn">💾 Enregistrer la Routine</button>
+
+                    <h3 class="category-title" data-i18n="routine_list_title">Mes Routines</h3>
+                    <div id="routinesList" class="routines-list"></div>
+
+                    <div id="sessionPanel" class="session-panel" style="display:none;">
+                        <h3 data-i18n="session_title">🔴 Séance en cours <span id="sessionRoutineName"></span> — <span id="sessionTimer">00:00</span></h3>
+                        <div class="grid-3">
+                            <div class="input-group"><label>Exercice</label><select id="sessionExoSelect"></select></div>
+                            <div class="input-group"><label>Poids (kg)</label><input type="number" id="sessionWeight" placeholder="ex: 60"></div>
+                            <div class="input-group"><label>Répétitions</label><input type="number" id="sessionReps" placeholder="ex: 10"></div>
+                        </div>
+                        <button class="action-btn small" onclick="logSet()" data-i18n="session_log_set">➕ Enregistrer la Série</button>
+                        <ul id="sessionSetsList" class="session-sets-list"></ul>
+                        <p class="panel-subtext">Séries enregistrées : <b id="sessionSetCount">0</b></p>
+                        <button class="action-btn danger" onclick="endSession()" data-i18n="session_end_btn">⏹️ Terminer la Séance</button>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2 data-i18n="report_title">📊 Bilan du Mois</h2>
+                    <div class="report-stats-grid">
+                        <div class="report-stat"><span data-i18n="report_duration_label">Durée totale</span><b id="reportDuration">0min</b></div>
+                        <div class="report-stat"><span data-i18n="report_volume_label">Charge totale soulevée</span><b id="reportVolume">0 kg</b></div>
+                        <div class="report-stat"><span data-i18n="report_sets_label">Séries totales</span><b id="reportSetsTotal">0</b></div>
+                    </div>
+                    <h3 class="category-title" data-i18n="report_dist_label">Répartition par groupe musculaire</h3>
+                    <div id="reportBodyDist" class="report-dist"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ONGLET COMMUNAUTÉ -->
+        <div id="communityTab" class="tab-content">
+            <div class="container">
+                <div class="panel">
+                    <h2 data-i18n="community_title">Communauté</h2>
+                    <p class="panel-subtext" data-i18n="community_note">🧪 Démo locale : ces profils sont fictifs et stockés uniquement sur cet appareil (pas de serveur social réel).</p>
+                    <label class="public-toggle-row">
+                        <input type="checkbox" id="publicProfileToggle" checked onchange="togglePublicProfile()">
+                        <span data-i18n="public_profile_label">Rendre mon profil public</span>
+                    </label>
+                    <p class="panel-subtext"><span data-i18n="following_label">Suivi(e)s :</span> <b id="followingCount">0</b></p>
+                </div>
+                <div class="panel">
+                    <div class="input-group">
+                        <input type="text" id="communitySearchInput" data-i18n-placeholder="community_search_placeholder" placeholder="🔍 Rechercher des athlètes par nom..." oninput="searchCommunity()">
+                    </div>
+                    <div id="communityList" class="community-list"></div>
+                </div>
             </div>
         </div>
     </main>
