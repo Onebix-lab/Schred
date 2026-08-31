@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Système de Rang Élite Natty</title>
+    
+    <!-- CDNs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <button class="sidebar-toggle-btn" onclick="toggleSidebar()">☰ Menu</button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="avatar-container">
+                <img id="avatarPreview" src="https://via.placeholder.com/100" alt="PP Athlète">
+                <input type="file" id="avatarInput" accept="image/*" onchange="uploadAvatar(event)" style="display: none;">
+                <button class="btn-avatar-upload" onclick="document.getElementById('avatarInput').click()" data-i18n="change_pp">📷 Changer PP</button>
+            </div>
+        </div>
+
+        <!-- Authentification -->
+        <div class="auth-section">
+            <div id="authStatus" class="auth-status">☁️ Mode hors-ligne (Stockage Local)</div>
+            <div id="authForm" class="auth-form">
+                <input type="email" id="authEmail" placeholder="Email">
+                <input type="password" id="authPassword" placeholder="Mot de passe">
+                <div class="auth-buttons-grid">
+                    <button class="btn-auth" onclick="login()" data-i18n="login">Connexion</button>
+                    <button class="btn-auth" onclick="register()" data-i18n="register">Inscription</button>
+                </div>
+            </div>
+            <div id="userInfo" style="display: none;" class="user-info">
+                <span id="userEmailDisplay"></span>
+                <button class="btn-auth" onclick="logout()" data-i18n="logout">Déconnexion</button>
+            </div>
+        </div>
+
+        <!-- Langue -->
+        <div class="sidebar-group">
+            <label for="langSelect" data-i18n="lang_label">🌍 Langue / Language :</label>
+            <select id="langSelect" onchange="changeLanguage(this.value)">
+                <option value="fr">Français</option>
+                <option value="en">English</option>
+                <option value="es">Español</option>
+            </select>
+        </div>
+
+        <!-- Navigation -->
+        <div class="sidebar-group">
+            <label for="tabSelect" data-i18n="nav_label">📌 Navigation :</label>
+            <select id="tabSelect" onchange="switchTabFromSelect(this.value)">
+                <option value="evalTab" data-i18n="tab_eval">⚡ Évaluation Élite Natty</option>
+                <option value="profileTab" data-i18n="tab_profile">👤 Profil & Suivi</option>
+            </select>
+        </div>
+    </aside>
+
+    <!-- Contenu Principal -->
+    <main class="main-content" id="mainContent">
+        <div id="evalTab" class="tab-content active">
+            <div class="container">
+                <div class="panel">
+                    <h2 data-i18n="title_epreuves">Épreuves Physiques (Standard Élite)</h2>
+                    
+                    <!-- Filtres -->
+                    <div class="filter-container grid-3">
+                        <div class="input-group">
+                            <label data-i18n="filter_skill">🎯 Compétence</label>
+                            <select id="skill-filter" onchange="filterExercises()">
+                                <option value="force">🏋️ Force (100 exos)</option>
+                                <option value="maitrise">🎯 Maîtrise (20 exos)</option>
+                                <option value="vitesse">⚡ Vitesse (20 exos)</option>
+                                <option value="endurance">🫀 Endurance (20 exos)</option>
+                                <option value="explosion">💥 Explosion (20 exos)</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label data-i18n="filter_body">💪 Zone Ciblée</label>
+                            <select id="body-filter" onchange="filterExercises()">
+                                <option value="all">Tous les muscles</option>
+                                <option value="pectoraux">Pectoraux</option>
+                                <option value="dos">Dos</option>
+                                <option value="jambes">Jambes / Fessiers</option>
+                                <option value="epaules">Épaules</option>
+                                <option value="bras">Bras</option>
+                                <option value="core">Core / Abs</option>
+                                <option value="fullbody">Fullbody</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label data-i18n="filter_search">🔍 Recherche</label>
+                            <input type="text" id="search-exo" placeholder="ex: Bench, Sprint..." oninput="filterExercises()">
+                        </div>
+                    </div>
+
+                    <!-- Exercice sélectionné -->
+                    <div class="exo-row">
+                        <div class="input-group">
+                            <label><span data-i18n="select_exo">Épreuve</span> (<span id="exo-count">0</span> disponibles)</label>
+                            <select id="exo-select" onchange="setupExoFields()">
+                            </select>
+                        </div>
+                        
+                        <div class="grid-3" id="dynamic-inputs">
+                            <div class="input-group"><label id="label-val1">Objectif</label><input type="number" id="val1" placeholder="ex: 100"></div>
+                            <div class="input-group"><label id="label-val2">Réalisé</label><input type="number" id="val2" placeholder="ex: 80"></div>
+                            <div class="input-group"><label id="label-val3">Répétitions</label><input type="number" id="val3" value="1"></div>
+                        </div>
+
+                        <!-- Barre de progression propre à l'exercice -->
+                        <div class="exo-progress-wrapper">
+                            <div class="exo-progress-label">
+                                <span>Progression de l'épreuve :</span>
+                                <b id="exo-score-val">0 / 100</b>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="exoProgressBar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+
+                        <button class="action-btn save-exo-btn" onclick="sauvegarderPerfExo()" data-i18n="btn_save_perf">💾 Enregistrer la Performance</button>
+                    </div>
+
+                    <button class="action-btn" onclick="analyserProfilGlobal()" data-i18n="btn_calc">🔄 Recalculer le Rang Élite Global</button>
+                </div>
+
+                <div class="panel">
+                    <h2 data-i18n="title_rank">Rang & Compétences</h2>
+                    
+                    <div class="chart-container radar-hud">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+
+                    <div class="rank-container">
+                        <div class="rank-title"><span data-i18n="current_rank">Rang Actuel :</span> <span id="currentRankDisplay">E-</span></div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="rankProgressBar"></div>
+                        </div>
+                        <div class="rank-next"><span data-i18n="next_rank">Prochain Rang :</span> <span id="nextRankDisplay">E</span></div>
+                    </div>
+
+                    <h3 class="category-title" data-i18n="title_scores">Moyenne des Compétences</h3>
+                    <div class="skills-circles-grid">
+                        <div class="skill-circle-item"><canvas id="chartMaitrise"></canvas><span>Maîtrise: <b id="valMaitrise">0%</b></span></div>
+                        <div class="skill-circle-item"><canvas id="chartForce"></canvas><span>Force: <b id="valForce">0%</b></span></div>
+                        <div class="skill-circle-item"><canvas id="chartVitesse"></canvas><span>Vitesse: <b id="valVitesse">0%</b></span></div>
+                        <div class="skill-circle-item"><canvas id="chartEndurance"></canvas><span>Endurance: <b id="valEndurance">0%</b></span></div>
+                        <div class="skill-circle-item"><canvas id="chartExplosion"></canvas><span>Explosion: <b id="valExplosion">0%</b></span></div>
+                    </div>
+
+                    <div class="doctor-badge">
+                        🩺 <strong>Objectif Médecin :</strong> Visez le <strong>Rang S (≥85/100)</strong> ou <strong>S+ (≥90/100)</strong>.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="profileTab" class="tab-content">
+            <div class="panel">
+                <h2 data-i18n="tab_profile">Profil & Suivi</h2>
+                <div class="input-group"><label>Nom / Pseudo</label><input type="text" id="nom" value="Athlète #1"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
