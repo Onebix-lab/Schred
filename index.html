@@ -2,11 +2,14 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Système de Rang Élite Natty</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#00d9ff">
 
     <!-- CDNs -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
@@ -14,7 +17,6 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <link rel="stylesheet" href="style.css">
-    <link rel="manifest" href="manifest.json">
 </head>
 <body>
 
@@ -49,6 +51,7 @@
                     </svg>
                     <span data-i18n="google_login">Connexion rapide avec Google</span>
                 </button>
+                <div id="authError" class="auth-error"></div>
             </div>
             <div id="userInfo" style="display: none;" class="user-info">
                 <span id="userEmailDisplay"></span>
@@ -66,11 +69,11 @@
             </select>
         </div>
 
-        <!-- Thème d'accent (base Noir & Blanc) -->
+        <!-- Thème d'accent -->
         <div class="sidebar-group">
             <label data-i18n="theme_label">🎨 Thème d'accent :</label>
             <div class="theme-swatches">
-                <button class="theme-swatch" data-theme="blue" style="--sw1:#00d9ff;--sw2:#00ffaa;" onclick="applyTheme('blue')" title="Bleu"></button>
+                <button class="theme-swatch active" data-theme="blue" style="--sw1:#00d9ff;--sw2:#00ffaa;" onclick="applyTheme('blue')" title="Bleu"></button>
                 <button class="theme-swatch" data-theme="purple" style="--sw1:#b76bff;--sw2:#7a2ee6;" onclick="applyTheme('purple')" title="Violet"></button>
                 <button class="theme-swatch" data-theme="orange" style="--sw1:#ff9a3c;--sw2:#ff5f1f;" onclick="applyTheme('orange')" title="Orange"></button>
                 <button class="theme-swatch" data-theme="green" style="--sw1:#39ff88;--sw2:#0ad66b;" onclick="applyTheme('green')" title="Vert"></button>
@@ -89,18 +92,18 @@
                 <option value="homeTab" data-i18n="tab_home">🏠 Accueil</option>
                 <option value="evalTab" data-i18n="tab_eval">⚡ Évaluation</option>
                 <option value="profileTab" data-i18n="tab_profile">👤 Profil & Suivi</option>
-                <option value="nutritionTab" data-i18n="tab_nutrition">🍎 Nutrition & Pas</option>
+                <option value="nutritionTab" data-i18n="tab_nutrition">🍎 Nutrition & Énergie</option>
                 <option value="routineTab" data-i18n="tab_routine">📋 Routine</option>
+                <option value="groupTab" data-i18n="tab_groups">👥 Groupes</option>
                 <option value="communityTab" data-i18n="tab_community">🤝 Communauté</option>
+                <option value="leaderboardTab" data-i18n="tab_leaderboard">🏆 Classement En Ligne</option>
             </select>
         </div>
     </aside>
 
     <!-- Contenu Principal -->
     <main class="main-content" id="mainContent">
-
-        <!-- ONGLET ACCUEIL -->
-        <div id="homeTab" class="tab-content active">
+        <div id="homeTab" class="tab-content">
             <div class="container">
                 <div class="panel">
                     <h2 data-i18n="home_tips_title">💡 Conseil du Coach</h2>
@@ -127,12 +130,12 @@
             </div>
         </div>
 
-        <!-- ONGLET ÉVALUATION -->
-        <div id="evalTab" class="tab-content">
+        <div id="evalTab" class="tab-content active">
             <div class="container">
                 <div class="panel">
                     <h2 data-i18n="title_epreuves">Épreuves Physiques (Standard Élite)</h2>
-
+                    
+                    <!-- Filtres -->
                     <div class="filter-container grid-3">
                         <div class="input-group">
                             <label data-i18n="filter_skill">🎯 Compétence</label>
@@ -159,23 +162,25 @@
                         </div>
                         <div class="input-group">
                             <label data-i18n="filter_search">🔍 Recherche</label>
-                            <input type="text" id="search-exo" placeholder="ex: bar, sprnt..." oninput="filterExercises()">
+                            <input type="text" id="search-exo" placeholder="ex: Bench, Sprint..." oninput="filterExercises()">
                         </div>
                     </div>
 
+                    <!-- Exercice sélectionné -->
                     <div class="exo-row">
                         <div class="input-group">
                             <label><span data-i18n="select_exo">Épreuve</span> (<span id="exo-count">0</span> disponibles)</label>
                             <select id="exo-select" onchange="setupExoFields()">
                             </select>
                         </div>
-
+                        
                         <div class="grid-3" id="dynamic-inputs">
                             <div class="input-group"><label id="label-val1">Objectif</label><input type="number" id="val1" placeholder="ex: 100"></div>
                             <div class="input-group"><label id="label-val2">Réalisé</label><input type="number" id="val2" placeholder="ex: 80"></div>
                             <div class="input-group"><label id="label-val3">Répétitions</label><input type="number" id="val3" value="1"></div>
                         </div>
 
+                        <!-- Barre de progression propre à l'exercice -->
                         <div class="exo-progress-wrapper">
                             <div class="exo-progress-label">
                                 <span>Progression de l'épreuve :</span>
@@ -196,7 +201,14 @@
                     <h2 data-i18n="title_rank">Rang & Compétences</h2>
 
                     <div class="chart-container radar-hud">
+                        <span class="hud-corner tl"></span>
+                        <span class="hud-corner tr"></span>
+                        <span class="hud-corner bl"></span>
+                        <span class="hud-corner br"></span>
                         <canvas id="radarChart"></canvas>
+                        <div class="rank-overlay" id="rankDisplay">
+                            <span class="rank-overlay-value">?</span>
+                        </div>
                     </div>
 
                     <div class="rank-container">
@@ -223,123 +235,597 @@
             </div>
         </div>
 
-        <!-- ONGLET PROFIL -->
-        <div id="profileTab" class="tab-content">
-            <div class="container">
-                <div class="panel">
-                    <h2 data-i18n="tab_profile">Profil & Suivi</h2>
-                    <div class="input-group"><label>Nom / Pseudo</label><input type="text" id="nom" value="Athlète #1"></div>
+<div id="profileTab" class="tab-content">
+    <div class="container">
+        <div class="panel">
+            <h2>Information Athlète</h2>
+            
+            <div class="input-group">
+                <label>Nom / Pseudo</label>
+                <input type="text" id="nom" value="Athlète #1">
+            </div>
+
+            <div class="grid-2">
+                <div class="input-group">
+                    <label>Âge</label>
+                    <input type="number" id="age" value="20" onchange="synchroniserProfilActuel()">
                 </div>
-                <div class="panel">
-                    <h2 data-i18n="report_muscle_pentagon">Pentagone Musculaire du Mois</h2>
-                    <p class="panel-subtext">Répartition des groupes musculaires travaillés ce mois-ci, calculée à partir de vos séances enregistrées dans l'onglet Routine.</p>
-                    <div class="chart-container radar-hud">
-                        <canvas id="muscleRadarChart"></canvas>
-                    </div>
+                <div class="input-group">
+                    <label>Taille (cm)</label>
+                    <input type="number" id="taille" value="175" onchange="calculerIMC()">
+                </div>
+            </div>
+
+            <div class="grid-2" style="margin-top: 10px;">
+                <div class="input-group">
+                    <label>Genre</label>
+                    <select id="genreAthlete" onchange="synchroniserProfilActuel()">
+                        <option value="Masculin">Masculin</option>
+                        <option value="Féminin">Féminin</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Tranche d'Âge</label>
+                    <select id="trancheAgeAthlete" onchange="synchroniserProfilActuel()">
+                        <option value="16-18">16-18 ans</option>
+                        <option value="19-21" selected>19-21 ans</option>
+                        <option value="22-24">22-24 ans</option>
+                        <option value="25+">25 ans et +</option>
+                    </select>
+                </div>
+            </div>
+
+            <h3 class="category-title">📅 Enregistrer une pesée</h3>
+            <div class="grid-2">
+                <div class="input-group">
+                    <label>Date de la pesée</label>
+                    <input type="date" id="datePesee">
+                </div>
+                <div class="input-group">
+                    <label>Poids (kg)</label>
+                    <input type="number" step="0.1" id="poids" value="75" onchange="calculerIMC()">
+                </div>
+            </div>
+
+            <button class="action-btn" onclick="enregistrerPesee()">Ajouter à l'historique</button>
+
+            <h3 class="category-title" style="margin-top: 25px;">📋 Historique des pesées</h3>
+            <div class="history-table-wrapper">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Poids</th>
+                            <th>IMC</th>
+                            <th style="text-align: center;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyPesee"></tbody>
+                </table>
+            </div>
+
+            <h3 class="category-title" style="margin-top: 25px;">🎯 Objectif de Poids</h3>
+            <div class="exo-row">
+                <div class="input-group">
+                    <label>Poids Objectif (kg)</label>
+                    <input type="number" step="0.1" id="poidsObjectif" placeholder="ex : 70" oninput="calculerProgressionPoids()">
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="poidsGoal-progress-fill"></div>
+                </div>
+                <div style="text-align: center; margin-top: 10px; font-size: 1.4rem; font-weight: 900; color: var(--neon-green);" id="poidsGoalPct">--%</div>
+                <p style="font-size: 0.85rem; color: #8ab4f8; text-align: center; margin-top: 5px;" id="poidsGoalSummary">Renseignez un poids objectif pour suivre votre progression.</p>
+            </div>
+
+            <h2 style="margin-top: 30px;">Statistiques Rapides</h2>
+            <div class="grid-2">
+                <div class="stat-card">
+                    <div class="stat-label">IMC Actuel</div>
+                    <div class="stat-value" id="imcValue">24.5</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Meilleur Rang</div>
+                    <div class="stat-value" id="bestRank">--</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Point Fort</div>
+                    <div class="stat-value" id="topStat" style="font-size: 1.1rem;">--</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">À Travailler</div>
+                    <div class="stat-value" id="weakStat" style="font-size: 1.1rem; color: #ff5555;">--</div>
                 </div>
             </div>
         </div>
 
-        <!-- ONGLET NUTRITION & PAS -->
-        <div id="nutritionTab" class="tab-content">
-            <div class="container">
-                <div class="panel">
-                    <h2 data-i18n="nutrition_title">Suivi d'Activité</h2>
+        <div>
+            <div class="panel">
+                <h2>Évolution Poids & IMC</h2>
+                <div style="width: 100%; height: 230px;">
+                    <canvas id="weightChart"></canvas>
+                </div>
+            </div>
 
-                    <h3 class="category-title" data-i18n="steps_title">🚶 Pas Quotidiens (Objectif 10 000)</h3>
-                    <div class="steps-widget">
-                        <div class="steps-count"><span id="stepsToday">0</span> <small>pas</small></div>
-                        <div class="progress-bar-bg">
-                            <div class="progress-bar-fill" id="stepsGoalBar" style="width:0%;"></div>
+            <div class="panel">
+                <h2>Évolution Physique</h2>
+                <div class="grid-2">
+                    <div>
+                        <label>Photo "Avant"</label>
+                        <div class="photo-box" id="boxBefore">
+                            <span style="color: #8ab4f8; font-size: 0.8rem;">Cliquez pour ajouter</span>
                         </div>
-                        <div class="steps-pct-row"><span id="stepsPct">0%</span> de l'objectif</div>
-                        <div class="steps-input-row">
-                            <input type="number" id="stepsInput" data-i18n-placeholder="steps_input_placeholder" placeholder="Ajouter des pas...">
-                            <button class="action-btn small" onclick="addSteps()" data-i18n="steps_add_btn">Ajouter</button>
+                        <input type="file" id="inputBefore" accept="image/*" style="display: none;" onchange="chargerImage(event, 'boxBefore')">
+                    </div>
+                    <div>
+                        <label>Photo "Après"</label>
+                        <div class="photo-box" id="boxAfter">
+                            <span style="color: #8ab4f8; font-size: 0.8rem;">Cliquez pour ajouter</span>
                         </div>
+                        <input type="file" id="inputAfter" accept="image/*" style="display: none;" onchange="chargerImage(event, 'boxAfter')">
                     </div>
-
-                    <h3 class="category-title" data-i18n="health_sync_title">🔗 Synchronisation Santé</h3>
-                    <p class="panel-subtext" data-i18n="health_connect_note">Connectez une application de santé externe pour importer vos données automatiquement.</p>
-                    <div class="health-sync-buttons">
-                        <button class="action-btn small" onclick="connectHealthApp('Samsung Health')">Samsung Health</button>
-                        <button class="action-btn small" onclick="connectHealthApp('Apple Health')">Apple Health</button>
-                    </div>
-                    <div id="healthSyncStatus" class="health-sync-status"></div>
                 </div>
+            </div>
 
-                <div class="panel">
-                    <h2 data-i18n="map_title">🗺️ Carte de Suivi</h2>
-                    <div id="stepsMap" class="steps-map"></div>
+            <div class="panel">
+                <h2 data-i18n="report_muscle_pentagon">Pentagone Musculaire du Mois</h2>
+                <p style="color: #8ab4f8; font-size: 0.85rem; margin-top: -5px;">Répartition des groupes musculaires travaillés ce mois-ci, calculée à partir de vos séances enregistrées dans l'onglet Routine.</p>
+                <div class="chart-container radar-hud">
+                    <canvas id="muscleRadarChart"></canvas>
                 </div>
             </div>
         </div>
+    </div>
+</div>
 
-        <!-- ONGLET ROUTINE -->
-        <div id="routineTab" class="tab-content">
-            <div class="container">
-                <div class="panel">
-                    <h2 data-i18n="routine_title">Créer une Routine</h2>
+<div id="nutritionTab" class="tab-content">
+    <div class="container">
+        <div class="panel">
+            <h2>🍎 Nutrition & Dépense Énergétique</h2>
+
+            <h3 class="category-title">🔥 Métabolisme de Base (BMR)</h3>
+            <div class="exo-row">
+                <div class="input-group">
+                    <label>Niveau d'activité quotidien</label>
+                    <select id="activity-level" onchange="calculerBMR()">
+                        <option value="sedentaire">Sédentaire (peu ou pas de sport)</option>
+                        <option value="leger">Légèrement actif (1-3j/sem)</option>
+                        <option value="modere" selected>Modérément actif (3-5j/sem)</option>
+                        <option value="intense">Très actif (6-7j/sem)</option>
+                        <option value="tresIntense">Extrêmement actif (sport + travail physique)</option>
+                    </select>
+                </div>
+                <div class="grid-2">
+                    <div class="stat-card">
+                        <div class="stat-label">BMR (repos)</div>
+                        <div class="stat-value" id="bmrValue">-- kcal</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Dépense Totale (TDEE)</div>
+                        <div class="stat-value" id="tdeeValue">-- kcal</div>
+                    </div>
+                </div>
+                <div class="doctor-badge" style="margin-top: 12px;">
+                    ℹ️ Calculé à partir de votre <strong>âge</strong>, <strong>taille</strong>, <strong>poids</strong> et <strong>genre</strong> renseignés dans l'onglet Profil & Suivi (formule de Mifflin-St Jeor).
+                </div>
+            </div>
+
+            <h3 class="category-title">🏃 Calories Brûlées (Cardio du Jour)</h3>
+            <div class="exo-row">
+                <div class="grid-2">
                     <div class="input-group">
-                        <input type="text" id="routineNameInput" data-i18n-placeholder="routine_name_placeholder" placeholder="Nom de la routine (ex: Push Day)">
+                        <label>Type d'activité</label>
+                        <select id="cardio-type">
+                            <option value="marche">Marche</option>
+                            <option value="marcheRapide">Marche Rapide</option>
+                            <option value="course">Course à pied</option>
+                            <option value="courseRapide">Course Rapide</option>
+                            <option value="velo">Vélo</option>
+                            <option value="natation">Natation</option>
+                            <option value="corde">Corde à Sauter</option>
+                            <option value="rameur">Rameur</option>
+                            <option value="hiit">HIIT</option>
+                            <option value="elliptique">Elliptique</option>
+                        </select>
                     </div>
                     <div class="input-group">
-                        <select id="routineExoSelect"></select>
+                        <label>Durée (minutes)</label>
+                        <input type="number" id="cardio-duree" placeholder="ex : 30">
                     </div>
-                    <button class="action-btn small" onclick="addExoToDraft()" data-i18n="routine_add_exo">➕ Ajouter à la routine</button>
-                    <ul id="routineDraftList" class="routine-draft-list"></ul>
-                    <button class="action-btn save-exo-btn" onclick="saveRoutine()" data-i18n="routine_save_btn">💾 Enregistrer la Routine</button>
+                </div>
+                <button class="action-btn" onclick="ajouterCardio()" style="margin-top: 5px;">➕ Ajouter l'activité</button>
 
-                    <h3 class="category-title" data-i18n="routine_list_title">Mes Routines</h3>
-                    <div id="routinesList" class="routines-list"></div>
+                <div class="history-table-wrapper" style="max-height: 220px; margin-top: 15px;">
+                    <table class="history-table">
+                        <thead><tr><th>Activité</th><th>Durée</th><th>Calories</th><th style="text-align:center;">Action</th></tr></thead>
+                        <tbody id="tbodyCardio">
+                            <tr><td colspan="4" style="text-align: center; color: #8ab4f8; padding: 10px;">Aucune activité enregistrée aujourd'hui.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="category-summary">
+                    <span>Brûlé (cardio) : <strong id="cardioTotalVal" style="color: var(--neon-green);">0 kcal</strong></span>
+                    <span>Dépense totale du jour : <strong id="depenseTotaleVal" style="color: var(--neon-blue);">-- kcal</strong></span>
+                </div>
+            </div>
 
-                    <div id="sessionPanel" class="session-panel" style="display:none;">
-                        <h3 data-i18n="session_title">🔴 Séance en cours <span id="sessionRoutineName"></span> — <span id="sessionTimer">00:00</span></h3>
-                        <div class="grid-3">
-                            <div class="input-group"><label>Exercice</label><select id="sessionExoSelect"></select></div>
-                            <div class="input-group"><label>Poids (kg)</label><input type="number" id="sessionWeight" placeholder="ex: 60"></div>
-                            <div class="input-group"><label>Répétitions</label><input type="number" id="sessionReps" placeholder="ex: 10"></div>
-                        </div>
-                        <button class="action-btn small" onclick="logSet()" data-i18n="session_log_set">➕ Enregistrer la Série</button>
-                        <ul id="sessionSetsList" class="session-sets-list"></ul>
-                        <p class="panel-subtext">Séries enregistrées : <b id="sessionSetCount">0</b></p>
-                        <button class="action-btn danger" onclick="endSession()" data-i18n="session_end_btn">⏹️ Terminer la Séance</button>
+            <h3 class="category-title">🚶 Objectif 10 000 Pas (Suivi GPS Temps Réel)</h3>
+            <div class="exo-row">
+                <button class="action-btn" id="gpsToggleBtn" onclick="toggleGPSTracking()">▶️ Démarrer le Suivi GPS</button>
+                <div class="doctor-badge" style="margin-top: 10px;" id="gpsStatus">
+                    📡 Statut : Suivi inactif.
+                </div>
+
+                <div class="grid-3" style="margin-top: 15px;">
+                    <div class="stat-card">
+                        <div class="stat-label">Pas Estimés</div>
+                        <div class="stat-value" id="stepsCountVal">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Distance Marchée</div>
+                        <div class="stat-value" id="walkDistVal" style="font-size: 1.15rem;">0.00 km</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Vitesse Instantanée</div>
+                        <div class="stat-value" id="gpsSpeedVal" style="font-size: 1.15rem;">-- km/h</div>
                     </div>
                 </div>
 
-                <div class="panel">
-                    <h2 data-i18n="report_title">📊 Bilan du Mois</h2>
-                    <div class="report-stats-grid">
-                        <div class="report-stat"><span data-i18n="report_duration_label">Durée totale</span><b id="reportDuration">0min</b></div>
-                        <div class="report-stat"><span data-i18n="report_volume_label">Charge totale soulevée</span><b id="reportVolume">0 kg</b></div>
-                        <div class="report-stat"><span data-i18n="report_sets_label">Séries totales</span><b id="reportSetsTotal">0</b></div>
-                    </div>
-                    <h3 class="category-title" data-i18n="report_dist_label">Répartition par groupe musculaire</h3>
-                    <div id="reportBodyDist" class="report-dist"></div>
+                <span class="pr-estimated" id="steps-pct-display" style="font-size: 0.85em; color: #8ab4f8; margin-top: 12px;">0% de l'objectif (10 000 pas)</span>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="steps-progress-fill"></div>
                 </div>
+                <div id="steps-victory" class="victory-text">🎉 OBJECTIF 10 000 PAS ATTEINT ! 🎉</div>
+
+                <button class="action-btn" onclick="resetStepsGPS()" style="margin-top: 12px; border-color: #ff5555; color: #ff5555;">🔄 Réinitialiser le compteur</button>
+
+                <div class="doctor-badge" style="margin-top: 12px; font-size: 0.75rem;">
+                    ⚠️ Le suivi utilise le GPS de votre appareil et ne comptabilise les pas que lorsque votre vitesse correspond à de la marche (≈1,5 à 7 km/h). Les déplacements plus rapides (vélo, trottinette, voiture) sont automatiquement détectés et ignorés. Nécessite l'autorisation de localisation et une connexion sécurisée (HTTPS).
+                </div>
+
+                <h3 class="category-title" data-i18n="map_title">🗺️ Carte de Suivi GPS</h3>
+                <div id="gpsMap" class="gps-map"></div>
+
+                <h3 class="category-title" data-i18n="health_sync_title">🔗 Synchronisation Santé</h3>
+                <p style="color: #8ab4f8; font-size: 0.85rem; margin-top: -5px;" data-i18n="health_connect_note">Connectez une application de santé externe pour importer vos données automatiquement.</p>
+                <div class="health-sync-buttons">
+                    <button class="action-btn small" onclick="connectHealthApp('Samsung Health')">Samsung Health</button>
+                    <button class="action-btn small" onclick="connectHealthApp('Apple Health')">Apple Health</button>
+                </div>
+                <div id="healthSyncStatus" class="health-sync-status"></div>
             </div>
         </div>
 
-        <!-- ONGLET COMMUNAUTÉ -->
-        <div id="communityTab" class="tab-content">
-            <div class="container">
-                <div class="panel">
-                    <h2 data-i18n="community_title">Communauté</h2>
-                    <p class="panel-subtext" data-i18n="community_note">🧪 Démo locale : ces profils sont fictifs et stockés uniquement sur cet appareil (pas de serveur social réel).</p>
-                    <label class="public-toggle-row">
-                        <input type="checkbox" id="publicProfileToggle" checked onchange="togglePublicProfile()">
-                        <span data-i18n="public_profile_label">Rendre mon profil public</span>
-                    </label>
-                    <p class="panel-subtext"><span data-i18n="following_label">Suivi(e)s :</span> <b id="followingCount">0</b></p>
+        <div>
+            <div class="panel">
+                <h2>💧 Objectif d'Hydratation</h2>
+                <p style="text-align: center; color: #8ab4f8; margin-top: -5px; font-size: 0.85rem;">Cliquez sur un verre pour le remplir. Recliquez dessus pour annuler.</p>
+                <div class="glass-grid" id="hydrationGrid"></div>
+                <div class="score-avg-badge" id="hydrationCountVal" style="margin-top: 15px;">0 / 15 verres</div>
+                <span class="pr-estimated" id="hydration-pct-display" style="font-size: 0.85em; color: #8ab4f8;">0% de l'objectif</span>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="hydration-progress-fill"></div>
                 </div>
-                <div class="panel">
+                <div id="hydration-victory" class="victory-text">🎉 OBJECTIF HYDRATATION ATTEINT ! 🎉</div>
+            </div>
+
+            <div class="panel">
+                <h2>🍽️ Objectifs Caloriques & Macros</h2>
+
+                <h3 class="category-title">🎯 Mes Objectifs du Jour</h3>
+                <div class="grid-2">
                     <div class="input-group">
-                        <input type="text" id="communitySearchInput" data-i18n-placeholder="community_search_placeholder" placeholder="🔍 Rechercher des athlètes par nom..." oninput="searchCommunity()">
+                        <label>Calories (kcal)</label>
+                        <input type="number" id="goal-cal" value="2200" oninput="updateNutritionGoals()">
                     </div>
-                    <div id="communityList" class="community-list"></div>
+                    <div class="input-group">
+                        <label>Protéines (g)</label>
+                        <input type="number" id="goal-prot" value="150" oninput="updateNutritionGoals()">
+                    </div>
+                    <div class="input-group">
+                        <label>Glucides (g)</label>
+                        <input type="number" id="goal-carbs" value="250" oninput="updateNutritionGoals()">
+                    </div>
+                    <div class="input-group">
+                        <label>Lipides (g)</label>
+                        <input type="number" id="goal-fat" value="70" oninput="updateNutritionGoals()">
+                    </div>
+                </div>
+
+                <h3 class="category-title">🍎 Ajouter un Aliment</h3>
+                <div class="input-group">
+                    <label>Nom</label>
+                    <input type="text" id="food-nom" placeholder="ex : Poulet + Riz">
+                </div>
+                <div class="grid-4">
+                    <div class="input-group">
+                        <label>Calories</label>
+                        <input type="number" id="food-cal" placeholder="kcal">
+                    </div>
+                    <div class="input-group">
+                        <label>Protéines</label>
+                        <input type="number" id="food-prot" placeholder="g">
+                    </div>
+                    <div class="input-group">
+                        <label>Glucides</label>
+                        <input type="number" id="food-carbs" placeholder="g">
+                    </div>
+                    <div class="input-group">
+                        <label>Lipides</label>
+                        <input type="number" id="food-fat" placeholder="g">
+                    </div>
+                </div>
+                <button class="action-btn" onclick="ajouterAliment()">➕ Ajouter au Journal</button>
+
+                <div class="history-table-wrapper" style="max-height: 200px; margin-top: 15px;">
+                    <table class="history-table">
+                        <thead><tr><th>Aliment</th><th>Kcal</th><th>Prot.</th><th>Gluc.</th><th>Lip.</th><th style="text-align:center;">✕</th></tr></thead>
+                        <tbody id="tbodyAliments">
+                            <tr><td colspan="6" style="text-align: center; color: #8ab4f8; padding: 10px;">Aucun aliment ajouté aujourd'hui.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 class="category-title">📊 Progression du Jour</h3>
+                <div class="exo-row">
+                    <label>Calories</label>
+                    <span class="pr-estimated" id="cal-pct-display" style="font-size: 0.85em; color: #8ab4f8;">0 / 2200 kcal (0%)</span>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" id="cal-progress-fill"></div></div>
+                </div>
+                <div class="exo-row">
+                    <label>Protéines</label>
+                    <span class="pr-estimated" id="prot-pct-display" style="font-size: 0.85em; color: #8ab4f8;">0 / 150 g (0%)</span>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" id="prot-progress-fill"></div></div>
+                </div>
+                <div class="exo-row">
+                    <label>Glucides</label>
+                    <span class="pr-estimated" id="carbs-pct-display" style="font-size: 0.85em; color: #8ab4f8;">0 / 250 g (0%)</span>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" id="carbs-progress-fill"></div></div>
+                </div>
+                <div class="exo-row">
+                    <label>Lipides</label>
+                    <span class="pr-estimated" id="fat-pct-display" style="font-size: 0.85em; color: #8ab4f8;">0 / 70 g (0%)</span>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" id="fat-progress-fill"></div></div>
                 </div>
             </div>
         </div>
+    </div>
+</div>
+
+<div id="groupTab" class="tab-content">
+    <div class="panel" id="p2pSetupPanel">
+        <h2>👥 Groupes & Messagerie</h2>
+        <p style="color: #8ab4f8; font-size: 0.9rem; line-height: 1.5;">Connectez-vous au réseau pour créer ou rejoindre des groupes de discussion avec d'autres athlètes : messages, photos, vidéos, et appels audio/vidéo en direct.</p>
+        <div class="input-group">
+            <label>Choisissez votre pseudo de connexion</label>
+            <input type="text" id="p2pPseudoInput" placeholder="ex : Alex">
+        </div>
+        <button class="action-btn" onclick="connecterAuReseau()">🔌 Se Connecter au Réseau</button>
+        <div id="p2pSetupStatus" style="text-align: center; font-size: 0.85rem; color: #8ab4f8; margin-top: 10px;"></div>
+        <div class="doctor-badge" style="margin-top: 15px; font-size: 0.75rem;">
+            ℹ️ La connexion utilise un service public gratuit (WebRTC / PeerJS) pour établir des liaisons directes, pair-à-pair, entre navigateurs. Aucune donnée ne transite par un serveur de l'application : messages, photos, vidéos et appels restent entre vous et les membres de vos groupes. Les deux personnes doivent être connectées en même temps pour échanger.
+        </div>
+    </div>
+
+    <div id="p2pMainPanel" style="display: none;">
+        <div class="p2p-columns">
+            <div class="panel">
+                <h2 style="font-size: 1.3rem;">👥 Mes Groupes</h2>
+
+                <div class="exo-row peer-id-box">
+                    <div>
+                        Mon identifiant :<br>
+                        <strong id="myPeerIdDisplay" style="color: var(--neon-green); font-size: 0.9rem;">--</strong>
+                    </div>
+                    <button class="copy-id-btn" onclick="copierMonId()" title="Copier mon identifiant">📋</button>
+                </div>
+                <div id="p2pStatus" style="text-align: center; font-size: 0.8rem; color: #8ab4f8; margin: 8px 0 0;">🔄 Connexion...</div>
+
+                <h3 class="category-title">➕ Créer un Groupe</h3>
+                <div class="input-group">
+                    <input type="text" id="newGroupName" placeholder="Nom du groupe">
+                </div>
+                <button class="action-btn" onclick="creerGroupe()">Créer le Groupe</button>
+
+                <h3 class="category-title" style="margin-top: 20px;">🔑 Rejoindre un Groupe</h3>
+                <div class="input-group">
+                    <input type="text" id="joinGroupCode" placeholder="Code du groupe (identifiant hôte)">
+                </div>
+                <button class="action-btn" onclick="rejoindreGroupe()">Rejoindre</button>
+
+                <h3 class="category-title" style="margin-top: 20px;">💬 Mes Groupes</h3>
+                <div id="groupList"></div>
+            </div>
+
+            <div class="panel chat-panel">
+                <h2 id="chatHeader" style="font-size: 1.3rem; margin-bottom: 5px; min-height: 1.6rem;"></h2>
+                <div id="chatMembersBar" class="chat-members-bar"></div>
+                <div id="chatMessages" class="chat-messages">
+                    <div class="chat-empty-state">👈 Sélectionnez ou créez un groupe pour commencer à discuter.</div>
+                </div>
+                <div id="chatInputRow" class="chat-input-row" style="display: none;">
+                    <button class="chat-attach-btn" onclick="declencherAjoutMedia('image')" title="Envoyer une photo">📷</button>
+                    <button class="chat-attach-btn" onclick="declencherAjoutMedia('video')" title="Envoyer une vidéo">🎬</button>
+                    <input type="text" id="groupMessageInput" placeholder="Écrire un message..." onkeypress="if(event.key==='Enter') envoyerMessageGroupe()">
+                    <button class="action-btn chat-send-btn" onclick="envoyerMessageGroupe()">Envoyer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="mediaInputHidden" style="display: none;" onchange="handleMediaSelected(event)">
+
+    <div id="incomingCallModal" class="call-modal-overlay" style="display: none;">
+        <div class="call-modal-box">
+            <div class="call-avatar-pulse">📞</div>
+            <div id="incomingCallName" style="font-size: 1.3rem; font-weight: 900; color: var(--neon-blue);"></div>
+            <div id="incomingCallType" style="color: #8ab4f8; margin-bottom: 20px;"></div>
+            <div style="display: flex; gap: 15px;">
+                <button class="action-btn" style="margin-top: 0; border-color: #ff5555; color: #ff5555;" onclick="refuserAppel()">✕ Refuser</button>
+                <button class="action-btn" style="margin-top: 0; border-color: var(--neon-green); color: var(--neon-green);" onclick="accepterAppel()">✓ Accepter</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="callScreen" class="call-screen" style="display: none;">
+        <div class="call-screen-header">
+            <div id="callPeerName" style="font-size: 1.2rem; font-weight: 900;"></div>
+            <div id="callStatusText" style="color: #8ab4f8; font-size: 0.85rem;"></div>
+        </div>
+        <div class="call-video-area">
+            <video id="remoteCallVideo" autoplay playsinline></video>
+            <video id="localCallVideo" autoplay playsinline muted></video>
+        </div>
+        <div class="call-controls">
+            <button class="call-control-btn" id="toggleMuteBtn" onclick="toggleMute()">🎤</button>
+            <button class="call-control-btn" id="toggleCamBtn" onclick="toggleCam()">🎥</button>
+            <button class="call-control-btn hangup" onclick="raccrocher()">📴</button>
+        </div>
+    </div>
+</div>
+
+<div id="leaderboardTab" class="tab-content">
+    <div class="panel" style="width: 100%; box-sizing: border-box;">
+        <h2>🏆 Classement Mondial & Filtres Multicritères</h2>
+        <p style="color: #8ab4f8; font-size: 0.9rem; margin-top: -5px;">Classez et comparez les athlètes enregistrés en ligne selon leurs critères spécifiques.</p>
+
+        <div class="grid-4" style="margin-top: 20px;">
+            <div class="input-group">
+                <label>Filtrer par Tranche d'Âge</label>
+                <select id="filterAge" onchange="filtrerEtTrierClassement()">
+                    <option value="ALL">Toutes les tranches</option>
+                    <option value="16-18">16-18 ans</option>
+                    <option value="19-21">19-21 ans</option>
+                    <option value="22-24">22-24 ans</option>
+                    <option value="25+">25 ans et +</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Filtrer par Catégorie de Poids</label>
+                <select id="filterWeight" onchange="filtrerEtTrierClassement()">
+                    <option value="ALL">Toutes les catégories</option>
+                    <option value="light">-59.99 kg (Léger)</option>
+                    <option value="medium">60 - 70 kg (Moyen)</option>
+                    <option value="heavy">70.01 - 80 kg (Lourd-Léger)</option>
+                    <option value="superheavy">80.01 - 90 kg (Lourd)</option>
+                    <option value="ultra">+90 kg (Super-Lourd)</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Filtrer par Genre</label>
+                <select id="filterGender" onchange="filtrerEtTrierClassement()">
+                    <option value="ALL">Tous les genres</option>
+                    <option value="Masculin">Masculin</option>
+                    <option value="Féminin">Féminin</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Filtrer par Spécialité (Point Fort)</label>
+                <select id="filterSpecialty" onchange="filtrerEtTrierClassement()">
+                    <option value="ALL">Toutes spécialités</option>
+                    <option value="force">FORCE</option>
+                    <option value="explosion">EXPLOSION</option>
+                    <option value="vitesse">VITESSE</option>
+                    <option value="endurance">ENDURANCE</option>
+                    <option value="maitrise">MAÎTRISE</option>
+                </select>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-top: 15px;">
+            <button class="action-btn" onclick="ajouterAthleteActuelAuClassement()" style="margin-top:0;">📥 Publier mon Profil Actuel</button>
+        </div>
+        <div class="doctor-badge" style="margin-top: 12px; font-size: 0.75rem;" id="leaderboardModeInfo">
+            ☁️ Connectez-vous à votre compte pour publier votre profil dans le classement mondial partagé. En mode hors-ligne, seul votre appareil voit votre publication.
+        </div>
+
+        <h3 class="category-title" style="margin-top: 25px;">📋 Tableau du Classement en Direct</h3>
+        <div class="history-table-wrapper" style="max-height: 350px;">
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Rang</th>
+                        <th>Athlète</th>
+                        <th>Genre & Âge</th>
+                        <th>Cat. Poids</th>
+                        <th>Spécialité (Point Fort)</th>
+                        <th>Note Globale</th>
+                        <th>Score Moyen</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyLeaderboard">
+                    <tr>
+                        <td colspan="7" style="text-align: center; color: #8ab4f8; padding: 20px;">Aucun athlète dans le classement. Publiez votre profil pour apparaître ici.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="routineTab" class="tab-content">
+    <div class="container">
+        <div class="panel">
+            <h2 data-i18n="routine_title">Créer une Routine</h2>
+            <div class="input-group">
+                <input type="text" id="routineNameInput" data-i18n-placeholder="routine_name_placeholder" placeholder="Nom de la routine (ex: Push Day)">
+            </div>
+            <div class="input-group">
+                <select id="routineExoSelect"></select>
+            </div>
+            <button class="action-btn small" onclick="addExoToDraft()" data-i18n="routine_add_exo">➕ Ajouter à la routine</button>
+            <ul id="routineDraftList" class="routine-draft-list"></ul>
+            <button class="action-btn save-exo-btn" onclick="saveRoutine()" data-i18n="routine_save_btn">💾 Enregistrer la Routine</button>
+
+            <h3 class="category-title" data-i18n="routine_list_title">Mes Routines</h3>
+            <div id="routinesList" class="routines-list"></div>
+
+            <div id="sessionPanel" class="session-panel" style="display:none;">
+                <h3 data-i18n="session_title">🔴 Séance en cours <span id="sessionRoutineName"></span> — <span id="sessionTimer">00:00</span></h3>
+                <div class="grid-3">
+                    <div class="input-group"><label>Exercice</label><select id="sessionExoSelect"></select></div>
+                    <div class="input-group"><label>Poids (kg)</label><input type="number" id="sessionWeight" placeholder="ex: 60"></div>
+                    <div class="input-group"><label>Répétitions</label><input type="number" id="sessionReps" placeholder="ex: 10"></div>
+                </div>
+                <button class="action-btn small" onclick="logSet()" data-i18n="session_log_set">➕ Enregistrer la Série</button>
+                <ul id="sessionSetsList" class="session-sets-list"></ul>
+                <p style="color: #8ab4f8; font-size: 0.85rem;">Séries enregistrées : <b id="sessionSetCount">0</b></p>
+                <button class="action-btn danger" onclick="endSession()" data-i18n="session_end_btn">⏹️ Terminer la Séance</button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2 data-i18n="report_title">📊 Bilan du Mois</h2>
+            <div class="report-stats-grid">
+                <div class="stat-card"><div class="stat-label" data-i18n="report_duration_label">Durée totale</div><div class="stat-value" id="reportDuration">0min</div></div>
+                <div class="stat-card"><div class="stat-label" data-i18n="report_volume_label">Charge totale soulevée</div><div class="stat-value" id="reportVolume">0 kg</div></div>
+                <div class="stat-card"><div class="stat-label" data-i18n="report_sets_label">Séries totales</div><div class="stat-value" id="reportSetsTotal">0</div></div>
+            </div>
+            <h3 class="category-title" data-i18n="report_dist_label">Répartition par groupe musculaire</h3>
+            <div id="reportBodyDist" class="report-dist"></div>
+        </div>
+    </div>
+</div>
+
+<div id="communityTab" class="tab-content">
+    <div class="container">
+        <div class="panel">
+            <h2 data-i18n="community_title">Communauté</h2>
+            <p style="color: #8ab4f8; font-size: 0.85rem;" data-i18n="community_note">Recherchez des athlètes à suivre. Cette fonctionnalité nécessite un compte relié à un serveur communautaire.</p>
+            <label class="public-toggle-row">
+                <input type="checkbox" id="publicProfileToggle" checked onchange="togglePublicProfile()">
+                <span data-i18n="public_profile_label">Rendre mon profil public</span>
+            </label>
+            <p style="color: #8ab4f8; font-size: 0.85rem;"><span data-i18n="following_label">Suivi(e)s :</span> <b id="followingCount">0</b></p>
+        </div>
+        <div class="panel">
+            <div class="input-group">
+                <input type="text" id="communitySearchInput" data-i18n-placeholder="community_search_placeholder" placeholder="🔍 Rechercher des athlètes par nom..." oninput="searchCommunity()">
+            </div>
+            <div id="communityList" class="community-list"></div>
+        </div>
+    </div>
+</div>
+
     </main>
 
     <script src="app.js"></script>
