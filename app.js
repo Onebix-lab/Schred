@@ -43,9 +43,9 @@ const TRANSLATIONS = {
         community_title: "Communauté", community_note: "Recherchez des athlètes à suivre. Cette fonctionnalité nécessite un compte relié à un serveur communautaire.",
         public_profile_label: "Rendre mon profil public", following_label: "Suivi(e)s :",
         btn_follow: "➕ Suivre", btn_unfollow: "➖ Ne plus suivre",
-        community_search_placeholder: "🔍 Rechercher des athlètes par nom...",
+        community_search_placeholder: "🔍 Rechercher des athlètes par nom...", community_subnav_discover: "🔍 Découvrir", community_subnav_groups: "👥 Mes Groupes",
         community_empty: "Aucun profil à afficher pour l'instant. La recherche de vrais athlètes nécessite un compte relié à un serveur communautaire, non disponible dans cette version 100% locale.",
-        google_login: "Connexion rapide avec Google", theme_custom_label: "Personnalisé"
+        google_login: "Connexion rapide avec Google", theme_accent1_label: "Accent 1", theme_accent2_label: "Accent 2"
     },
     en: {
         change_pp: "📷 Change Pic", login: "Log In", register: "Sign Up", logout: "Log Out",
@@ -72,9 +72,9 @@ const TRANSLATIONS = {
         community_title: "Community", community_note: "Search for athletes to follow. This feature requires an account connected to a community server.",
         public_profile_label: "Make my profile public", following_label: "Following:",
         btn_follow: "➕ Follow", btn_unfollow: "➖ Unfollow",
-        community_search_placeholder: "🔍 Search athletes by name...",
+        community_search_placeholder: "🔍 Search athletes by name...", community_subnav_discover: "🔍 Discover", community_subnav_groups: "👥 My Groups",
         community_empty: "No profiles to show yet. Finding real athletes requires an account connected to a community server, which isn't available in this fully local version.",
-        google_login: "Quick sign-in with Google", theme_custom_label: "Custom"
+        google_login: "Quick sign-in with Google", theme_accent1_label: "Accent 1", theme_accent2_label: "Accent 2"
     },
     es: {
         change_pp: "📷 Cambiar Foto", login: "Iniciar Sesión", register: "Registrarse", logout: "Cerrar Sesión",
@@ -101,9 +101,9 @@ const TRANSLATIONS = {
         community_title: "Comunidad", community_note: "Busca atletas para seguir. Esta función requiere una cuenta conectada a un servidor comunitario.",
         public_profile_label: "Hacer mi perfil público", following_label: "Siguiendo:",
         btn_follow: "➕ Seguir", btn_unfollow: "➖ Dejar de seguir",
-        community_search_placeholder: "🔍 Buscar atletas por nombre...",
+        community_search_placeholder: "🔍 Buscar atletas por nombre...", community_subnav_discover: "🔍 Descubrir", community_subnav_groups: "👥 Mis Grupos",
         community_empty: "Aún no hay perfiles para mostrar. Buscar atletas reales requiere una cuenta conectada a un servidor comunitario, no disponible en esta versión 100% local.",
-        google_login: "Inicio de sesión rápido con Google", theme_custom_label: "Personalizado"
+        google_login: "Inicio de sesión rápido con Google", theme_accent1_label: "Acento 1", theme_accent2_label: "Acento 2"
     }
 };
 
@@ -118,55 +118,154 @@ let savedScores = {};
 let dernieresMoyennes = { maitrise: 50, force: 50, vitesse: 50, endurance: 50, explosion: 50 };
 let dernierGlobalScore = 50;
 
-// BASE DE DONNÉES : 100 FORCE + 20 PAR AUTRE COMPÉTENCE
-const EXERCISES_DB = [];
+// =====================================================
+// ICÔNES PAR ZONE MUSCULAIRE
+// Schémas illustratifs (silhouette + zone en surbrillance), pas des photos
+// réelles de chaque exercice — l'app n'a pas d'accès réseau pour aller
+// chercher de vraies images, donc une icône par zone reste honnête et légère.
+// =====================================================
+const BODY_ZONE_ICONS = {
+    pectoraux: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/><path d="M12 14c2-3 5-3 8-1 3-2 6-2 8 1 1 4-1 8-8 12-7-4-9-8-8-12z" fill="currentColor" fill-opacity="0.85"/></svg>',
+    dos: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/><path d="M20 8c5 3 7 6 7 12 0 5-2 9-7 12-5-3-7-7-7-12 0-6 2-9 7-12z" fill="none" stroke="currentColor" stroke-width="2.4"/><line x1="20" y1="8" x2="20" y2="32" stroke="currentColor" stroke-width="1.6"/></svg>',
+    jambes: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/><path d="M15 8h4l1 12 2 12h-3l-2-10-2 10h-3l1-12z" fill="currentColor" fill-opacity="0.85" transform="translate(1,0)"/><path d="M21 8h4l2 12-1 12h-3l-1-10-2 10h-3l1-12z" fill="currentColor" fill-opacity="0.6" transform="translate(-1,0)"/></svg>',
+    epaules: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/><circle cx="12" cy="16" r="5" fill="currentColor" fill-opacity="0.85"/><circle cx="28" cy="16" r="5" fill="currentColor" fill-opacity="0.85"/><rect x="14" y="18" width="12" height="6" rx="3" fill="currentColor" fill-opacity="0.5"/></svg>',
+    bras: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/><path d="M14 10c4 0 5 3 5 6 3 1 5 3 5 7 0 4-3 7-6 7-1-3-1-6 0-9-2-1-4-3-4-7 0-2 0-3 0-4z" fill="currentColor" fill-opacity="0.85"/></svg>',
+    core: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/><rect x="15" y="10" width="10" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15" y1="15" x2="25" y2="15" stroke="currentColor" stroke-width="1.4"/><line x1="15" y1="20" x2="25" y2="20" stroke="currentColor" stroke-width="1.4"/><line x1="15" y1="25" x2="25" y2="25" stroke="currentColor" stroke-width="1.4"/><line x1="20" y1="10" x2="20" y2="30" stroke="currentColor" stroke-width="1.4"/></svg>',
+    fullbody: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/><circle cx="20" cy="10" r="3.2" fill="currentColor"/><line x1="20" y1="13" x2="20" y2="24" stroke="currentColor" stroke-width="2.2"/><line x1="20" y1="16" x2="12" y2="21" stroke="currentColor" stroke-width="2.2"/><line x1="20" y1="16" x2="28" y2="21" stroke="currentColor" stroke-width="2.2"/><line x1="20" y1="24" x2="14" y2="32" stroke="currentColor" stroke-width="2.2"/><line x1="20" y1="24" x2="26" y2="32" stroke="currentColor" stroke-width="2.2"/></svg>'
+};
+function bodyZoneIcon(zone) { return BODY_ZONE_ICONS[zone] || BODY_ZONE_ICONS.fullbody; }
 
+// =====================================================
+// BASE DE DONNÉES : 100 FORCE + 20 PAR AUTRE COMPÉTENCE
+// Noms réalistes (mouvement + matériel + zone) plutôt que des libellés
+// génériques numérotés.
+// =====================================================
+const EXERCISES_DB = [];
 const bodyParts = ['pectoraux', 'dos', 'jambes', 'epaules', 'bras', 'core', 'fullbody'];
-const forceTypes = ['Développé', 'Soulevé', 'Squat', 'Tirage', 'Curl', 'Extension', 'Press', 'Rowing'];
-for (let i = 1; i <= 100; i++) {
-    const bp = bodyParts[i % bodyParts.length];
-    const type = forceTypes[i % forceTypes.length];
-    EXERCISES_DB.push({ id: `f${i}`, name: `${type}`, category: 'force', body: bp, unit: 'kg' });
+
+const FORCE_POOL = {
+    pectoraux: [
+        "Développé couché barre pecs", "Développé couché haltères pecs", "Développé incliné barre pecs",
+        "Développé incliné haltères pecs", "Développé décliné haltères pecs", "Écarté couché haltères pecs",
+        "Écarté poulie vis-à-vis pecs", "Pompes lestées pecs", "Développé machine convergente pecs",
+        "Dips lestés pecs", "Développé Smith machine pecs", "Pull-over haltère pecs",
+        "Écarté incliné haltères pecs", "Presse pecs assise"
+    ],
+    dos: [
+        "Soulevé de terre barre dos", "Rowing barre dos", "Rowing haltère unilatéral dos",
+        "Tirage horizontal poulie dos", "Tirage vertical prise large dos", "Tirage vertical prise serrée dos",
+        "Traction pronation dos", "Traction supination dos", "Rowing T-bar dos",
+        "Good morning barre dos", "Rowing poulie basse dos", "Tirage nuque poulie dos",
+        "Soulevé de terre roumain dos", "Hyperextensions lestées dos"
+    ],
+    jambes: [
+        "Squat arrière barre jambes", "Squat avant barre jambes", "Presse à cuisses jambes",
+        "Fentes haltères jambes", "Fentes bulgares jambes", "Leg curl allongé jambes",
+        "Leg extension jambes", "Hip thrust barre jambes", "Mollets debout jambes",
+        "Squat gobelet jambes", "Soulevé de terre jambes tendues jambes", "Presse unilatérale jambes",
+        "Squat sumo haltère jambes", "Step-up banc jambes"
+    ],
+    epaules: [
+        "Développé militaire barre épaules", "Développé Arnold haltères épaules", "Élévations latérales haltères épaules",
+        "Élévations frontales haltères épaules", "Oiseau élévations arrière épaules", "Rowing menton barre épaules",
+        "Développé épaules machine", "Face pull poulie épaules", "Shrugs haltères épaules",
+        "Développé assis haltères épaules", "Élévations latérales poulie épaules", "Développé Smith épaules",
+        "Rotation externe poulie épaules", "Y-raise haltères épaules"
+    ],
+    bras: [
+        "Curl biceps barre bras", "Curl biceps haltères bras", "Curl marteau haltères bras",
+        "Curl pupitre bras", "Extension triceps poulie bras", "Extension triceps barre EZ bras",
+        "Dips triceps banc bras", "Kickback triceps haltère bras", "Curl concentration bras",
+        "Extension triceps haltère nuque bras", "Curl poulie basse bras", "Extension triceps poulie corde bras",
+        "Curl inversé barre bras", "Presse française barre bras"
+    ],
+    core: [
+        "Gainage planche core", "Crunch lesté core", "Relevé de jambes suspendu core",
+        "Russian twist lesté core", "Ab wheel rollout core", "Crunch poulie haute core",
+        "Gainage latéral core", "Mountain climbers core", "Hollow body hold core",
+        "Sit-up lesté core", "Crunch machine core", "Relevé de genoux suspendu core",
+        "Gainage dynamique core", "Twist poulie debout core"
+    ],
+    fullbody: [
+        "Burpees fullbody", "Thrusters haltères fullbody", "Clean and press fullbody",
+        "Kettlebell swing fullbody", "Wall balls fullbody", "Man makers fullbody",
+        "Turkish get-up fullbody", "Snatch haltère fullbody", "Bear crawl fullbody",
+        "Devil press fullbody", "Farmer carry lesté fullbody", "Sled push fullbody"
+    ]
+};
+
+let forceCounter = 1;
+bodyParts.forEach(bp => {
+    FORCE_POOL[bp].forEach(name => {
+        if (forceCounter > 100) return;
+        EXERCISES_DB.push({ id: `f${forceCounter}`, name, category: 'force', body: bp, unit: 'kg' });
+        forceCounter++;
+    });
+});
+// Complète jusqu'à 100 si le pool ci-dessus tombe un peu court, en recyclant des variantes.
+let fillIdx = 0;
+const allForceNames = bodyParts.flatMap(bp => FORCE_POOL[bp].map(name => ({ name: name + ' (variante)', body: bp })));
+while (forceCounter <= 100) {
+    const item = allForceNames[fillIdx % allForceNames.length];
+    EXERCISES_DB.push({ id: `f${forceCounter}`, name: item.name, category: 'force', body: item.body, unit: 'kg' });
+    forceCounter++;
+    fillIdx++;
 }
 
 const maitriseList = [
-    "Human Flag", "Front Lever", "Full Planche", "Handstand Push-ups Stricts", "Muscle-Up Stricte",
-    "Pistol Squat Lent", "L-Sit to Handstand", "Dragon Flag", "Marche sur les mains", "Back Lever",
-    "One Arm Chin-up", "V-Sit Isométrique", "Impossible Dips", "Mana Hold", "Ring Maltese",
-    "HSPU en Profondeur", "Traction 1 Bras Assistée", "Planche Lean 30s", "Korean Dips", "Hephaestus"
+    { name: "Human Flag", body: 'core' }, { name: "Front Lever", body: 'dos' }, { name: "Full Planche", body: 'epaules' },
+    { name: "Handstand Push-ups Stricts", body: 'epaules' }, { name: "Muscle-Up Stricte", body: 'dos' },
+    { name: "Pistol Squat Lent", body: 'jambes' }, { name: "L-Sit to Handstand", body: 'core' }, { name: "Dragon Flag", body: 'core' },
+    { name: "Marche sur les mains", body: 'epaules' }, { name: "Back Lever", body: 'dos' },
+    { name: "One Arm Chin-up", body: 'bras' }, { name: "V-Sit Isométrique", body: 'core' }, { name: "Impossible Dips", body: 'pectoraux' },
+    { name: "Mana Hold", body: 'core' }, { name: "Ring Maltese", body: 'pectoraux' },
+    { name: "HSPU en Profondeur", body: 'epaules' }, { name: "Traction 1 Bras Assistée", body: 'dos' }, { name: "Planche Lean 30s", body: 'core' },
+    { name: "Korean Dips", body: 'pectoraux' }, { name: "Hephaestus", body: 'fullbody' }
 ];
-maitriseList.forEach((name, idx) => {
-    EXERCISES_DB.push({ id: `m${idx + 1}`, name: name, category: 'maitrise', body: bodyParts[idx % bodyParts.length], unit: 'reps/sec' });
+maitriseList.forEach((item, idx) => {
+    EXERCISES_DB.push({ id: `m${idx + 1}`, name: item.name, category: 'maitrise', body: item.body, unit: 'reps/sec' });
 });
 
 const vitesseList = [
-    "Sprint 100m", "Sprint 60m", "Sprint 200m", "Navette Pro-Agility", "T-Test Agilité",
-    "Sprint 40 Yards", "Vitesse de Frappe Sac", "Sprint 30m lancé", "Échelle de Rythme", "Sprint Vélo 250m",
-    "Sprint Rameur 500m", "Suicide Sprints", "Sprint Hill Climb 50m", "Skater Jumps Vitesse", "Single Leg Bounds",
-    "Sprint 400m", "Footwork Cone Drill", "Sprint 10m Réaction", "Navette Luc Léger Vitesse", "Sprint Assault Bike 10s"
+    { name: "Sprint 100m", body: 'jambes' }, { name: "Sprint 60m", body: 'jambes' }, { name: "Sprint 200m", body: 'jambes' },
+    { name: "Navette Pro-Agility", body: 'jambes' }, { name: "T-Test Agilité", body: 'jambes' },
+    { name: "Sprint 40 Yards", body: 'jambes' }, { name: "Vitesse de Frappe Sac", body: 'bras' }, { name: "Sprint 30m lancé", body: 'jambes' },
+    { name: "Échelle de Rythme", body: 'jambes' }, { name: "Sprint Vélo 250m", body: 'jambes' },
+    { name: "Sprint Rameur 500m", body: 'dos' }, { name: "Suicide Sprints", body: 'jambes' }, { name: "Sprint Hill Climb 50m", body: 'jambes' },
+    { name: "Skater Jumps Vitesse", body: 'jambes' }, { name: "Single Leg Bounds", body: 'jambes' },
+    { name: "Sprint 400m", body: 'jambes' }, { name: "Footwork Cone Drill", body: 'jambes' }, { name: "Sprint 10m Réaction", body: 'jambes' },
+    { name: "Navette Luc Léger Vitesse", body: 'jambes' }, { name: "Sprint Assault Bike 10s", body: 'fullbody' }
 ];
-vitesseList.forEach((name, idx) => {
-    EXERCISES_DB.push({ id: `v${idx + 1}`, name: name, category: 'vitesse', body: bodyParts[idx % bodyParts.length], unit: 'sec' });
+vitesseList.forEach((item, idx) => {
+    EXERCISES_DB.push({ id: `v${idx + 1}`, name: item.name, category: 'vitesse', body: item.body, unit: 'sec' });
 });
 
 const enduranceList = [
-    "Test VMA Luc Léger", "Course 5 km", "Course 10 km", "Test Cooper 12min", "Rameur 2000m",
-    "Triathlon Sprint", "100 Burpees Chrono", "Marathon", "Natation 1500m", "SkiErg 5000m",
-    "Planche Ventrale Max", "Marche Farmer Carry 1km", "Assault Bike 100 Cal", "1000 Corde à sauter", "Course de Montagne 15km",
-    "Natation 500m", "Rowing 5000m", "Trail 20km", "Murph Challenge", "Test Marche Kinesio 2km"
+    { name: "Test VMA Luc Léger", body: 'jambes' }, { name: "Course 5 km", body: 'jambes' }, { name: "Course 10 km", body: 'jambes' },
+    { name: "Test Cooper 12min", body: 'jambes' }, { name: "Rameur 2000m", body: 'dos' },
+    { name: "Triathlon Sprint", body: 'fullbody' }, { name: "100 Burpees Chrono", body: 'fullbody' }, { name: "Marathon", body: 'jambes' },
+    { name: "Natation 1500m", body: 'fullbody' }, { name: "SkiErg 5000m", body: 'epaules' },
+    { name: "Planche Ventrale Max", body: 'core' }, { name: "Marche Farmer Carry 1km", body: 'bras' }, { name: "Assault Bike 100 Cal", body: 'fullbody' },
+    { name: "1000 Corde à sauter", body: 'jambes' }, { name: "Course de Montagne 15km", body: 'jambes' },
+    { name: "Natation 500m", body: 'fullbody' }, { name: "Rowing 5000m", body: 'dos' }, { name: "Trail 20km", body: 'jambes' },
+    { name: "Murph Challenge", body: 'fullbody' }, { name: "Test Marche Kinesio 2km", body: 'jambes' }
 ];
-enduranceList.forEach((name, idx) => {
-    EXERCISES_DB.push({ id: `e${idx + 1}`, name: name, category: 'endurance', body: bodyParts[idx % bodyParts.length], unit: 'min' });
+enduranceList.forEach((item, idx) => {
+    EXERCISES_DB.push({ id: `e${idx + 1}`, name: item.name, category: 'endurance', body: item.body, unit: 'min' });
 });
 
 const explosionList = [
-    "Détente Verticale", "Broad Jump (Saut Longueur)", "Box Jump Max", "Lancer Medball Arrière", "Power Clean",
-    "Power Snatch", "Push Press Explosif", "Triple Bond", "Pompes Claquées", "Kettlebell Swing Explosif",
-    "Depth Jump", "Medicine Ball Slam", "Détente une jambe", "Squat Jump Lesté", "Tuck Jump 30s",
-    "Saut Hauteur Haie", "Snatch Haltère Explosif", "Broad Jump Triple", "Saut départ à genoux", "Clean High Pull"
+    { name: "Détente Verticale", body: 'jambes' }, { name: "Broad Jump (Saut Longueur)", body: 'jambes' }, { name: "Box Jump Max", body: 'jambes' },
+    { name: "Lancer Medball Arrière", body: 'core' }, { name: "Power Clean", body: 'dos' },
+    { name: "Power Snatch", body: 'epaules' }, { name: "Push Press Explosif", body: 'epaules' }, { name: "Triple Bond", body: 'jambes' },
+    { name: "Pompes Claquées", body: 'pectoraux' }, { name: "Kettlebell Swing Explosif", body: 'fullbody' },
+    { name: "Depth Jump", body: 'jambes' }, { name: "Medicine Ball Slam", body: 'core' }, { name: "Détente une jambe", body: 'jambes' },
+    { name: "Squat Jump Lesté", body: 'jambes' }, { name: "Tuck Jump 30s", body: 'jambes' },
+    { name: "Saut Hauteur Haie", body: 'jambes' }, { name: "Snatch Haltère Explosif", body: 'epaules' }, { name: "Broad Jump Triple", body: 'jambes' },
+    { name: "Saut départ à genoux", body: 'jambes' }, { name: "Clean High Pull", body: 'dos' }
 ];
-explosionList.forEach((name, idx) => {
-    EXERCISES_DB.push({ id: `x${idx + 1}`, name: name, category: 'explosion', body: bodyParts[idx % bodyParts.length], unit: 'cm/kg' });
+explosionList.forEach((item, idx) => {
+    EXERCISES_DB.push({ id: `x${idx + 1}`, name: item.name, category: 'explosion', body: item.body, unit: 'cm/kg' });
 });
 
 function escapeHtml(str) {
@@ -190,20 +289,42 @@ function changeLanguage(lang) {
 
 // NAVIGATION
 function toggleSidebar() {
-    document.getElementById('sidebar').classList.toggle('closed');
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    sidebar.classList.toggle('closed');
     document.getElementById('mainContent').classList.toggle('expanded');
+    if (backdrop) backdrop.classList.toggle('visible', !sidebar.classList.contains('closed'));
+}
+
+// Appelé depuis la barre de navigation mobile (bas d'écran, style app native)
+function switchTabFromBottomNav(tabId) {
+    switchTabFromSelect(tabId);
+    const tabSelectEl = document.getElementById('tabSelect');
+    if (tabSelectEl) tabSelectEl.value = tabId;
+    // Referme la sidebar si elle était ouverte (ex: choix fait depuis le tiroir puis clic bas d'écran)
+    const sidebar = document.getElementById('sidebar');
+    if (sidebar && !sidebar.classList.contains('closed') && window.innerWidth <= 768) toggleSidebar();
+}
+
+function syncMobileTabbarActive(tabId) {
+    document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+    });
 }
 
 function switchTabFromSelect(tabId) {
     document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
     document.getElementById(tabId).classList.add('active');
+    syncMobileTabbarActive(tabId);
 
     if (tabId === 'profileTab') {
         calculerIMC();
         renderWeightTable();
         renderWeightChart();
         calculerProgressionPoids();
-        renderMuscleRadar();
+        const fromEl = document.getElementById('profileRangeFrom');
+        if (fromEl && fromEl.value) applyProfileDateRange();
+        else renderMuscleRadar();
     } else if (tabId === 'nutritionTab') {
         calculerBMR();
         renderJournalCardio();
@@ -211,17 +332,39 @@ function switchTabFromSelect(tabId) {
         renderHydration();
         updateNutritionProgress();
         initGpsMap();
-    } else if (tabId === 'groupTab') {
+    } else if (tabId === 'leaderboardTab') {
+        filtrerEtTrierClassement();
+    } else if (tabId === 'routineTab') {
+        renderExoCardGrid();
+        renderRoutinesList();
+        renderMonthlyReport();
+    } else if (tabId === 'communityTab') {
         const pseudoInput = document.getElementById('p2pPseudoInput');
         if (pseudoInput && !pseudoInput.value && currentUser && currentUser.email) {
             pseudoInput.value = currentUser.email.split('@')[0];
         }
-    } else if (tabId === 'leaderboardTab') {
-        filtrerEtTrierClassement();
-    } else if (tabId === 'routineTab') {
-        renderRoutinesList();
-        renderMonthlyReport();
-    } else if (tabId === 'communityTab') {
+        renderCommunity();
+        if (myPeer) { renderGroupList(); renderActiveChat(); }
+    }
+}
+
+// Bascule entre les deux sous-onglets de Communauté : Découvrir / Mes Groupes
+function switchCommunitySubTab(which) {
+    const discover = document.getElementById('communityDiscoverPanel');
+    const groups = document.getElementById('communityGroupsPanel');
+    const discoverBtn = document.getElementById('subnavDiscoverBtn');
+    const groupsBtn = document.getElementById('subnavGroupsBtn');
+    if (which === 'groups') {
+        discover.style.display = 'none';
+        groups.style.display = 'block';
+        discoverBtn.classList.remove('active');
+        groupsBtn.classList.add('active');
+        if (myPeer) { renderGroupList(); renderActiveChat(); }
+    } else {
+        discover.style.display = 'block';
+        groups.style.display = 'none';
+        discoverBtn.classList.add('active');
+        groupsBtn.classList.remove('active');
         renderCommunity();
     }
 }
@@ -462,6 +605,130 @@ function chargerDepuisLocalStorage() {
 }
 
 // =====================================================
+// ARCHIVAGE QUOTIDIEN AUTOMATIQUE (minuit, heure locale)
+// =====================================================
+// Comme un onglet/app fermé(e) ne peut pas exécuter de code, ce mécanisme
+// vérifie le changement de jour à chaque ouverture/retour au premier plan
+// ET programme un basculement en direct si l'app reste ouverte à minuit.
+
+let dailyHistory = {};
+let minuitTimeoutId = null;
+
+function chargerHistoriqueQuotidien() {
+    try {
+        dailyHistory = JSON.parse(localStorage.getItem('daily_history')) || {};
+    } catch (e) {
+        dailyHistory = {};
+    }
+}
+
+function dateKeyLocale(d = new Date()) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const j = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${j}`;
+}
+
+function archiverEtReinitialiserJournee(cléDateAArchiver) {
+    dailyHistory[cléDateAArchiver] = {
+        calConsommees: nutritionConsumed.cal,
+        calObjectif: nutritionGoals.cal,
+        protConsommees: nutritionConsumed.prot,
+        glucConsommes: nutritionConsumed.carbs,
+        lipConsommes: nutritionConsumed.fat,
+        nbAliments: journalAliments.length,
+        nbCardio: journalCardio.length,
+        calBrulees: journalCardio.reduce((s, i) => s + i.kcal, 0),
+        verresHydratation: hydrationFilled.filter(Boolean).length,
+        verresObjectif: hydrationFilled.length,
+        pas: gpsTotalSteps,
+        distanceKm: +(gpsTotalDistance / 1000).toFixed(2),
+        archivéLe: Date.now()
+    };
+    try {
+        localStorage.setItem('daily_history', JSON.stringify(dailyHistory));
+    } catch (e) {
+        console.warn('Erreur sauvegarde historique quotidien :', e);
+    }
+
+    // Réinitialisation pour la nouvelle journée
+    journalCardio = [];
+    journalAliments = [];
+    nutritionConsumed = { cal: 0, prot: 0, carbs: 0, fat: 0 };
+    hydrationFilled = Array(hydrationFilled.length || 15).fill(false);
+    gpsTotalSteps = 0;
+    gpsTotalDistance = 0;
+}
+
+function verifierChangementDeJour() {
+    const cléAujourdhui = dateKeyLocale();
+    const dernièreClé = localStorage.getItem('last_active_date');
+
+    if (dernièreClé && dernièreClé !== cléAujourdhui) {
+        archiverEtReinitialiserJournee(dernièreClé);
+        renderJournalCardio();
+        renderJournalAliments();
+        renderHydration();
+        updateNutritionProgress();
+        if (document.getElementById('stepsCountVal')) updateStepsUI();
+        renderNutritionHistory();
+        sauvegarderDonneesUtilisateur();
+    }
+    localStorage.setItem('last_active_date', cléAujourdhui);
+    planifierProchainMinuit();
+}
+
+// Programme un basculement automatique à minuit pile si l'app reste ouverte
+function planifierProchainMinuit() {
+    if (minuitTimeoutId) clearTimeout(minuitTimeoutId);
+    const maintenant = new Date();
+    const prochainMinuit = new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate() + 1, 0, 0, 5, 0);
+    const délai = prochainMinuit.getTime() - maintenant.getTime();
+    // setTimeout est limité à ~24.8 jours max, largement suffisant ici (délai < 24h)
+    minuitTimeoutId = setTimeout(() => {
+        verifierChangementDeJour();
+    }, délai);
+}
+
+// Recheck au retour au premier plan : si le téléphone a mis l'onglet en veille
+// pendant la nuit, le setTimeout peut ne pas s'être déclenché — ce filet de
+// sécurité rattrape le changement de jour dès que l'utilisateur rouvre l'app.
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') verifierChangementDeJour();
+});
+
+function formatDateAffichage(clé) {
+    const [y, m, j] = clé.split('-');
+    return `${j}/${m}`;
+}
+
+function renderNutritionHistory() {
+    const container = document.getElementById('nutritionHistoryList');
+    if (!container) return;
+    const clés = Object.keys(dailyHistory).sort().reverse().slice(0, 7);
+
+    if (clés.length === 0) {
+        container.innerHTML = `<p class="empty-note">Aucun historique pour le moment. Vos données du jour seront archivées ici automatiquement à minuit.</p>`;
+        return;
+    }
+
+    container.innerHTML = clés.map(clé => {
+        const j = dailyHistory[clé];
+        const pct = j.calObjectif > 0 ? Math.min(100, Math.round((j.calConsommees / j.calObjectif) * 100)) : 0;
+        return `
+            <div class="history-day-row">
+                <div class="history-day-date">${formatDateAffichage(clé)}</div>
+                <div>
+                    <div style="font-size:0.75rem; margin-bottom:4px;">${Math.round(j.calConsommees)} / ${j.calObjectif} kcal</div>
+                    <div class="history-day-bar-bg"><div class="history-day-bar-fill" style="width:${pct}%;"></div></div>
+                </div>
+                <div class="history-day-steps">🚶 ${j.pas || 0}<br>${(j.distanceKm || 0).toFixed(2)} km</div>
+            </div>
+        `;
+    }).join('');
+}
+
+// =====================================================
 // FILTRAGE ET RECHERCHE DES ÉPREUVES (recherche floue)
 // =====================================================
 
@@ -490,71 +757,106 @@ function fuzzyMatchScore(name, query) {
     return -1;
 }
 
-function filterExercises() {
-    const selectedSkill = document.getElementById('skill-filter').value;
-    const selectedBody = document.getElementById('body-filter').value;
-    const searchQuery = document.getElementById('search-exo').value;
+// Zones et unités où une valeur plus BASSE est meilleure (temps)
+const LOWER_IS_BETTER_UNITS = ['sec', 'min'];
 
-    const filtered = EXERCISES_DB
+function defaultTargetForUnit(unit) {
+    switch (unit) {
+        case 'kg': return 80;
+        case 'sec': return 12;
+        case 'min': return 20;
+        case 'cm/kg': return 60;
+        case 'reps/sec': return 20;
+        default: return 100;
+    }
+}
+
+function computeScoreFromTarget(unit, target, perf) {
+    if (!target || target <= 0) return 0;
+    let score;
+    if (LOWER_IS_BETTER_UNITS.includes(unit)) {
+        score = Math.min(100, Math.round((target / perf) * 100));
+    } else {
+        score = Math.min(100, Math.round((perf / target) * 100));
+    }
+    if (isNaN(score) || score < 0 || !isFinite(score)) score = 0;
+    return score;
+}
+
+// Appelée à chaque série enregistrée dans Routine : met à jour le meilleur
+// résultat connu pour cet exercice et recalcule son score (0-100) utilisé
+// par l'Évaluation pour calculer le rang global.
+function applyLoggedPerformance(exo, value) {
+    if (!exo || !value || value <= 0) return;
+    const existing = savedScores[exo.id];
+    const target = existing && existing.target ? existing.target : defaultTargetForUnit(exo.unit);
+    let perf = value;
+    if (existing) {
+        perf = LOWER_IS_BETTER_UNITS.includes(exo.unit)
+            ? Math.min(existing.perf || Infinity, value)
+            : Math.max(existing.perf || 0, value);
+    }
+    const score = computeScoreFromTarget(exo.unit, target, perf);
+    savedScores[exo.id] = { target, perf, reps: 1, score };
+}
+
+// =====================================================
+// BIBLIOTHÈQUE D'EXERCICES (déplacée dans Routine)
+// Grille de cartes avec icône par zone musculaire, filtrable et cherchable.
+// Sert à la fois à construire une routine et à sélectionner un exercice
+// pour le journaliser en direct pendant une séance.
+// =====================================================
+function filterExercises() {
+    renderExoCardGrid();
+}
+
+function getFilteredExercises() {
+    const skillEl = document.getElementById('skill-filter');
+    const bodyEl = document.getElementById('body-filter');
+    const searchEl = document.getElementById('search-exo');
+    if (!skillEl || !bodyEl || !searchEl) return [];
+
+    const selectedSkill = skillEl.value;
+    const selectedBody = bodyEl.value;
+    const searchQuery = searchEl.value;
+
+    return EXERCISES_DB
         .filter(exo => exo.category === selectedSkill)
         .filter(exo => selectedBody === 'all' || exo.body === selectedBody)
         .map(exo => ({ exo, score: fuzzyMatchScore(exo.name, searchQuery) }))
         .filter(item => item.score >= 0)
         .sort((a, b) => b.score - a.score)
         .map(item => item.exo);
+}
 
-    const selectEl = document.getElementById('exo-select');
-    selectEl.innerHTML = '';
+function renderExoCardGrid() {
+    const grid = document.getElementById('exoCardGrid');
+    if (!grid) return;
+    const filtered = getFilteredExercises();
+    const countEl = document.getElementById('exo-count');
+    if (countEl) countEl.innerText = filtered.length;
 
-    filtered.forEach(exo => {
-        const opt = document.createElement('option');
-        opt.value = exo.id;
-        opt.innerText = exo.name;
-        selectEl.appendChild(opt);
+    grid.innerHTML = '';
+    filtered.slice(0, 60).forEach(exo => {
+        const card = document.createElement('div');
+        card.className = 'exo-card';
+        const best = savedScores[exo.id];
+        card.innerHTML = `
+            <div class="exo-card-icon">${bodyZoneIcon(exo.body)}</div>
+            <div class="exo-card-body">
+                <div class="exo-card-name">${escapeHtml(exo.name)}</div>
+                <div class="exo-card-meta">${exo.body} · ${exo.unit}${best ? ` · record ${best.perf}${exo.unit === 'kg' ? 'kg' : ''}` : ''}</div>
+            </div>
+            <div class="exo-card-actions">
+                <button class="action-btn small" onclick="addExoToDraftById('${exo.id}')" title="Ajouter à la routine">➕</button>
+                <button class="action-btn small ${activeSession ? '' : 'disabled'}" onclick="selectExoForSessionById('${exo.id}')" title="Enregistrer une série">🎯</button>
+            </div>
+        `;
+        grid.appendChild(card);
     });
-
-    document.getElementById('exo-count').innerText = filtered.length;
-    setupExoFields();
-}
-
-function setupExoFields() {
-    const selectEl = document.getElementById('exo-select');
-    if (!selectEl.value) return;
-
-    const exo = EXERCISES_DB.find(item => item.id === selectEl.value);
-    const saved = savedScores[exo.id] || { target: 100, perf: 0, reps: 1, score: 0 };
-    document.getElementById('val1').value = saved.target;
-    document.getElementById('val2').value = saved.perf;
-    document.getElementById('val3').value = saved.reps;
-
-    updateExoScoreDisplay(saved.score);
-}
-
-function updateExoScoreDisplay(score) {
-    document.getElementById('exo-score-val').innerText = `${score} / 100`;
-    document.getElementById('exoProgressBar').style.width = `${score}%`;
-}
-
-function sauvegarderPerfExo() {
-    const exoId = document.getElementById('exo-select').value;
-    if (!exoId) return;
-
-    const target = parseFloat(document.getElementById('val1').value) || 1;
-    const perf = parseFloat(document.getElementById('val2').value) || 0;
-
-    let score = Math.min(100, Math.round((perf / target) * 100));
-    if (isNaN(score) || score < 0) score = 0;
-
-    savedScores[exoId] = {
-        target: target,
-        perf: perf,
-        reps: parseFloat(document.getElementById('val3').value) || 1,
-        score: score
-    };
-
-    updateExoScoreDisplay(score);
-    analyserProfilGlobal();
-    sauvegarderDonneesUtilisateur();
+    if (filtered.length > 60 && countEl) {
+        countEl.innerText = `${filtered.length} (60 affichés, affinez la recherche)`;
+    }
 }
 
 // =====================================================
@@ -619,18 +921,33 @@ function analyserProfilGlobal() {
 
 // --- Radar HUD futuriste (dégradé + grille graduée + halo) ---
 
+// Résout une variable CSS (hex ou hsl) en triplet "r, g, b" utilisable dans rgba()
+function getAccentRGB(varName, fallback) {
+    const val = getComputedStyle(document.documentElement).getPropertyValue(varName).trim() || fallback;
+    const tmp = document.createElement('div');
+    tmp.style.color = val;
+    document.body.appendChild(tmp);
+    const rgb = getComputedStyle(tmp).color;
+    document.body.removeChild(tmp);
+    const match = rgb.match(/\d+/g);
+    return match ? match.slice(0, 3).join(', ') : '0, 217, 255';
+}
+
 function renderRadarChart(dataArr) {
     const canvas = document.getElementById('radarChart');
     const ctx = canvas.getContext('2d');
     if (radarChartInstance) radarChartInstance.destroy();
 
+    const a1 = getAccentRGB('--neon-blue', '#00d9ff');
+    const a2 = getAccentRGB('--neon-green', '#00ffaa');
+
     const fillGradient = ctx.createRadialGradient(
         canvas.clientWidth / 2, canvas.clientHeight / 2, 0,
         canvas.clientWidth / 2, canvas.clientHeight / 2, canvas.clientWidth / 2
     );
-    fillGradient.addColorStop(0, 'rgba(0, 255, 170, 0.38)');
-    fillGradient.addColorStop(0.55, 'rgba(0, 217, 255, 0.22)');
-    fillGradient.addColorStop(1, 'rgba(0, 217, 255, 0.03)');
+    fillGradient.addColorStop(0, `rgba(${a2}, 0.38)`);
+    fillGradient.addColorStop(0.55, `rgba(${a1}, 0.22)`);
+    fillGradient.addColorStop(1, `rgba(${a1}, 0.03)`);
 
     const radarHudGridPlugin = {
         id: 'radarHudGrid',
@@ -641,15 +958,15 @@ function renderRadarChart(dataArr) {
             ctx.save();
             const pulse = 0.5 + 0.5 * Math.sin(Date.now() / 500);
             const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, r.drawingArea * 0.18);
-            glow.addColorStop(0, `rgba(0, 255, 170, ${0.12 + pulse * 0.08})`);
-            glow.addColorStop(1, 'rgba(0, 255, 170, 0)');
+            glow.addColorStop(0, `rgba(${a2}, ${0.12 + pulse * 0.08})`);
+            glow.addColorStop(1, `rgba(${a2}, 0)`);
             ctx.fillStyle = glow;
             ctx.beginPath();
             ctx.arc(cx, cy, r.drawingArea * 0.18, 0, Math.PI * 2);
             ctx.fill();
 
             ctx.font = '9px Arial';
-            ctx.fillStyle = 'rgba(0, 217, 255, 0.75)';
+            ctx.fillStyle = `rgba(${a1}, 0.75)`;
             ctx.textAlign = 'left';
             [20, 40, 60, 80, 100].forEach(val => {
                 const dist = r.getDistanceFromCenterForValue(val);
@@ -666,14 +983,14 @@ function renderRadarChart(dataArr) {
             datasets: [{
                 data: dataArr,
                 backgroundColor: fillGradient,
-                borderColor: '#00ffaa',
+                borderColor: `rgb(${a2})`,
                 borderWidth: 2.5,
-                pointBackgroundColor: '#0a0f1d',
-                pointBorderColor: '#00ffaa',
+                pointBackgroundColor: '#0a0a0a',
+                pointBorderColor: `rgb(${a2})`,
                 pointBorderWidth: 2,
                 pointRadius: 5,
                 pointHoverRadius: 7,
-                pointHoverBackgroundColor: '#00ffaa',
+                pointHoverBackgroundColor: `rgb(${a2})`,
                 pointHoverBorderColor: '#ffffff'
             }]
         },
@@ -682,13 +999,13 @@ function renderRadarChart(dataArr) {
             animation: { duration: 900, easing: 'easeOutQuart' },
             scales: {
                 r: {
-                    angleLines: { color: 'rgba(0, 217, 255, 0.25)', lineWidth: 1 },
+                    angleLines: { color: `rgba(${a1}, 0.25)`, lineWidth: 1 },
                     grid: {
-                        color: (gridCtx) => `rgba(0, 217, 255, ${0.12 + (gridCtx.index ?? 0) * 0.09})`,
+                        color: (gridCtx) => `rgba(${a1}, ${0.12 + (gridCtx.index ?? 0) * 0.09})`,
                         circular: false,
                         lineWidth: 1
                     },
-                    pointLabels: { color: '#00d9ff', font: { size: 11, weight: 'bold', family: 'Arial' }, padding: 10 },
+                    pointLabels: { color: `rgb(${a1})`, font: { size: 11, weight: 'bold', family: 'Arial' }, padding: 10 },
                     ticks: { display: false, stepSize: 20 },
                     min: 0,
                     max: 100
@@ -708,17 +1025,82 @@ function renderRadarChart(dataArr) {
     radarPulseRAF = requestAnimationFrame(pulseLoop);
 }
 
+let lastAnnouncedRankIndex = -1;
+
 function updateRankAndProgress(score) {
     const rankIndex = Math.min(RANKS.length - 1, Math.floor((score / 100) * RANKS.length));
     const rankLabel = RANKS[rankIndex];
     document.getElementById('currentRankDisplay').innerText = rankLabel;
     document.getElementById('nextRankDisplay').innerText = RANKS[Math.min(RANKS.length - 1, rankIndex + 1)];
 
-    const rankOverlayVal = document.querySelector('#rankDisplay .rank-overlay-value');
-    if (rankOverlayVal) rankOverlayVal.innerText = rankLabel;
-
     const progressPercent = Math.round(((score % (100 / RANKS.length)) / (100 / RANKS.length)) * 100);
     document.getElementById('rankProgressBar').style.width = `${progressPercent}%`;
+
+    if (lastAnnouncedRankIndex === -1) {
+        lastAnnouncedRankIndex = rankIndex; // premier calcul : pas d'explosion, juste on mémorise
+    } else if (rankIndex > lastAnnouncedRankIndex) {
+        lastAnnouncedRankIndex = rankIndex;
+        explodeRankParticles();
+    }
+}
+
+// =====================================================
+// ANIMATION : explosion de particules à la montée de rang
+// =====================================================
+function explodeRankParticles() {
+    const canvas = document.getElementById('rankParticleCanvas');
+    if (!canvas) return;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    canvas.width = rect.width;
+    canvas.height = rect.height;
+    const ctx = canvas.getContext('2d');
+    const cx = canvas.width / 2, cy = canvas.height / 2;
+
+    const accent1 = getComputedStyle(document.documentElement).getPropertyValue('--neon-blue').trim() || '#00d9ff';
+    const accent2 = getComputedStyle(document.documentElement).getPropertyValue('--neon-green').trim() || '#00ffaa';
+    const colors = [accent1, accent2, '#ffffff'];
+
+    const particles = [];
+    const count = 60;
+    for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2 + Math.random() * 5;
+        particles.push({
+            x: cx, y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 2 + Math.random() * 3,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            life: 1
+        });
+    }
+
+    let frame = 0;
+    function animateParticles() {
+        frame++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        particles.forEach(p => {
+            if (p.life <= 0) return;
+            alive = true;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.06;
+            p.life -= 0.015;
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+        if (alive && frame < 150) {
+            requestAnimationFrame(animateParticles);
+        } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    }
+    requestAnimationFrame(animateParticles);
 }
 
 function renderDoughnut(canvasId, value, color) {
@@ -801,7 +1183,7 @@ function renderWeightTable() {
     if (!tbody) return;
     tbody.innerHTML = '';
     if (historiquePesee.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#8ab4f8; padding:15px;">Aucune donnée.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#9a9a9a; padding:15px;">Aucune donnée.</td></tr>`;
         return;
     }
     historiquePesee.forEach((item, index) => {
@@ -854,7 +1236,7 @@ function renderWeightChart() {
             scales: {
                 y: { type: 'linear', position: 'left', ticks: { color: '#00d9ff' } },
                 y1: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, ticks: { color: '#00ffaa' } },
-                x: { ticks: { color: '#8ab4f8' } }
+                x: { ticks: { color: '#9a9a9a' } }
             },
             plugins: { legend: { labels: { color: '#e0f7fc' } } }
         }
@@ -934,9 +1316,47 @@ let gpsWatchId = null;
 let gpsLastPosition = null;
 let gpsTotalSteps = 0;
 let gpsTotalDistance = 0;
+let gpsSessionStartTime = null;
 const STEP_LENGTH_M = 0.75;
 const WALK_MIN_KMH = 1.5;
 const WALK_MAX_KMH = 7;
+
+// --- Résilience du suivi GPS en arrière-plan (au mieux : voir limites navigateur) ---
+let gpsWakeLock = null;
+let gpsUpdatesSinceLastSave = 0;
+
+async function acquireGpsWakeLock() {
+    try {
+        if ('wakeLock' in navigator) {
+            gpsWakeLock = await navigator.wakeLock.request('screen');
+            gpsWakeLock.addEventListener('release', () => { gpsWakeLock = null; });
+        }
+    } catch (e) {
+        console.warn('Wake Lock indisponible :', e);
+    }
+}
+
+function releaseGpsWakeLock() {
+    if (gpsWakeLock) {
+        gpsWakeLock.release().catch(() => {});
+        gpsWakeLock = null;
+    }
+}
+
+// Si l'app redevient visible pendant un suivi actif, on ré-acquiert le wake lock
+// (le système le libère automatiquement quand l'onglet passe en arrière-plan)
+// et on informe l'utilisateur des limites de suivi hors-plan.
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && gpsWatchId !== null) {
+        acquireGpsWakeLock();
+        const statusEl = document.getElementById('gpsStatus');
+        if (statusEl) statusEl.innerText = '📡 Statut : Suivi repris (app au premier plan).';
+    } else if (document.visibilityState === 'hidden' && gpsWatchId !== null) {
+        const statusEl = document.getElementById('gpsStatus');
+        if (statusEl) statusEl.innerText = '⏸️ Statut : App en arrière-plan — le suivi peut être ralenti ou coupé par le système (surtout sur iOS). Progression sauvegardée.';
+        sauvegarderDonneesUtilisateur();
+    }
+});
 
 function calculerBMR() {
     const poids = parseFloat(document.getElementById('poids').value) || 75;
@@ -993,7 +1413,7 @@ function renderJournalCardio() {
     if (!tbody) return;
     tbody.innerHTML = '';
     if (journalCardio.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#8ab4f8; padding:10px;">Aucune activité enregistrée aujourd'hui.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#9a9a9a; padding:10px;">Aucune activité enregistrée aujourd'hui.</td></tr>`;
     } else {
         journalCardio.forEach((item, idx) => {
             const tr = document.createElement('tr');
@@ -1057,7 +1477,7 @@ function renderJournalAliments() {
     if (!tbody) return;
     tbody.innerHTML = '';
     if (journalAliments.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#8ab4f8; padding:10px;">Aucun aliment ajouté aujourd'hui.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#9a9a9a; padding:10px;">Aucun aliment ajouté aujourd'hui.</td></tr>`;
     } else {
         journalAliments.forEach((item, idx) => {
             const tr = document.createElement('tr');
@@ -1149,12 +1569,19 @@ function startGPSTracking() {
     document.getElementById('gpsToggleBtn').innerText = '⏹ Arrêter le Suivi GPS';
     document.getElementById('gpsStatus').innerText = '📡 Statut : Recherche du signal GPS...';
     gpsLastPosition = null;
+    gpsSessionStartTime = Date.now();
+    gpsPathPoints = [];
+    const summaryEl = document.getElementById('gpsSessionSummary');
+    if (summaryEl) summaryEl.style.display = 'none';
 
     gpsWatchId = navigator.geolocation.watchPosition(handleGPSUpdate, handleGPSError, {
         enableHighAccuracy: true,
         maximumAge: 1000,
         timeout: 15000
     });
+
+    // Empêche l'écran de se verrouiller pendant le suivi (tant que l'app reste au premier plan)
+    acquireGpsWakeLock();
 }
 
 function stopGPSTracking() {
@@ -1162,9 +1589,30 @@ function stopGPSTracking() {
         navigator.geolocation.clearWatch(gpsWatchId);
         gpsWatchId = null;
     }
+    releaseGpsWakeLock();
     document.getElementById('gpsToggleBtn').innerText = '▶️ Démarrer le Suivi GPS';
     document.getElementById('gpsStatus').innerText = '📡 Statut : Suivi arrêté.';
     gpsLastPosition = null;
+    showGpsSessionSummary();
+    gpsSessionStartTime = null;
+    sauvegarderDonneesUtilisateur();
+}
+
+// Résumé de séance façon Strava : distance, durée, allure, pas
+function showGpsSessionSummary() {
+    const box = document.getElementById('gpsSessionSummary');
+    if (!box || !gpsSessionStartTime) return;
+    const elapsedSec = Math.floor((Date.now() - gpsSessionStartTime) / 1000);
+    const km = gpsTotalDistance / 1000;
+    const paceMinPerKm = km > 0.01 ? (elapsedSec / 60) / km : 0;
+    const paceMin = Math.floor(paceMinPerKm);
+    const paceSec = Math.round((paceMinPerKm - paceMin) * 60);
+
+    document.getElementById('summaryDistance').innerText = `${km.toFixed(2)} km`;
+    document.getElementById('summaryDuration').innerText = formatDuration(elapsedSec);
+    document.getElementById('summaryPace').innerText = km > 0.01 ? `${paceMin}:${String(paceSec).padStart(2, '0')} /km` : '—';
+    document.getElementById('summarySteps').innerText = gpsTotalSteps;
+    box.style.display = 'block';
 }
 
 function handleGPSError(err) {
@@ -1208,6 +1656,17 @@ function handleGPSUpdate(position) {
                 gpsTotalSteps += Math.round(distMeters / STEP_LENGTH_M);
                 statusEl.innerText = '🚶 Statut : Marche détectée, pas comptabilisés.';
                 updateStepsUI();
+                const paceEl = document.getElementById('gpsPaceVal');
+                if (paceEl && gpsSessionStartTime) {
+                    const elapsedMin = (Date.now() - gpsSessionStartTime) / 60000;
+                    const km = gpsTotalDistance / 1000;
+                    if (km > 0.01) {
+                        const pace = elapsedMin / km;
+                        const pMin = Math.floor(pace);
+                        const pSec = Math.round((pace - pMin) * 60);
+                        paceEl.innerText = `${pMin}:${String(pSec).padStart(2, '0')} /km`;
+                    }
+                }
             } else if (speedKmh > WALK_MAX_KMH) {
                 statusEl.innerText = '🚗 Statut : Déplacement rapide détecté (vélo/trottinette/véhicule) — pas ignorés.';
             } else {
@@ -1219,6 +1678,14 @@ function handleGPSUpdate(position) {
     }
 
     gpsLastPosition = { lat: latitude, lon: longitude, time: now };
+
+    // Sauvegarde périodique (toutes les ~10 mises à jour) pour ne rien perdre
+    // si l'app est interrompue par le système pendant le suivi.
+    gpsUpdatesSinceLastSave++;
+    if (gpsUpdatesSinceLastSave >= 10) {
+        gpsUpdatesSinceLastSave = 0;
+        sauvegarderDonneesUtilisateur();
+    }
 }
 
 function updateStepsUI() {
@@ -1334,7 +1801,7 @@ function filtrerEtTrierClassement() {
     const tbody = document.getElementById('tbodyLeaderboard');
     tbody.innerHTML = '';
     if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#8ab4f8; padding:20px;">Aucun athlète ne correspond aux filtres sélectionnés.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#9a9a9a; padding:20px;">Aucun athlète ne correspond aux filtres sélectionnés.</td></tr>`;
         return;
     }
 
@@ -1362,7 +1829,7 @@ let myPeer = null;
 let myPeerId = '';
 let myPseudoP2P = '';
 
-let hostedGroup = null;
+let hostedGroups = {};
 let joinedGroups = {};
 let activeGroupCode = null;
 let activeCall = null;
@@ -1378,6 +1845,8 @@ function connecterAuReseau() {
 
     myPseudoP2P = pseudoInput;
 
+    // Identifiant unique et persistant lié à ce profil (généré une seule fois,
+    // réutilisé à chaque connexion — sert aussi d'identifiant Communauté).
     let deviceSuffix = localStorage.getItem('nattyP2PSuffix');
     if (!deviceSuffix) {
         deviceSuffix = Math.random().toString(36).substring(2, 8);
@@ -1398,6 +1867,9 @@ function connecterAuReseau() {
         document.getElementById('p2pStatus').innerText = '🟢 Connecté au réseau P2P.';
         document.getElementById('p2pSetupPanel').style.display = 'none';
         document.getElementById('p2pMainPanel').style.display = 'block';
+        const idEl = document.getElementById('communityIdDisplay');
+        if (idEl) idEl.innerText = id;
+        registerSelfInDirectory();
         renderGroupList();
         renderActiveChat();
     });
@@ -1433,21 +1905,35 @@ function copierMonId() {
     }).catch(() => alert(`Votre identifiant : ${myPeerId}`));
 }
 
+function copierCodeGroupe(roomCode) {
+    navigator.clipboard.writeText(roomCode).then(() => {
+        const statusEl = document.getElementById('p2pStatus');
+        if (!statusEl) return;
+        const original = statusEl.innerText;
+        statusEl.innerText = '✅ Code du groupe copié !';
+        setTimeout(() => { statusEl.innerText = original; }, 1500);
+    }).catch(() => alert(`Code du groupe : ${roomCode}`));
+}
+
+// Chaque athlète peut désormais héberger PLUSIEURS groupes en parallèle.
+// Le code d'invitation encode l'hôte (votre identifiant unique) + un suffixe
+// de salon, ce qui permet à un même hôte de gérer plusieurs groupes distincts.
 function creerGroupe() {
     const nom = document.getElementById('newGroupName').value.trim();
     if (!nom) return alert('Donnez un nom à votre groupe.');
-    if (hostedGroup) return alert("Vous hébergez déjà un groupe. Un seul groupe hébergé à la fois pour l'instant. Vous pouvez en revanche rejoindre autant de groupes que vous voulez.");
+    if (!myPeer || !myPeerId) return alert('Connectez-vous au réseau avant de créer un groupe.');
 
-    hostedGroup = {
+    const roomCode = `${myPeerId}::${genId().substring(0, 5)}`;
+    hostedGroups[roomCode] = {
         name: nom,
-        roomCode: myPeerId,
+        roomCode,
         connections: {},
         members: [{ id: myPeerId, pseudo: myPseudoP2P }],
         messages: []
     };
-    activeGroupCode = myPeerId;
+    activeGroupCode = roomCode;
     document.getElementById('newGroupName').value = '';
-    hostedGroup.messages.push({ type: 'system', id: genId(), timestamp: Date.now(), text: `Groupe "${nom}" créé. Partagez le code ${myPeerId} pour inviter des athlètes.` });
+    hostedGroups[roomCode].messages.push({ type: 'system', id: genId(), timestamp: Date.now(), text: `Groupe "${nom}" créé. Partagez le code ${roomCode} pour inviter des athlètes.` });
     renderGroupList();
     renderActiveChat();
 }
@@ -1456,18 +1942,19 @@ function rejoindreGroupe() {
     const code = document.getElementById('joinGroupCode').value.trim();
     if (!code) return alert('Entrez un code de groupe valide.');
     if (!myPeer) return alert('Connectez-vous au réseau avant de rejoindre un groupe.');
-    if (code === myPeerId) return alert('Vous ne pouvez pas rejoindre votre propre identifiant.');
-    if (joinedGroups[code] || (hostedGroup && hostedGroup.roomCode === code)) return alert('Vous êtes déjà dans ce groupe.');
+    const hostPeerId = code.includes('::') ? code.split('::')[0] : code;
+    if (hostPeerId === myPeerId && !code.includes('::')) return alert('Vous ne pouvez pas rejoindre votre propre identifiant.');
+    if (joinedGroups[code] || hostedGroups[code]) return alert('Vous êtes déjà dans ce groupe.');
 
     document.getElementById('p2pStatus').innerText = `🔄 Connexion au groupe ${code}...`;
 
-    const conn = myPeer.connect(code, {
+    const conn = myPeer.connect(hostPeerId, {
         reliable: true,
-        metadata: { type: 'group-join', pseudo: myPseudoP2P }
+        metadata: { type: 'group-join', roomCode: code, pseudo: myPseudoP2P }
     });
 
     conn.on('open', () => {
-        joinedGroups[code] = { name: '(en attente...)', hostId: code, conn, members: [], messages: [] };
+        joinedGroups[code] = { name: '(en attente...)', hostId: hostPeerId, conn, members: [], messages: [] };
         activeGroupCode = code;
         document.getElementById('joinGroupCode').value = '';
         document.getElementById('p2pStatus').innerText = '🟢 Connecté au réseau P2P.';
@@ -1495,52 +1982,60 @@ function rejoindreGroupe() {
 function handleIncomingConnection(conn) {
     conn.on('open', () => {
         const meta = conn.metadata || {};
-        if (meta.type === 'group-join' && hostedGroup) {
-            hostedGroup.connections[conn.peer] = conn;
-            hostedGroup.members.push({ id: conn.peer, pseudo: meta.pseudo || 'Athlète' });
+        const grp = meta.type === 'group-join' ? hostedGroups[meta.roomCode] : null;
+        if (grp) {
+            grp.connections[conn.peer] = conn;
+            grp.members.push({ id: conn.peer, pseudo: meta.pseudo || 'Athlète' });
+            registerMemberInDirectory(conn.peer, meta.pseudo || 'Athlète');
 
-            conn.send({ type: 'roster', name: hostedGroup.name, members: hostedGroup.members, history: hostedGroup.messages });
+            conn.send({ type: 'roster', name: grp.name, members: grp.members, history: grp.messages });
 
             const sysMsg = { type: 'system', id: genId(), timestamp: Date.now(), text: `${meta.pseudo || 'Un athlète'} a rejoint le groupe.` };
-            hostedGroup.messages.push(sysMsg);
-            broadcastToGroup(hostedGroup, { type: 'system', text: sysMsg.text, members: hostedGroup.members }, conn.peer);
+            grp.messages.push(sysMsg);
+            broadcastToGroup(grp, { type: 'system', text: sysMsg.text, members: grp.members }, conn.peer);
 
             renderGroupList();
-            if (activeGroupCode === hostedGroup.roomCode) renderActiveChat();
+            if (activeGroupCode === grp.roomCode) renderActiveChat();
         } else {
             conn.close();
         }
     });
 
     conn.on('data', (data) => {
-        if (hostedGroup && hostedGroup.connections[conn.peer]) {
-            handleGroupData(hostedGroup.roomCode, data, conn, true);
-        }
+        const grp = findHostedGroupByPeer(conn.peer);
+        if (grp) handleGroupData(grp.roomCode, data, conn, true);
     });
 
     conn.on('close', () => {
-        if (hostedGroup && hostedGroup.connections[conn.peer]) {
-            const member = hostedGroup.members.find(m => m.id === conn.peer);
-            delete hostedGroup.connections[conn.peer];
-            hostedGroup.members = hostedGroup.members.filter(m => m.id !== conn.peer);
+        const grp = findHostedGroupByPeer(conn.peer);
+        if (grp) {
+            const member = grp.members.find(m => m.id === conn.peer);
+            delete grp.connections[conn.peer];
+            grp.members = grp.members.filter(m => m.id !== conn.peer);
             if (member) {
                 const sysMsg = { type: 'system', id: genId(), timestamp: Date.now(), text: `${member.pseudo} a quitté le groupe.` };
-                hostedGroup.messages.push(sysMsg);
-                broadcastToGroup(hostedGroup, { type: 'system', text: sysMsg.text, members: hostedGroup.members });
+                grp.messages.push(sysMsg);
+                broadcastToGroup(grp, { type: 'system', text: sysMsg.text, members: grp.members });
             }
             renderGroupList();
-            if (activeGroupCode === hostedGroup.roomCode) renderActiveChat();
+            if (activeGroupCode === grp.roomCode) renderActiveChat();
         }
     });
 }
 
+function findHostedGroupByPeer(peerId) {
+    return Object.values(hostedGroups).find(g => g.connections[peerId]) || null;
+}
+
 function handleGroupData(groupCode, data, conn, isHost) {
-    if (isHost && hostedGroup) {
+    if (isHost) {
+        const grp = hostedGroups[groupCode];
+        if (!grp) return;
         if (data.type === 'chat') {
-            hostedGroup.messages.push(data);
-            broadcastToGroup(hostedGroup, data, conn.peer);
+            grp.messages.push(data);
+            broadcastToGroup(grp, data, conn.peer);
             renderGroupList();
-            if (activeGroupCode === hostedGroup.roomCode) renderActiveChat();
+            if (activeGroupCode === grp.roomCode) renderActiveChat();
         }
         return;
     }
@@ -1573,15 +2068,16 @@ function broadcastToGroup(group, data, excludePeerId) {
 }
 
 function getActiveGroupObj() {
-    if (hostedGroup && activeGroupCode === hostedGroup.roomCode) return hostedGroup;
+    if (hostedGroups[activeGroupCode]) return hostedGroups[activeGroupCode];
     if (joinedGroups[activeGroupCode]) return joinedGroups[activeGroupCode];
     return null;
 }
 
 function sendGroupMessage(msg) {
-    if (hostedGroup && activeGroupCode === hostedGroup.roomCode) {
-        hostedGroup.messages.push(msg);
-        broadcastToGroup(hostedGroup, msg);
+    if (hostedGroups[activeGroupCode]) {
+        const grp = hostedGroups[activeGroupCode];
+        grp.messages.push(msg);
+        broadcastToGroup(grp, msg);
         renderActiveChat();
         renderGroupList();
     } else if (joinedGroups[activeGroupCode]) {
@@ -1632,21 +2128,21 @@ function renderGroupList() {
     list.innerHTML = '';
 
     const allGroups = [];
-    if (hostedGroup) allGroups.push({ code: hostedGroup.roomCode, name: hostedGroup.name, members: hostedGroup.members, isHost: true });
+    Object.values(hostedGroups).forEach(g => allGroups.push({ code: g.roomCode, name: g.name, members: g.members, isHost: true }));
     Object.entries(joinedGroups).forEach(([code, g]) => allGroups.push({ code, name: g.name, members: g.members, isHost: false }));
 
     if (allGroups.length === 0) {
-        list.innerHTML = `<div style="text-align:center; color:#8ab4f8; padding:15px; font-size:0.85rem;">Aucun groupe. Créez-en un ou rejoignez-en un avec un code.</div>`;
+        list.innerHTML = `<div style="text-align:center; color:#9a9a9a; padding:15px; font-size:0.85rem;">Aucun groupe. Créez-en un ou rejoignez-en un avec un code.</div>`;
         return;
     }
 
     allGroups.forEach(g => {
         const div = document.createElement('div');
         div.className = 'group-item' + (activeGroupCode === g.code ? ' active' : '');
-        div.onclick = () => { activeGroupCode = g.code; renderGroupList(); renderActiveChat(); };
+        div.onclick = (e) => { if (e.target.closest('.copy-id-btn')) return; activeGroupCode = g.code; renderGroupList(); renderActiveChat(); };
         div.innerHTML = `
             <div class="group-item-name">${g.isHost ? '👑 ' : ''}${escapeHtml(g.name)}</div>
-            <div class="group-item-meta">${g.members.length} membre(s)</div>
+            <div class="group-item-meta">${g.members.length} membre(s) ${g.isHost ? `<button class="copy-id-btn" onclick="copierCodeGroupe('${g.code}')" title="Copier le code d'invitation">📋</button>` : ''}</div>
         `;
         list.appendChild(div);
     });
@@ -1816,46 +2312,52 @@ function toggleCam() {
 }
 
 // =====================================================
-// THÈMES D'ACCENT PERSONNALISABLES
+// THÈMES D'ACCENT : deux cercles chromatiques indépendants
+// (un pour chaque couleur d'accent utilisée dans toute l'interface)
 // =====================================================
-const THEMES = {
-    blue:   { a1: '#00d9ff', a2: '#00ffaa', name: 'Bleu' },
-    purple: { a1: '#b76bff', a2: '#7a2ee6', name: 'Violet' },
-    orange: { a1: '#ff9a3c', a2: '#ff5f1f', name: 'Orange' },
-    green:  { a1: '#39ff88', a2: '#0ad66b', name: 'Vert' },
-    red:    { a1: '#ff4d6d', a2: '#c9184a', name: 'Rouge' }
-};
+function hueToColor(hue) { return `hsl(${Math.round(((hue % 360) + 360) % 360)}, 90%, 58%)`; }
 
-function applyTheme(themeKey) {
-    const t = THEMES[themeKey] || THEMES.blue;
-    document.documentElement.style.setProperty('--neon-blue', t.a1);
-    document.documentElement.style.setProperty('--neon-green', t.a2);
-    localStorage.setItem('theme_choice', themeKey);
-    document.querySelectorAll('.theme-swatch').forEach(s => s.classList.toggle('active', s.dataset.theme === themeKey));
-    const wheel = document.getElementById('colorWheel');
-    if (wheel) wheel.classList.remove('active');
-}
+function pickWheelColor1(event) { applyHue1(angleFromWheelClick(event)); }
+function pickWheelColor2(event) { applyHue2(angleFromWheelClick(event)); }
 
-// Cercle chromatique : clic n'importe où sur le disque pour une teinte libre
-function pickWheelColor(event) {
+function angleFromWheelClick(event) {
     const rect = event.currentTarget.getBoundingClientRect();
     const x = event.clientX - rect.left - rect.width / 2;
     const y = event.clientY - rect.top - rect.height / 2;
-    let angle = Math.atan2(y, x) * 180 / Math.PI;
-    let hue = (angle + 90 + 360) % 360;
-    applyCustomHue(hue);
+    const angle = Math.atan2(y, x) * 180 / Math.PI;
+    return (angle + 90 + 360) % 360;
 }
 
-function applyCustomHue(hue) {
-    const a1 = `hsl(${Math.round(hue)}, 90%, 58%)`;
-    const a2 = `hsl(${Math.round((hue + 35) % 360)}, 90%, 45%)`;
-    document.documentElement.style.setProperty('--neon-blue', a1);
-    document.documentElement.style.setProperty('--neon-green', a2);
-    localStorage.setItem('theme_choice', 'custom');
-    localStorage.setItem('theme_custom_hue', hue);
-    document.querySelectorAll('.theme-swatch').forEach(s => s.classList.remove('active'));
-    const wheel = document.getElementById('colorWheel');
-    if (wheel) wheel.classList.add('active');
+function applyHue1(hue) {
+    const color = hueToColor(hue);
+    document.documentElement.style.setProperty('--neon-blue', color);
+    localStorage.setItem('theme_hue1', hue);
+    const marker = document.getElementById('wheel1Marker');
+    if (marker) positionWheelMarker(marker, hue);
+    if (document.getElementById('radarChart')) renderRadarChart(Object.values(dernieresMoyennes));
+}
+
+function applyHue2(hue) {
+    const color = hueToColor(hue);
+    document.documentElement.style.setProperty('--neon-green', color);
+    localStorage.setItem('theme_hue2', hue);
+    const marker = document.getElementById('wheel2Marker');
+    if (marker) positionWheelMarker(marker, hue);
+    if (document.getElementById('radarChart')) renderRadarChart(Object.values(dernieresMoyennes));
+}
+
+function positionWheelMarker(marker, hue) {
+    const rad = (hue - 90) * Math.PI / 180;
+    const radius = 42; // % du rayon du disque
+    marker.style.left = `${50 + radius * Math.cos(rad)}%`;
+    marker.style.top = `${50 + radius * Math.sin(rad)}%`;
+}
+
+function initThemeWheels() {
+    const hue1 = parseFloat(localStorage.getItem('theme_hue1'));
+    const hue2 = parseFloat(localStorage.getItem('theme_hue2'));
+    applyHue1(isNaN(hue1) ? 187 : hue1);   // ~ cyan par défaut, comme l'ancien --neon-blue
+    applyHue2(isNaN(hue2) ? 160 : hue2);   // ~ vert printemps par défaut, comme l'ancien --neon-green
 }
 
 // =====================================================
@@ -2039,29 +2541,18 @@ function connectHealthApp(provider) {
 }
 
 // =====================================================
-// ROUTINES & SESSIONS EN DIRECT
+// ROUTINES & SESSIONS EN DIRECT (façon Hevy)
 // =====================================================
 let routines = JSON.parse(localStorage.getItem('routines')) || [];
 let routineLogs = JSON.parse(localStorage.getItem('routine_logs')) || [];
 let routineDraftExos = [];
 let activeSession = null;
 let sessionTimerInterval = null;
+let sessionCurrentExoId = null;
+let restTimerInterval = null;
+let restTimeRemaining = 0;
 
-function populateRoutineExoSelect() {
-    const select = document.getElementById('routineExoSelect');
-    if (!select) return;
-    select.innerHTML = '';
-    EXERCISES_DB.forEach(exo => {
-        const opt = document.createElement('option');
-        opt.value = exo.id;
-        opt.innerText = `[${exo.body.toUpperCase()}] ${exo.name}`;
-        select.appendChild(opt);
-    });
-}
-
-function addExoToDraft() {
-    const select = document.getElementById('routineExoSelect');
-    const id = select.value;
+function addExoToDraftById(id) {
     if (!id || routineDraftExos.includes(id)) return;
     routineDraftExos.push(id);
     renderRoutineDraft();
@@ -2108,7 +2599,7 @@ function renderRoutinesList() {
     if (!container) return;
     container.innerHTML = '';
     if (routines.length === 0) {
-        container.innerHTML = '<p class="empty-note">Aucune routine créée pour le moment.</p>';
+        container.innerHTML = '<p class="empty-note">Aucune routine créée pour le moment. Utilisez "Départ Rapide" pour vous entraîner sans routine.</p>';
         return;
     }
     routines.forEach(r => {
@@ -2128,14 +2619,24 @@ function renderRoutinesList() {
 function startSession(routineId) {
     const routine = routines.find(r => r.id === routineId);
     if (!routine) return;
-    activeSession = { routineId, routineName: routine.name, startTime: Date.now(), sets: [] };
+    beginSession(routineId, routine.name);
+}
+
+function quickStartSession() {
+    beginSession(null, 'Séance libre (Départ Rapide)');
+}
+
+function beginSession(routineId, name) {
+    activeSession = { routineId, routineName: name, startTime: Date.now(), sets: [] };
+    sessionCurrentExoId = null;
     document.getElementById('sessionPanel').style.display = 'block';
-    document.getElementById('sessionRoutineName').innerText = routine.name;
-    populateSessionExoSelect(routine.exercises);
+    document.getElementById('sessionRoutineName').innerText = name;
     renderSessionSets();
+    renderCurrentExoPanel();
     if (sessionTimerInterval) clearInterval(sessionTimerInterval);
     sessionTimerInterval = setInterval(updateSessionTimer, 1000);
     updateSessionTimer();
+    renderExoCardGrid();
     document.getElementById('sessionPanel').scrollIntoView({ behavior: 'smooth' });
 }
 
@@ -2148,46 +2649,168 @@ function updateSessionTimer() {
     if (el) el.innerText = `${m}:${s}`;
 }
 
-function populateSessionExoSelect(exoIds) {
-    const select = document.getElementById('sessionExoSelect');
-    select.innerHTML = '';
-    exoIds.forEach(id => {
-        const exo = EXERCISES_DB.find(e => e.id === id);
-        if (!exo) return;
-        const opt = document.createElement('option');
-        opt.value = id;
-        opt.innerText = exo.name;
-        select.appendChild(opt);
+// Choisir un exercice depuis la bibliothèque (bouton 🎯) pour le journaliser
+function selectExoForSessionById(id) {
+    if (!activeSession) {
+        alert("Démarrez d'abord une séance (Départ Rapide ou une routine) avant de journaliser un exercice.");
+        return;
+    }
+    sessionCurrentExoId = id;
+    renderCurrentExoPanel();
+    const panel = document.getElementById('currentExoPanel');
+    if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// Mémoire de performance : préremplit avec la dernière fois que cet exercice a été journalisé
+function findPreviousPerformance(exoId) {
+    let best = null;
+    routineLogs.forEach(log => {
+        log.sets.forEach(s => {
+            if (s.exoId === exoId && (!best || new Date(log.date) > new Date(best.date))) {
+                best = { value: s.value, reps: s.reps, type: s.type, date: log.date };
+            }
+        });
     });
+    return best;
+}
+
+function formatSetType(type) {
+    return { warmup: 'Échauffement', working: 'Travail', dropset: 'Dégressive', failure: 'Échec' }[type] || 'Travail';
+}
+
+function renderCurrentExoPanel() {
+    const panel = document.getElementById('currentExoPanel');
+    if (!panel) return;
+    if (!sessionCurrentExoId) { panel.style.display = 'none'; return; }
+    const exo = EXERCISES_DB.find(e => e.id === sessionCurrentExoId);
+    if (!exo) { panel.style.display = 'none'; return; }
+    panel.style.display = 'block';
+
+    document.getElementById('currentExoIcon').innerHTML = bodyZoneIcon(exo.body);
+    document.getElementById('currentExoName').innerText = exo.name;
+    document.getElementById('sessionValueLabel').innerText = `Valeur (${exo.unit})`;
+
+    const prev = findPreviousPerformance(exo.id);
+    const hintEl = document.getElementById('prevPerfHint');
+    const valueInput = document.getElementById('sessionValue');
+    const repsInput = document.getElementById('sessionReps');
+    if (prev) {
+        const unitLabel = exo.unit === 'kg' ? 'kg' : ` ${exo.unit}`;
+        hintEl.innerText = `📊 Dernière fois : ${prev.value}${unitLabel} × ${prev.reps} (${formatSetType(prev.type)}) — ${new Date(prev.date).toLocaleDateString('fr-FR')}`;
+        valueInput.value = prev.value;
+        repsInput.value = prev.reps;
+    } else {
+        hintEl.innerText = '🆕 Première fois sur cet exercice.';
+        valueInput.value = '';
+        repsInput.value = '';
+    }
 }
 
 function logSet() {
     if (!activeSession) return;
-    const exoId = document.getElementById('sessionExoSelect').value;
-    const weight = parseFloat(document.getElementById('sessionWeight').value) || 0;
-    const reps = parseFloat(document.getElementById('sessionReps').value) || 0;
-    const exo = EXERCISES_DB.find(e => e.id === exoId);
+    if (!sessionCurrentExoId) {
+        alert('Choisissez un exercice dans la bibliothèque (bouton 🎯) avant d\'enregistrer une série.');
+        return;
+    }
+    const exo = EXERCISES_DB.find(e => e.id === sessionCurrentExoId);
     if (!exo) return;
-    activeSession.sets.push({ exoId, body: exo.body, category: exo.category, weight, reps });
+
+    const value = parseFloat(document.getElementById('sessionValue').value) || 0;
+    const reps = parseFloat(document.getElementById('sessionReps').value) || 0;
+    const type = document.getElementById('sessionSetType').value;
+    if (value <= 0) { alert('Entrez une valeur valide.'); return; }
+
+    activeSession.sets.push({ exoId: exo.id, body: exo.body, category: exo.category, unit: exo.unit, value, reps, type, timestamp: Date.now() });
+
+    // Les séries d'échauffement ne comptent pas pour le rang (comme dans Hevy, les PR ignorent le warm-up)
+    if (type !== 'warmup') {
+        applyLoggedPerformance(exo, value);
+        analyserProfilGlobal();
+    }
+
     renderSessionSets();
+    renderCurrentExoPanel();
+    startRestTimer(parseInt(document.getElementById('restDurationInput').value) || 90);
 }
 
 function renderSessionSets() {
     const list = document.getElementById('sessionSetsList');
     if (!list || !activeSession) return;
     list.innerHTML = '';
+    let totalVolume = 0;
+    let best1RM = 0;
+
     activeSession.sets.forEach(s => {
         const exo = EXERCISES_DB.find(e => e.id === s.exoId);
         const li = document.createElement('li');
-        li.innerText = `${exo ? exo.name : s.exoId} — ${s.weight}kg × ${s.reps}`;
+        let extra = '';
+        if (s.unit === 'kg') {
+            totalVolume += s.value * s.reps;
+            const rm = Math.round(s.value * (1 + s.reps / 30));
+            if (rm > best1RM) best1RM = rm;
+            extra = ` · 1RM est. ${rm}kg`;
+        }
+        li.innerHTML = `<span class="set-type-tag set-type-${s.type}">${formatSetType(s.type)}</span> ${exo ? escapeHtml(exo.name) : s.exoId} — ${s.value}${s.unit === 'kg' ? 'kg' : ' ' + s.unit} × ${s.reps}${extra}`;
         list.appendChild(li);
     });
+
     document.getElementById('sessionSetCount').innerText = activeSession.sets.length;
+    const volEl = document.getElementById('sessionVolumeDisplay');
+    if (volEl) volEl.innerText = Math.round(totalVolume).toLocaleString() + ' kg';
+    const rmEl = document.getElementById('session1RMDisplay');
+    if (rmEl) rmEl.innerText = best1RM > 0 ? best1RM + ' kg' : '—';
+}
+
+// --- Minuteur de repos automatique ---
+function startRestTimer(seconds) {
+    clearInterval(restTimerInterval);
+    restTimeRemaining = seconds;
+    updateRestTimerDisplay();
+    const box = document.getElementById('restTimerBox');
+    if (box) { box.style.display = 'flex'; box.classList.remove('rest-timer-done'); }
+    restTimerInterval = setInterval(() => {
+        restTimeRemaining--;
+        updateRestTimerDisplay();
+        if (restTimeRemaining <= 0) {
+            clearInterval(restTimerInterval);
+            playRestBeep();
+            if (box) box.classList.add('rest-timer-done');
+            setTimeout(() => { if (box) box.style.display = 'none'; }, 3000);
+        }
+    }, 1000);
+}
+
+function updateRestTimerDisplay() {
+    const el = document.getElementById('restTimerValue');
+    if (!el) return;
+    const t = Math.max(0, restTimeRemaining);
+    el.innerText = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+}
+
+function skipRestTimer() {
+    clearInterval(restTimerInterval);
+    const box = document.getElementById('restTimerBox');
+    if (box) box.style.display = 'none';
+}
+
+function playRestBeep() {
+    try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = 880;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.3);
+    } catch (e) { /* silence si AudioContext indisponible */ }
 }
 
 function endSession() {
     if (!activeSession) return;
     clearInterval(sessionTimerInterval);
+    skipRestTimer();
     const durationSec = Math.floor((Date.now() - activeSession.startTime) / 1000);
     routineLogs.push({
         id: 's' + genId(),
@@ -2199,8 +2822,14 @@ function endSession() {
     });
     localStorage.setItem('routine_logs', JSON.stringify(routineLogs));
     activeSession = null;
+    sessionCurrentExoId = null;
     document.getElementById('sessionPanel').style.display = 'none';
+    const panel = document.getElementById('currentExoPanel');
+    if (panel) panel.style.display = 'none';
     renderMonthlyReport();
+    renderMuscleRadar();
+    renderExoCardGrid();
+    sauvegarderDonneesUtilisateur();
 }
 
 function isSameMonth(dateStr) {
@@ -2223,7 +2852,7 @@ function renderMonthlyReport() {
 
     monthLogs.forEach(l => {
         l.sets.forEach(s => {
-            totalVolume += (s.weight || 0) * (s.reps || 0);
+            if (s.unit === 'kg') totalVolume += (s.value || 0) * (s.reps || 0);
             bodyCount[s.body] = (bodyCount[s.body] || 0) + 1;
             totalSets++;
         });
@@ -2257,14 +2886,13 @@ function renderMonthlyReport() {
             });
         }
     }
-
-    renderMuscleRadar(bodyCount);
 }
 
 // =====================================================
-// PROFIL : PENTAGONE MUSCULAIRE DU MOIS (issu des routines)
+// PROFIL : PENTAGONE MUSCULAIRE SUR PÉRIODE PERSONNALISABLE
 // =====================================================
 let muscleRadarInstance = null;
+let lastMuscleRadarData = null;
 const MUSCLE_GROUPS_5 = {
     'Pectoraux': ['pectoraux', 'core'],
     'Dos': ['dos'],
@@ -2272,6 +2900,36 @@ const MUSCLE_GROUPS_5 = {
     'Épaules': ['epaules'],
     'Bras': ['bras', 'fullbody']
 };
+
+function getLogsInDateRange(fromDateStr, toDateStr) {
+    const from = fromDateStr ? new Date(fromDateStr + 'T00:00:00') : null;
+    const to = toDateStr ? new Date(toDateStr + 'T23:59:59') : null;
+    return routineLogs.filter(l => {
+        const d = new Date(l.date);
+        if (from && d < from) return false;
+        if (to && d > to) return false;
+        return true;
+    });
+}
+
+function currentMonthRangeStrings() {
+    const now = new Date();
+    const from = new Date(now.getFullYear(), now.getMonth(), 1);
+    const to = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+    const iso = d => d.toISOString().slice(0, 10);
+    return { from: iso(from), to: iso(to) };
+}
+
+// Recalcule le pentagone + points forts/faibles pour la période choisie dans Profil
+function applyProfileDateRange() {
+    const fromEl = document.getElementById('profileRangeFrom');
+    const toEl = document.getElementById('profileRangeTo');
+    if (!fromEl || !toEl) return;
+    const logs = getLogsInDateRange(fromEl.value, toEl.value);
+    const bodyCount = {};
+    logs.forEach(l => l.sets.forEach(s => { bodyCount[s.body] = (bodyCount[s.body] || 0) + 1; }));
+    renderMuscleRadar(bodyCount);
+}
 
 function renderMuscleRadar(bodyCountArg) {
     const ctxEl = document.getElementById('muscleRadarChart');
@@ -2289,6 +2947,7 @@ function renderMuscleRadar(bodyCountArg) {
     const rawData = labels.map(label => MUSCLE_GROUPS_5[label].reduce((sum, z) => sum + (bodyCount[z] || 0), 0));
     const max = Math.max(1, ...rawData);
     const normalized = rawData.map(v => Math.round((v / max) * 100));
+    lastMuscleRadarData = { labels, normalized, hasData: rawData.some(v => v > 0) };
 
     if (muscleRadarInstance) muscleRadarInstance.destroy();
     muscleRadarInstance = new Chart(ctxEl.getContext('2d'), {
@@ -2316,6 +2975,62 @@ function renderMuscleRadar(bodyCountArg) {
             plugins: { legend: { display: false } }
         }
     });
+
+    renderMuscleStrengthsWeaknesses();
+}
+
+// --- Points forts / points faibles + conseils défilants ciblés ---
+const MUSCLE_ADVICE = {
+    'Pectoraux': { tip: "Vos pectoraux progressent lentement ? Essayez de passer à 2 séances par semaine sur cette zone.", exercises: ["Développé couché barre pecs", "Écarté couché haltères pecs", "Dips lestés pecs"] },
+    'Dos': { tip: "Un dos fort protège votre posture et soutient tous vos mouvements de tirage.", exercises: ["Tirage horizontal poulie dos", "Traction pronation dos", "Rowing haltère unilatéral dos"] },
+    'Jambes': { tip: "Les jambes portent tout le reste : ne les négligez pas malgré la difficulté du jour de jambes.", exercises: ["Squat arrière barre jambes", "Presse à cuisses jambes", "Fentes bulgares jambes"] },
+    'Épaules': { tip: "Des épaules stables améliorent la technique de tous vos mouvements de poussée.", exercises: ["Développé militaire barre épaules", "Élévations latérales haltères épaules", "Face pull poulie épaules"] },
+    'Bras': { tip: "Les bras répondent bien à un volume modéré mais régulier, 2 à 3 fois par semaine.", exercises: ["Curl biceps haltères bras", "Extension triceps poulie bras", "Dips triceps banc bras"] }
+};
+
+let weakAdviceIndex = 0;
+let weakAdviceInterval = null;
+
+function renderMuscleStrengthsWeaknesses() {
+    const box = document.getElementById('muscleStrengthsWeaknesses');
+    if (!box || !lastMuscleRadarData) return;
+
+    if (!lastMuscleRadarData.hasData) {
+        box.innerHTML = '<p class="empty-note">Journalisez des séries dans Routine pour voir vos points forts et points faibles ici.</p>';
+        const adviceBox = document.getElementById('weakPointAdvice');
+        if (adviceBox) adviceBox.innerText = '';
+        clearInterval(weakAdviceInterval);
+        return;
+    }
+
+    const { labels, normalized } = lastMuscleRadarData;
+    let maxIdx = 0, minIdx = 0;
+    normalized.forEach((v, i) => {
+        if (v > normalized[maxIdx]) maxIdx = i;
+        if (v < normalized[minIdx]) minIdx = i;
+    });
+    const strong = labels[maxIdx], weak = labels[minIdx];
+
+    box.innerHTML = `
+        <div class="strength-weakness-row">
+            <div class="sw-card sw-strong">💪 <b>Point fort</b><br>${escapeHtml(strong)} — ${normalized[maxIdx]}%</div>
+            <div class="sw-card sw-weak">⚠️ <b>Point faible</b><br>${escapeHtml(weak)} — ${normalized[minIdx]}%</div>
+        </div>
+    `;
+    startWeakPointAdviceCarousel(weak);
+}
+
+function startWeakPointAdviceCarousel(weakLabel) {
+    clearInterval(weakAdviceInterval);
+    const box = document.getElementById('weakPointAdvice');
+    const advice = MUSCLE_ADVICE[weakLabel];
+    if (!box || !advice) { if (box) box.innerText = ''; return; }
+
+    const items = [advice.tip, ...advice.exercises.map(e => `🏋️ Exercice conseillé : ${e}`)];
+    weakAdviceIndex = 0;
+    const render = () => { box.innerText = items[weakAdviceIndex % items.length]; };
+    render();
+    weakAdviceInterval = setInterval(() => { weakAdviceIndex++; render(); }, 4500);
 }
 
 // =====================================================
@@ -2325,6 +3040,39 @@ function renderMuscleRadar(bodyCountArg) {
 // prête à interroger une vraie API plus tard, sans profils inventés.
 // =====================================================
 let communityDirectory = JSON.parse(localStorage.getItem('community_directory')) || [];
+
+function saveCommunityDirectory() {
+    localStorage.setItem('community_directory', JSON.stringify(communityDirectory));
+}
+
+// On ne peuple ce répertoire qu'avec de VRAIES personnes rencontrées via un
+// groupe P2P (soi-même, ou un membre qui a rejoint/hébergé un groupe avec
+// vous) — jamais de profils inventés.
+function registerSelfInDirectory() {
+    if (!myPeerId) return;
+    const rankIndex = Math.min(RANKS.length - 1, Math.floor((dernierGlobalScore / 100) * RANKS.length));
+    let entry = communityDirectory.find(p => p.id === myPeerId);
+    if (!entry) {
+        entry = { id: myPeerId, name: myPseudoP2P, bio: "C'est vous", rank: RANKS[rankIndex] };
+        communityDirectory.push(entry);
+    } else {
+        entry.name = myPseudoP2P;
+        entry.rank = RANKS[rankIndex];
+    }
+    saveCommunityDirectory();
+}
+
+function registerMemberInDirectory(peerId, pseudo) {
+    if (!peerId) return;
+    let entry = communityDirectory.find(p => p.id === peerId);
+    if (!entry) {
+        entry = { id: peerId, name: pseudo || 'Athlète', bio: 'Rencontré(e) via un groupe', rank: '' };
+        communityDirectory.push(entry);
+    } else if (pseudo) {
+        entry.name = pseudo;
+    }
+    saveCommunityDirectory();
+}
 let following = JSON.parse(localStorage.getItem('following')) || [];
 let communitySearchQuery = '';
 
@@ -2389,6 +3137,9 @@ window.onload = () => {
 
     initFirebase();
     chargerDepuisLocalStorage();
+    chargerHistoriqueQuotidien();
+    verifierChangementDeJour();
+    renderNutritionHistory();
 
     filterExercises();
     analyserProfilGlobal();
@@ -2403,14 +3154,8 @@ window.onload = () => {
     updateNutritionProgress();
     filtrerEtTrierClassement();
 
-    // Thème d'accent
-    const savedTheme = localStorage.getItem('theme_choice') || 'blue';
-    if (savedTheme === 'custom') {
-        const hue = parseFloat(localStorage.getItem('theme_custom_hue'));
-        applyCustomHue(isNaN(hue) ? 200 : hue);
-    } else {
-        applyTheme(savedTheme);
-    }
+    // Thème d'accent (deux cercles chromatiques indépendants)
+    initThemeWheels();
 
     // Accueil
     startTipCarousel();
@@ -2418,10 +3163,16 @@ window.onload = () => {
     renderTodos();
 
     // Routine
-    populateRoutineExoSelect();
     renderRoutineDraft();
     renderRoutinesList();
     renderMonthlyReport();
+
+    // Profil : pentagone musculaire sur la période en cours par défaut
+    const range = currentMonthRangeStrings();
+    const fromEl = document.getElementById('profileRangeFrom');
+    const toEl = document.getElementById('profileRangeTo');
+    if (fromEl) fromEl.value = range.from;
+    if (toEl) toEl.value = range.to;
     renderMuscleRadar();
 
     // Communauté
