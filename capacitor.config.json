@@ -1,0 +1,29 @@
+{
+  "appId": "com.elitenatty.app",
+  "appName": "Shred",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "backgroundColor": "#0a0a0a",
+  "android": {
+    "backgroundColor": "#0a0a0a"
+  },
+  "ios": {
+    "backgroundColor": "#0a0a0a",
+    "contentInset": "always"
+  },
+  "plugins": {
+    "BackgroundGeolocation": {
+      "backgroundMessage": "Suivi de votre marche en cours...",
+      "backgroundTitle": "Shred"
+    },
+    "GoogleAuth": {
+      "scopes": ["profile", "email"],
+      "serverClientId": "953699005517-mhb8fonnksr8kj1hj3b56oe8kqefu4k7.apps.googleusercontent.com",
+      "forceCodeForRefreshToken": true
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon",
+      "iconColor": "#00d9ff"
+    }
+  }
+}

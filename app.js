@@ -149,63 +149,91 @@ const FORCE_POOL = {
         "Développé incliné haltères pecs", "Développé décliné haltères pecs", "Écarté couché haltères pecs",
         "Écarté poulie vis-à-vis pecs", "Pompes lestées pecs", "Développé machine convergente pecs",
         "Dips lestés pecs", "Développé Smith machine pecs", "Pull-over haltère pecs",
-        "Écarté incliné haltères pecs", "Presse pecs assise"
+        "Écarté incliné haltères pecs", "Presse pecs assise",
+        "Développé couché prise serrée pecs", "Développé couché prise large pecs", "Écarté couché câble pecs",
+        "Pec deck machine pecs", "Développé haltères au sol pecs", "Pompes diamant pecs",
+        "Pompes prise large pecs", "Développé guidé Hammer pecs", "Écarté décliné câble pecs",
+        "Développé couché prise neutre pecs", "Écarté machine assis pecs"
     ],
     dos: [
         "Soulevé de terre barre dos", "Rowing barre dos", "Rowing haltère unilatéral dos",
         "Tirage horizontal poulie dos", "Tirage vertical prise large dos", "Tirage vertical prise serrée dos",
         "Traction pronation dos", "Traction supination dos", "Rowing T-bar dos",
         "Good morning barre dos", "Rowing poulie basse dos", "Tirage nuque poulie dos",
-        "Soulevé de terre roumain dos", "Hyperextensions lestées dos"
+        "Soulevé de terre roumain dos", "Hyperextensions lestées dos",
+        "Tirage horizontal prise neutre dos", "Rowing renversé dos", "Rowing Pendlay dos",
+        "Rowing Yates dos", "Tirage vertical machine dos", "Shrugs barre dos",
+        "Traction lestée dos", "Traction assistée machine dos", "Rowing haltères buste penché dos",
+        "Soulevé de terre sumo dos", "Soulevé de terre déficit dos"
     ],
     jambes: [
         "Squat arrière barre jambes", "Squat avant barre jambes", "Presse à cuisses jambes",
         "Fentes haltères jambes", "Fentes bulgares jambes", "Leg curl allongé jambes",
         "Leg extension jambes", "Hip thrust barre jambes", "Mollets debout jambes",
         "Squat gobelet jambes", "Soulevé de terre jambes tendues jambes", "Presse unilatérale jambes",
-        "Squat sumo haltère jambes", "Step-up banc jambes"
+        "Squat sumo haltère jambes", "Step-up banc jambes",
+        "Squat bulgare haltères jambes", "Squat hack machine jambes", "Fentes marchées jambes",
+        "Fentes arrière jambes", "Leg curl assis jambes", "Extension mollets assis jambes",
+        "Squat pause jambes", "Good morning jambes tendues jambes", "Hip thrust machine jambes",
+        "Adducteurs machine jambes", "Abducteurs machine jambes", "Box squat jambes",
+        "Mollets presse à cuisses jambes"
     ],
     epaules: [
         "Développé militaire barre épaules", "Développé Arnold haltères épaules", "Élévations latérales haltères épaules",
         "Élévations frontales haltères épaules", "Oiseau élévations arrière épaules", "Rowing menton barre épaules",
         "Développé épaules machine", "Face pull poulie épaules", "Shrugs haltères épaules",
         "Développé assis haltères épaules", "Élévations latérales poulie épaules", "Développé Smith épaules",
-        "Rotation externe poulie épaules", "Y-raise haltères épaules"
+        "Rotation externe poulie épaules", "Y-raise haltères épaules",
+        "Développé nuque barre épaules", "Élévations latérales câble unilatéral épaules", "Rear delt fly machine épaules",
+        "Landmine press épaules", "Cuban press épaules", "Élévations frontales barre épaules",
+        "Push press épaules", "Développé Viking épaules", "Rotation interne poulie épaules"
     ],
     bras: [
         "Curl biceps barre bras", "Curl biceps haltères bras", "Curl marteau haltères bras",
         "Curl pupitre bras", "Extension triceps poulie bras", "Extension triceps barre EZ bras",
         "Dips triceps banc bras", "Kickback triceps haltère bras", "Curl concentration bras",
         "Extension triceps haltère nuque bras", "Curl poulie basse bras", "Extension triceps poulie corde bras",
-        "Curl inversé barre bras", "Presse française barre bras"
+        "Curl inversé barre bras", "Presse française barre bras",
+        "Curl araignée bras", "Curl 21 bras", "Curl câble bras",
+        "Extension triceps unilatérale bras", "Skull crusher bras", "Dips machine bras",
+        "Curl incliné haltères bras", "Extension triceps haltère unilatérale bras", "Curl Zottman bras",
+        "Presse à bras machine bras"
     ],
     core: [
         "Gainage planche core", "Crunch lesté core", "Relevé de jambes suspendu core",
         "Russian twist lesté core", "Ab wheel rollout core", "Crunch poulie haute core",
         "Gainage latéral core", "Mountain climbers core", "Hollow body hold core",
         "Sit-up lesté core", "Crunch machine core", "Relevé de genoux suspendu core",
-        "Gainage dynamique core", "Twist poulie debout core"
+        "Gainage dynamique core", "Twist poulie debout core",
+        "Cable crunch core", "Dragon flag core", "Toes to bar core",
+        "Gainage RKC core", "Pallof press core", "Windshield wipers core",
+        "V-ups core", "Roue abdominale genoux core", "Crunch inversé core",
+        "Gainage latéral rotation core"
     ],
     fullbody: [
         "Burpees fullbody", "Thrusters haltères fullbody", "Clean and press fullbody",
         "Kettlebell swing fullbody", "Wall balls fullbody", "Man makers fullbody",
         "Turkish get-up fullbody", "Snatch haltère fullbody", "Bear crawl fullbody",
-        "Devil press fullbody", "Farmer carry lesté fullbody", "Sled push fullbody"
+        "Devil press fullbody", "Farmer carry lesté fullbody", "Sled push fullbody",
+        "Complexe haltères fullbody", "Assault bike sprint fullbody", "Ski erg fullbody",
+        "Battle rope fullbody", "Tire flip fullbody", "Yoke walk fullbody",
+        "Prowler push fullbody", "Sandbag clean fullbody", "Zercher squat fullbody"
     ]
 };
 
 let forceCounter = 1;
+const FORCE_CAP = 250;
 bodyParts.forEach(bp => {
     FORCE_POOL[bp].forEach(name => {
-        if (forceCounter > 100) return;
+        if (forceCounter > FORCE_CAP) return;
         EXERCISES_DB.push({ id: `f${forceCounter}`, name, category: 'force', body: bp, unit: 'kg' });
         forceCounter++;
     });
 });
-// Complète jusqu'à 100 si le pool ci-dessus tombe un peu court, en recyclant des variantes.
+// Complète jusqu'au quota si le pool ci-dessus tombe un peu court, en recyclant des variantes.
 let fillIdx = 0;
 const allForceNames = bodyParts.flatMap(bp => FORCE_POOL[bp].map(name => ({ name: name + ' (variante)', body: bp })));
-while (forceCounter <= 100) {
+while (forceCounter <= FORCE_CAP) {
     const item = allForceNames[fillIdx % allForceNames.length];
     EXERCISES_DB.push({ id: `f${forceCounter}`, name: item.name, category: 'force', body: item.body, unit: 'kg' });
     forceCounter++;
@@ -220,7 +248,14 @@ const maitriseList = [
     { name: "One Arm Chin-up", body: 'bras' }, { name: "V-Sit Isométrique", body: 'core' }, { name: "Impossible Dips", body: 'pectoraux' },
     { name: "Mana Hold", body: 'core' }, { name: "Ring Maltese", body: 'pectoraux' },
     { name: "HSPU en Profondeur", body: 'epaules' }, { name: "Traction 1 Bras Assistée", body: 'dos' }, { name: "Planche Lean 30s", body: 'core' },
-    { name: "Korean Dips", body: 'pectoraux' }, { name: "Hephaestus", body: 'fullbody' }
+    { name: "Korean Dips", body: 'pectoraux' }, { name: "Hephaestus", body: 'fullbody' },
+    { name: "Tuck Planche", body: 'epaules' }, { name: "Advanced Tuck Planche", body: 'epaules' }, { name: "Straddle Planche", body: 'epaules' },
+    { name: "Tuck Front Lever", body: 'dos' }, { name: "Advanced Tuck Front Lever", body: 'dos' }, { name: "Straddle Front Lever", body: 'dos' },
+    { name: "Ring Support Hold", body: 'epaules' }, { name: "Ring Dips Stricts", body: 'pectoraux' }, { name: "Iron Cross Progression", body: 'pectoraux' },
+    { name: "Pistol Squat sur Box", body: 'jambes' }, { name: "Shrimp Squat", body: 'jambes' }, { name: "Nordic Curl", body: 'jambes' },
+    { name: "Elbow Lever", body: 'core' }, { name: "Superman Hold", body: 'dos' }, { name: "180° Pirouette Barre", body: 'core' },
+    { name: "Typewriter Pull-up", body: 'dos' }, { name: "Archer Push-up", body: 'pectoraux' }, { name: "Handstand Freestanding 60s", body: 'epaules' },
+    { name: "Skin the Cat", body: 'dos' }, { name: "Rings Muscle-up Lent", body: 'dos' }
 ];
 maitriseList.forEach((item, idx) => {
     EXERCISES_DB.push({ id: `m${idx + 1}`, name: item.name, category: 'maitrise', body: item.body, unit: 'reps/sec' });
@@ -234,7 +269,11 @@ const vitesseList = [
     { name: "Sprint Rameur 500m", body: 'dos' }, { name: "Suicide Sprints", body: 'jambes' }, { name: "Sprint Hill Climb 50m", body: 'jambes' },
     { name: "Skater Jumps Vitesse", body: 'jambes' }, { name: "Single Leg Bounds", body: 'jambes' },
     { name: "Sprint 400m", body: 'jambes' }, { name: "Footwork Cone Drill", body: 'jambes' }, { name: "Sprint 10m Réaction", body: 'jambes' },
-    { name: "Navette Luc Léger Vitesse", body: 'jambes' }, { name: "Sprint Assault Bike 10s", body: 'fullbody' }
+    { name: "Navette Luc Léger Vitesse", body: 'jambes' }, { name: "Sprint Assault Bike 10s", body: 'fullbody' },
+    { name: "Sprint 20m", body: 'jambes' }, { name: "Sprint 50m", body: 'jambes' }, { name: "Sprint 80m", body: 'jambes' },
+    { name: "Navette 5-10-5", body: 'jambes' }, { name: "Illinois Agility Test", body: 'jambes' },
+    { name: "Sprint Côte 30m", body: 'jambes' }, { name: "Sprint Sable 40m", body: 'jambes' }, { name: "Sprint Résisté Parachute", body: 'jambes' },
+    { name: "Sprint Traîneau Léger", body: 'jambes' }, { name: "Réaction Départ Blocks", body: 'jambes' }
 ];
 vitesseList.forEach((item, idx) => {
     EXERCISES_DB.push({ id: `v${idx + 1}`, name: item.name, category: 'vitesse', body: item.body, unit: 'sec' });
@@ -248,7 +287,11 @@ const enduranceList = [
     { name: "Planche Ventrale Max", body: 'core' }, { name: "Marche Farmer Carry 1km", body: 'bras' }, { name: "Assault Bike 100 Cal", body: 'fullbody' },
     { name: "1000 Corde à sauter", body: 'jambes' }, { name: "Course de Montagne 15km", body: 'jambes' },
     { name: "Natation 500m", body: 'fullbody' }, { name: "Rowing 5000m", body: 'dos' }, { name: "Trail 20km", body: 'jambes' },
-    { name: "Murph Challenge", body: 'fullbody' }, { name: "Test Marche Kinesio 2km", body: 'jambes' }
+    { name: "Murph Challenge", body: 'fullbody' }, { name: "Test Marche Kinesio 2km", body: 'jambes' },
+    { name: "Semi-Marathon 21km", body: 'jambes' }, { name: "Course 15 km", body: 'jambes' }, { name: "Vélo 40km", body: 'jambes' },
+    { name: "Rameur 10000m", body: 'dos' }, { name: "Natation 3000m", body: 'fullbody' }, { name: "Trail 30km", body: 'jambes' },
+    { name: "EMOM 30min Fullbody", body: 'fullbody' }, { name: "AMRAP 20min", body: 'fullbody' }, { name: "Marche Rucking 10km", body: 'jambes' },
+    { name: "Ironman 70.3", body: 'fullbody' }
 ];
 enduranceList.forEach((item, idx) => {
     EXERCISES_DB.push({ id: `e${idx + 1}`, name: item.name, category: 'endurance', body: item.body, unit: 'min' });
@@ -262,7 +305,11 @@ const explosionList = [
     { name: "Depth Jump", body: 'jambes' }, { name: "Medicine Ball Slam", body: 'core' }, { name: "Détente une jambe", body: 'jambes' },
     { name: "Squat Jump Lesté", body: 'jambes' }, { name: "Tuck Jump 30s", body: 'jambes' },
     { name: "Saut Hauteur Haie", body: 'jambes' }, { name: "Snatch Haltère Explosif", body: 'epaules' }, { name: "Broad Jump Triple", body: 'jambes' },
-    { name: "Saut départ à genoux", body: 'jambes' }, { name: "Clean High Pull", body: 'dos' }
+    { name: "Saut départ à genoux", body: 'jambes' }, { name: "Clean High Pull", body: 'dos' },
+    { name: "Hang Clean", body: 'dos' }, { name: "Hang Snatch", body: 'epaules' }, { name: "Jerk Fendu", body: 'epaules' },
+    { name: "Box Jump Series 5x", body: 'jambes' }, { name: "Lancer Medball Poitrine", body: 'pectoraux' }, { name: "Bond Latéral", body: 'jambes' },
+    { name: "Pompes Explosives Claquées Hautes", body: 'pectoraux' }, { name: "Squat to Box Jump", body: 'jambes' }, { name: "Kettlebell Snatch Explosif", body: 'epaules' },
+    { name: "Réactivité Plyo Ladder", body: 'jambes' }
 ];
 explosionList.forEach((item, idx) => {
     EXERCISES_DB.push({ id: `x${idx + 1}`, name: item.name, category: 'explosion', body: item.body, unit: 'cm/kg' });
@@ -296,18 +343,8 @@ function toggleSidebar() {
     if (backdrop) backdrop.classList.toggle('visible', !sidebar.classList.contains('closed'));
 }
 
-// Appelé depuis la barre de navigation mobile (bas d'écran, style app native)
-function switchTabFromBottomNav(tabId) {
-    switchTabFromSelect(tabId);
-    const tabSelectEl = document.getElementById('tabSelect');
-    if (tabSelectEl) tabSelectEl.value = tabId;
-    // Referme la sidebar si elle était ouverte (ex: choix fait depuis le tiroir puis clic bas d'écran)
-    const sidebar = document.getElementById('sidebar');
-    if (sidebar && !sidebar.classList.contains('closed') && window.innerWidth <= 768) toggleSidebar();
-}
-
-function syncMobileTabbarActive(tabId) {
-    document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+function syncSidebarNavActive(tabId) {
+    document.querySelectorAll('.sidebar-nav-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tabId);
     });
 }
@@ -315,7 +352,7 @@ function syncMobileTabbarActive(tabId) {
 function switchTabFromSelect(tabId) {
     document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
     document.getElementById(tabId).classList.add('active');
-    syncMobileTabbarActive(tabId);
+    syncSidebarNavActive(tabId);
 
     if (tabId === 'profileTab') {
         calculerIMC();
@@ -323,21 +360,21 @@ function switchTabFromSelect(tabId) {
         renderWeightChart();
         calculerProgressionPoids();
         const fromEl = document.getElementById('profileRangeFrom');
-        if (fromEl && fromEl.value) applyProfileDateRange();
-        else renderMuscleRadar();
+        if (fromEl && fromEl.value) appliquerPeriodeBilan();
+        else definirPeriodePreset('mois'); // période par défaut à la première ouverture
     } else if (tabId === 'nutritionTab') {
         calculerBMR();
         renderJournalCardio();
         renderJournalAliments();
         renderHydration();
         updateNutritionProgress();
-        initGpsMap();
     } else if (tabId === 'leaderboardTab') {
         filtrerEtTrierClassement();
     } else if (tabId === 'routineTab') {
         renderExoCardGrid();
         renderRoutinesList();
         renderMonthlyReport();
+        initGpsMap();
     } else if (tabId === 'communityTab') {
         const pseudoInput = document.getElementById('p2pPseudoInput');
         if (pseudoInput && !pseudoInput.value && currentUser && currentUser.email) {
@@ -345,6 +382,13 @@ function switchTabFromSelect(tabId) {
         }
         renderCommunity();
         if (myPeer) { renderGroupList(); renderActiveChat(); }
+    }
+
+    // La sidebar se range automatiquement après un choix sur mobile
+    // (reste ouverte sur desktop où l'espace ne manque pas).
+    if (window.innerWidth <= 768) {
+        const sidebar = document.getElementById('sidebar');
+        if (sidebar && !sidebar.classList.contains('closed')) toggleSidebar();
     }
 }
 
@@ -376,10 +420,20 @@ function switchCommunitySubTab(which) {
 function initFirebase() {
     if (!firebaseConfig.apiKey || firebaseConfig.apiKey.startsWith('REMPLACEZ')) {
         console.warn('⚠️ Firebase non configuré : mode local uniquement. Collez votre firebaseConfig en haut de app.js.');
-        const statusEl = document.getElementById('authStatus');
-        if (statusEl) statusEl.innerText = '⚠️ Compte cloud non configuré (mode local)';
+        setCloudStatusMessage('⚠️ Compte cloud non configuré (mode local)');
         return;
     }
+
+    // Les SDK Firebase sont chargés via des <script> CDN dans le <head>.
+    // S'ils n'ont pas pu se charger (pas de connexion internet, CDN bloqué
+    // par un bloqueur de pub/pare-feu, ou app ouverte en double-clic sur le
+    // fichier sans serveur), l'objet global "firebase" n'existe pas.
+    if (typeof firebase === 'undefined') {
+        console.error('⚠️ Le SDK Firebase ne s\'est pas chargé (vérifiez votre connexion internet ou un bloqueur de script).');
+        setCloudStatusMessage('⚠️ Service cloud injoignable (pas de connexion internet ?) — mode local');
+        return;
+    }
+
     try {
         firebase.initializeApp(firebaseConfig);
         auth = firebase.auth();
@@ -388,7 +442,17 @@ function initFirebase() {
         auth.onAuthStateChanged(handleAuthStateChanged);
     } catch (e) {
         console.error('Erreur init Firebase :', e);
+        setCloudStatusMessage('⚠️ Erreur de connexion au service cloud (' + (e.code || e.message || 'inconnue') + ') — mode local');
     }
+}
+
+// Met à jour tous les indicateurs de statut cloud visibles dans l'UI
+// (au lieu de laisser le texte par défaut du HTML figé indéfiniment).
+function setCloudStatusMessage(msg) {
+    const statusEl = document.getElementById('authStatus');
+    if (statusEl) statusEl.innerText = msg;
+    const lbEl = document.getElementById('leaderboardModeInfo');
+    if (lbEl) lbEl.innerText = msg + ' — le classement et le profil restent visibles uniquement sur cet appareil.';
 }
 
 function traduireErreurFirebase(err) {
@@ -440,23 +504,50 @@ function logout() {
     }
 }
 
-// Connexion rapide avec Google — utilise le vrai Firebase Auth déjà configuré
-// (popup Google réel, pas une démo, puisque firebase.auth() est disponible ici).
-function quickGoogleLogin() {
+// Connexion rapide avec Google — utilise le vrai Firebase Auth déjà configuré.
+// Sur le web/PWA : popup Google standard (signInWithPopup).
+// Dans l'app native (APK/iOS via Capacitor) : la popup web est bloquée par Google
+// dans les WebView natives, donc on passe par le plugin de connexion Google natif,
+// puis on relie le résultat à Firebase Auth avec le token obtenu.
+async function quickGoogleLogin() {
     const errEl = document.getElementById('authError');
     if (errEl) errEl.innerText = '';
     if (!firebaseReady) {
         if (errEl) errEl.innerText = "Compte cloud non configuré pour l'instant.";
         return;
     }
+
+    if (isNativeApp() && window.Capacitor.Plugins.GoogleAuth) {
+        try {
+            const googleUser = await window.Capacitor.Plugins.GoogleAuth.signIn();
+            const idToken = googleUser.authentication && googleUser.authentication.idToken;
+            if (!idToken) throw new Error('Aucun token reçu de Google.');
+            const credential = firebase.auth.GoogleAuthProvider.credential(idToken);
+            await auth.signInWithCredential(credential);
+        } catch (err) {
+            console.error('Erreur connexion Google native :', err);
+            if (errEl) errEl.innerText = "Connexion Google impossible (" + (err.message || 'erreur inconnue') + ").";
+        }
+        return;
+    }
+
     const provider = new firebase.auth.GoogleAuthProvider();
     auth.signInWithPopup(provider).catch(err => {
         if (errEl) errEl.innerText = traduireErreurFirebase(err);
     });
 }
 
+// Initialise le plugin Google natif au démarrage (app empaquetée uniquement).
+// Sans appel préalable à initialize(), signIn() échoue silencieusement.
+function initGoogleAuthNative() {
+    if (isNativeApp() && window.Capacitor.Plugins.GoogleAuth) {
+        try { window.Capacitor.Plugins.GoogleAuth.initialize(); } catch (e) { console.warn('Init GoogleAuth natif :', e); }
+    }
+}
+
 function updateAuthUI() {
     const statusEl = document.getElementById('authStatus');
+    const lbEl = document.getElementById('leaderboardModeInfo');
     if (currentUser) {
         document.getElementById('authForm').style.display = 'none';
         document.getElementById('userInfo').style.display = 'block';
@@ -464,12 +555,18 @@ function updateAuthUI() {
         statusEl.innerText = '🟢 Connecté — progression synchronisée dans le cloud';
         document.getElementById('authPassword').value = '';
         document.getElementById('authError').innerText = '';
+        if (lbEl) lbEl.innerText = '🟢 Connecté(e) : votre profil publié sera visible dans le classement mondial partagé.';
     } else {
         document.getElementById('authForm').style.display = 'block';
         document.getElementById('userInfo').style.display = 'none';
         statusEl.innerText = firebaseReady
             ? '☁️ Non connecté (progression sauvegardée sur cet appareil uniquement)'
             : '⚠️ Compte cloud non configuré (mode local)';
+        if (lbEl) {
+            lbEl.innerText = firebaseReady
+                ? '☁️ Connectez-vous à votre compte pour publier votre profil dans le classement mondial partagé. En mode hors-ligne, seul votre appareil voit votre publication.'
+                : '⚠️ Compte cloud non configuré (mode local) — le classement reste local à cet appareil.';
+        }
     }
 }
 
@@ -508,7 +605,8 @@ function collecterDonneesApp() {
             nutritionGoals: nutritionGoals,
             hydrationFilled: hydrationFilled,
             gpsTotalSteps: gpsTotalSteps,
-            gpsTotalDistance: gpsTotalDistance
+            gpsTotalDistance: gpsTotalDistance,
+            gpsStepsCountedInCalories: gpsStepsCountedInCalories
         },
         updatedAt: Date.now()
     };
@@ -517,7 +615,7 @@ function collecterDonneesApp() {
 function sauvegarderDonneesUtilisateur() {
     const data = collecterDonneesApp();
     try {
-        localStorage.setItem('elite_natty_save', JSON.stringify(data));
+        localStorage.setItem('shred_save', JSON.stringify(data));
     } catch (e) {
         console.warn('localStorage indisponible :', e);
     }
@@ -566,6 +664,7 @@ function appliquerDonneesApp(data) {
         if (n.hydrationFilled) hydrationFilled = n.hydrationFilled;
         if (typeof n.gpsTotalSteps === 'number') gpsTotalSteps = n.gpsTotalSteps;
         if (typeof n.gpsTotalDistance === 'number') gpsTotalDistance = n.gpsTotalDistance;
+        if (typeof n.gpsStepsCountedInCalories === 'number') gpsStepsCountedInCalories = n.gpsStepsCountedInCalories;
     }
 
     // Rafraîchir toute l'interface avec les données chargées
@@ -597,7 +696,17 @@ function chargerDepuisFirestore() {
 
 function chargerDepuisLocalStorage() {
     try {
-        const raw = localStorage.getItem('elite_natty_save');
+        // Migration transparente depuis l'ancien nom de l'app (Élite Natty -> Shred) :
+        // si une ancienne sauvegarde existe et qu'aucune nouvelle n'a encore été créée,
+        // on la reprend telle quelle pour ne perdre aucune progression.
+        let raw = localStorage.getItem('shred_save');
+        if (!raw) {
+            const legacy = localStorage.getItem('elite_natty_save');
+            if (legacy) {
+                raw = legacy;
+                localStorage.setItem('shred_save', legacy);
+            }
+        }
         if (raw) appliquerDonneesApp(JSON.parse(raw));
     } catch (e) {
         console.warn('Erreur lecture sauvegarde locale :', e);
@@ -658,6 +767,7 @@ function archiverEtReinitialiserJournee(cléDateAArchiver) {
     hydrationFilled = Array(hydrationFilled.length || 15).fill(false);
     gpsTotalSteps = 0;
     gpsTotalDistance = 0;
+    gpsStepsCountedInCalories = 0;
 }
 
 function verifierChangementDeJour() {
@@ -837,12 +947,13 @@ function renderExoCardGrid() {
     if (countEl) countEl.innerText = filtered.length;
 
     grid.innerHTML = '';
-    filtered.slice(0, 60).forEach(exo => {
+    const visibles = filtered.slice(0, 60);
+    visibles.forEach(exo => {
         const card = document.createElement('div');
         card.className = 'exo-card';
         const best = savedScores[exo.id];
         card.innerHTML = `
-            <div class="exo-card-icon">${bodyZoneIcon(exo.body)}</div>
+            <div class="exo-card-icon" id="exoIcon-${exo.id}">${bodyZoneIcon(exo.body)}</div>
             <div class="exo-card-body">
                 <div class="exo-card-name">${escapeHtml(exo.name)}</div>
                 <div class="exo-card-meta">${exo.body} · ${exo.unit}${best ? ` · record ${best.perf}${exo.unit === 'kg' ? 'kg' : ''}` : ''}</div>
@@ -857,6 +968,96 @@ function renderExoCardGrid() {
     if (filtered.length > 60 && countEl) {
         countEl.innerText = `${filtered.length} (60 affichés, affinez la recherche)`;
     }
+
+    // Charge en arrière-plan une vraie photo pour chaque exercice visible (si trouvée).
+    // Ne remplace jamais l'icône par une image non confirmée : en cas d'échec/absence
+    // de correspondance fiable, l'icône honnête reste affichée.
+    visibles.forEach(exo => chargerImageExercice(exo));
+}
+
+// =====================================================
+// RECHERCHE D'IMAGES RÉELLES D'EXERCICES (base wger.de, licence ouverte)
+// =====================================================
+let wgerImageCache = {};
+try { wgerImageCache = JSON.parse(localStorage.getItem('wger_image_cache') || '{}'); } catch (e) { wgerImageCache = {}; }
+
+// Petit lexique FR -> EN pour améliorer les correspondances avec la base wger
+// (principalement anglophone/germanophone). Non exhaustif : les exercices sans
+// équivalent connu gardent simplement leur icône honnête si aucune image n'est trouvée.
+const WGER_FR_EN_HINTS = {
+    'développé couché': 'bench press', 'développé incliné': 'incline bench press', 'développé décliné': 'decline bench press',
+    'écarté': 'flyes', 'pompes': 'push up', 'dips': 'dips', 'soulevé de terre': 'deadlift',
+    'rowing': 'row', 'traction': 'pull up', 'tirage': 'pulldown', 'squat arrière': 'squat',
+    'squat avant': 'front squat', 'presse à cuisses': 'leg press', 'fentes': 'lunge',
+    'leg curl': 'leg curl', 'leg extension': 'leg extension', 'hip thrust': 'hip thrust',
+    'mollets': 'calf raise', 'développé militaire': 'overhead press', 'élévations latérales': 'lateral raise',
+    'élévations frontales': 'front raise', 'oiseau': 'reverse fly', 'shrugs': 'shrug',
+    'curl biceps': 'bicep curl', 'curl marteau': 'hammer curl', 'extension triceps': 'tricep extension',
+    'crunch': 'crunch', 'planche': 'plank', 'burpees': 'burpee', 'thrusters': 'thruster',
+    'kettlebell swing': 'kettlebell swing', 'clean': 'clean', 'snatch': 'snatch', 'jerk': 'jerk',
+    'box jump': 'box jump', 'pistol squat': 'pistol squat', 'muscle-up': 'muscle up',
+    'handstand': 'handstand push up', 'sprint': 'sprint', 'good morning': 'good morning'
+};
+
+function nettoyerNomPourWger(nomComplet) {
+    let n = nomComplet.toLowerCase().replace(/\s*\(variante\)\s*$/, '');
+    // Retire le suffixe de zone corporelle collé au nom (pecs, dos, jambes...)
+    ['pecs', 'dos', 'jambes', 'épaules', 'epaules', 'bras', 'core', 'fullbody']
+        .forEach(suffix => { n = n.replace(new RegExp('\\s+' + suffix + '$'), ''); });
+
+    for (const [fr, en] of Object.entries(WGER_FR_EN_HINTS)) {
+        if (n.includes(fr)) return en;
+    }
+    return n;
+}
+
+async function chargerImageExercice(exo) {
+    const iconEl = document.getElementById(`exoIcon-${exo.id}`);
+    if (!iconEl) return;
+
+    if (wgerImageCache[exo.id] !== undefined) {
+        appliquerImageExercice(iconEl, wgerImageCache[exo.id]);
+        return;
+    }
+
+    const terme = nettoyerNomPourWger(exo.name);
+    let imageUrl = null;
+    try {
+        const res = await fetch(`https://wger.de/api/v2/exercise/search/?term=${encodeURIComponent(terme)}&language=2&format=json`);
+        if (res.ok) {
+            const data = await res.json();
+            const suggestions = data.suggestions || data.results || (Array.isArray(data) ? data : []);
+            const first = suggestions[0];
+            const baseId = first && (first.data ? (first.data.base_id || first.data.id) : (first.base_id || first.id));
+            if (baseId) {
+                const infoRes = await fetch(`https://wger.de/api/v2/exerciseinfo/${baseId}/?format=json`);
+                if (infoRes.ok) {
+                    const info = await infoRes.json();
+                    const images = info.images || [];
+                    if (images.length > 0) imageUrl = images[0].image;
+                }
+            }
+        }
+    } catch (e) {
+        console.warn(`Recherche image wger pour "${exo.name}" indisponible :`, e);
+    }
+
+    wgerImageCache[exo.id] = imageUrl; // on garde aussi les échecs (null) pour ne pas re-chercher à chaque fois
+    try { localStorage.setItem('wger_image_cache', JSON.stringify(wgerImageCache)); } catch (e) { /* cache plein, tant pis */ }
+
+    appliquerImageExercice(iconEl, imageUrl);
+}
+
+function appliquerImageExercice(iconEl, imageUrl) {
+    if (!imageUrl) return; // garde l'icône honnête si aucune image fiable n'a été trouvée
+    const img = document.createElement('img');
+    img.src = imageUrl;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.className = 'exo-card-real-image';
+    img.onerror = () => { /* l'image a expiré côté wger : on laisse l'icône (déjà affichée) */ };
+    iconEl.innerHTML = '';
+    iconEl.appendChild(img);
 }
 
 // =====================================================
@@ -1316,6 +1517,7 @@ let gpsWatchId = null;
 let gpsLastPosition = null;
 let gpsTotalSteps = 0;
 let gpsTotalDistance = 0;
+let gpsStepsCountedInCalories = 0; // pas déjà comptabilisés dans le bilan calorique
 let gpsSessionStartTime = null;
 const STEP_LENGTH_M = 0.75;
 const WALK_MIN_KMH = 1.5;
@@ -1356,6 +1558,8 @@ document.addEventListener('visibilitychange', () => {
         if (statusEl) statusEl.innerText = '⏸️ Statut : App en arrière-plan — le suivi peut être ralenti ou coupé par le système (surtout sur iOS). Progression sauvegardée.';
         sauvegarderDonneesUtilisateur();
     }
+    // Note : si nativeBgWatcherId !== null (app empaquetée via Capacitor), le plugin
+    // BackgroundGeolocation continue de tourner nativement, ce bloc ne s'applique pas.
 });
 
 function calculerBMR() {
@@ -1408,6 +1612,25 @@ function supprimerCardio(index) {
     renderJournalCardio();
 }
 
+// Ajoute au bilan calorique les pas du jour trackés par le GPS (uniquement les
+// nouveaux pas depuis le dernier ajout, pour éviter les doublons si on clique
+// plusieurs fois dans la journée).
+function ajouterPasAuBilanCalorique() {
+    const nouveauxPas = gpsTotalSteps - gpsStepsCountedInCalories;
+    if (nouveauxPas <= 0) {
+        alert("Aucun nouveau pas à ajouter depuis le dernier ajout. Démarre le suivi GPS pour en enregistrer davantage.");
+        return;
+    }
+    const poids = parseFloat(document.getElementById('poids').value) || 75;
+    // Estimation standard : ~0,00057 kcal par pas et par kg de poids corporel
+    const kcal = Math.round(nouveauxPas * poids * 0.00057);
+    const dureeEstimee = Math.max(1, Math.round(nouveauxPas / 100)); // ~100 pas/minute en moyenne
+
+    journalCardio.push({ type: `🚶 Marche (${nouveauxPas.toLocaleString('fr-FR')} pas GPS)`, duree: dureeEstimee, kcal });
+    gpsStepsCountedInCalories = gpsTotalSteps;
+    renderJournalCardio();
+}
+
 function renderJournalCardio() {
     const tbody = document.getElementById('tbodyCardio');
     if (!tbody) return;
@@ -1449,6 +1672,161 @@ function updateNutritionGoals() {
     sauvegarderDonneesUtilisateur();
 }
 
+// =====================================================
+// RECHERCHE FLOUE D'ALIMENTS (base Open Food Facts, en direct)
+// =====================================================
+let foodSearchDebounceTimer = null;
+let foodSearchCache = new Map(); // query -> résultats (évite de re-fetcher la même recherche)
+let foodSearchResultsData = [];   // derniers résultats affichés (pour le clic)
+let foodSelectedPer100 = null;    // {cal, prot, carbs, fat} pour 100g du produit sélectionné
+
+function onFoodSearchInput() {
+    const query = document.getElementById('foodSearchInput').value.trim();
+    const statusEl = document.getElementById('foodSearchStatus');
+    const resultsEl = document.getElementById('foodSearchResults');
+    clearTimeout(foodSearchDebounceTimer);
+
+    if (query.length < 2) {
+        resultsEl.classList.remove('visible');
+        statusEl.innerText = '';
+        return;
+    }
+    statusEl.innerText = 'Recherche…';
+    // Débounce (500ms) pour ne pas spammer l'API à chaque frappe
+    foodSearchDebounceTimer = setTimeout(() => rechercherAliments(query), 500);
+}
+
+async function rechercherAliments(query) {
+    const statusEl = document.getElementById('foodSearchStatus');
+    const resultsEl = document.getElementById('foodSearchResults');
+
+    if (foodSearchCache.has(query)) {
+        afficherResultatsAliments(foodSearchCache.get(query));
+        return;
+    }
+
+    let hits = [];
+    try {
+        // Moteur de recherche principal (Search-a-licious)
+        const res = await fetch(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(query)}&langs=fr,en&page_size=8&fields=code,product_name,product_name_fr,brands,nutriments`);
+        if (res.ok) {
+            const data = await res.json();
+            hits = data.hits || [];
+        }
+    } catch (e) {
+        console.warn('Recherche Open Food Facts (principale) indisponible :', e);
+    }
+
+    if (hits.length === 0) {
+        try {
+            // Repli sur l'ancien moteur de recherche si le premier échoue/est vide
+            const res2 = await fetch(`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(query)}&search_simple=1&action=process&json=1&page_size=8`);
+            if (res2.ok) {
+                const data2 = await res2.json();
+                hits = data2.products || [];
+            }
+        } catch (e2) {
+            console.warn('Recherche Open Food Facts (repli) indisponible :', e2);
+        }
+    }
+
+    if (hits.length === 0) {
+        statusEl.innerText = "Aucun résultat, ou recherche indisponible (vérifie ta connexion). Tu peux saisir les valeurs manuellement ci-dessous.";
+        resultsEl.classList.remove('visible');
+        return;
+    }
+
+    foodSearchCache.set(query, hits);
+    afficherResultatsAliments(hits);
+}
+
+function afficherResultatsAliments(hits) {
+    foodSearchResultsData = hits;
+    const resultsEl = document.getElementById('foodSearchResults');
+    const statusEl = document.getElementById('foodSearchStatus');
+    statusEl.innerText = `${hits.length} résultat(s) — source : Open Food Facts (base communautaire, vérifie l'étiquette si besoin)`;
+
+    resultsEl.innerHTML = hits.map((p, idx) => {
+        const nom = p.product_name_fr || p.product_name || 'Produit sans nom';
+        const marque = p.brands ? escapeHtml(p.brands.split(',')[0]) : '';
+        const n = extraireNutriments(p);
+        const kcalTxt = n ? `${Math.round(n.cal)} kcal/100g` : '';
+        return `
+            <div class="food-search-result-item" onclick="selectionnerAlimentTrouve(${idx})">
+                <div>
+                    <div class="food-search-result-name">${escapeHtml(nom)}</div>
+                    ${marque ? `<div class="food-search-result-brand">${marque}</div>` : ''}
+                </div>
+                <div class="food-search-result-kcal">${kcalTxt}</div>
+            </div>
+        `;
+    }).join('');
+    resultsEl.classList.add('visible');
+}
+
+// Extrait cal/prot/glucides/lipides pour 100g depuis un objet produit Open Food Facts,
+// en gérant les variantes de noms de champs selon l'endpoint utilisé.
+function extraireNutriments(p) {
+    const n = p.nutriments;
+    if (!n) return null;
+    const cal = n['energy-kcal_100g'] ?? (n['energy_100g'] ? n['energy_100g'] / 4.184 : null);
+    if (cal === null || cal === undefined) return null;
+    return {
+        cal: cal,
+        prot: n['proteins_100g'] || 0,
+        carbs: n['carbohydrates_100g'] || 0,
+        fat: n['fat_100g'] || 0
+    };
+}
+
+async function selectionnerAlimentTrouve(idx) {
+    const p = foodSearchResultsData[idx];
+    if (!p) return;
+    const statusEl = document.getElementById('foodSearchStatus');
+    let n = extraireNutriments(p);
+
+    // Si les valeurs nutritionnelles ne sont pas incluses dans le résultat de recherche,
+    // on va les chercher précisément via la fiche produit complète (par code-barres).
+    if (!n && p.code) {
+        statusEl.innerText = 'Chargement des valeurs nutritionnelles…';
+        try {
+            const res = await fetch(`https://world.openfoodfacts.org/api/v2/product/${p.code}.json?fields=product_name,nutriments`);
+            const data = await res.json();
+            if (data.product) n = extraireNutriments(data.product);
+        } catch (e) {
+            console.warn('Erreur chargement fiche produit :', e);
+        }
+    }
+
+    if (!n) {
+        statusEl.innerText = "Valeurs nutritionnelles indisponibles pour ce produit. Saisis-les manuellement ci-dessous.";
+        return;
+    }
+
+    foodSelectedPer100 = n;
+    const nom = p.product_name_fr || p.product_name || 'Aliment';
+    document.getElementById('food-nom').value = nom;
+    document.getElementById('foodPortionGroup').style.display = 'block';
+    document.getElementById('food-portion-g').value = 100;
+    recalculerPortionAliment();
+
+    document.getElementById('foodSearchResults').classList.remove('visible');
+    document.getElementById('foodSearchInput').value = nom;
+    statusEl.innerText = `✅ Valeurs pour 100g chargées — ajuste la portion ci-dessous si besoin.`;
+}
+
+// Recalcule les champs calories/macros en fonction de la portion (grammes) saisie,
+// à partir des valeurs pour 100g du produit sélectionné.
+function recalculerPortionAliment() {
+    if (!foodSelectedPer100) return;
+    const portion = parseFloat(document.getElementById('food-portion-g').value) || 0;
+    const ratio = portion / 100;
+    document.getElementById('food-cal').value = Math.round(foodSelectedPer100.cal * ratio);
+    document.getElementById('food-prot').value = Math.round(foodSelectedPer100.prot * ratio * 10) / 10;
+    document.getElementById('food-carbs').value = Math.round(foodSelectedPer100.carbs * ratio * 10) / 10;
+    document.getElementById('food-fat').value = Math.round(foodSelectedPer100.fat * ratio * 10) / 10;
+}
+
 function ajouterAliment() {
     const nom = document.getElementById('food-nom').value || 'Aliment';
     const cal = parseFloat(document.getElementById('food-cal').value) || 0;
@@ -1463,6 +1841,10 @@ function ajouterAliment() {
     document.getElementById('food-prot').value = '';
     document.getElementById('food-carbs').value = '';
     document.getElementById('food-fat').value = '';
+    document.getElementById('foodSearchInput').value = '';
+    document.getElementById('foodPortionGroup').style.display = 'none';
+    document.getElementById('foodSearchStatus').innerText = '';
+    foodSelectedPer100 = null;
 
     renderJournalAliments();
 }
@@ -1557,15 +1939,19 @@ function toggleGlass(i) {
 }
 
 function toggleGPSTracking() {
-    if (gpsWatchId === null) startGPSTracking();
+    if (gpsWatchId === null && nativeBgWatcherId === null) startGPSTracking();
     else stopGPSTracking();
 }
 
-function startGPSTracking() {
-    if (!navigator.geolocation) {
-        alert("La géolocalisation n'est pas supportée par ce navigateur.");
-        return;
-    }
+// Détecte si l'app tourne dans une coquille Capacitor (APK/IPA natif)
+// plutôt que dans un navigateur/PWA classique.
+function isNativeApp() {
+    return typeof window !== 'undefined' && window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform();
+}
+
+let nativeBgWatcherId = null;
+
+async function startGPSTracking() {
     document.getElementById('gpsToggleBtn').innerText = '⏹ Arrêter le Suivi GPS';
     document.getElementById('gpsStatus').innerText = '📡 Statut : Recherche du signal GPS...';
     gpsLastPosition = null;
@@ -1573,6 +1959,42 @@ function startGPSTracking() {
     gpsPathPoints = [];
     const summaryEl = document.getElementById('gpsSessionSummary');
     if (summaryEl) summaryEl.style.display = 'none';
+
+    // --- App native (Capacitor) : plugin de géolocalisation en arrière-plan réel ---
+    if (isNativeApp() && window.BackgroundGeolocation) {
+        try {
+            nativeBgWatcherId = await window.BackgroundGeolocation.addWatcher({
+                backgroundTitle: 'Shred',
+                backgroundMessage: 'Suivi de votre marche en cours...',
+                requestPermissions: true,
+                stale: false,
+                distanceFilter: 5
+            }, (location, error) => {
+                if (error) { handleGPSError(error); return; }
+                handleGPSUpdate({
+                    coords: {
+                        latitude: location.latitude,
+                        longitude: location.longitude,
+                        speed: location.speed,
+                        accuracy: location.accuracy
+                    },
+                    timestamp: Date.now()
+                });
+            });
+            document.getElementById('gpsStatus').innerText = '📡 Statut : Suivi natif actif (fonctionne aussi app fermée).';
+            return;
+        } catch (e) {
+            console.error('Erreur BackgroundGeolocation :', e);
+            document.getElementById('gpsStatus').innerText = '⚠️ Statut : Permission de localisation refusée ou plugin indisponible.';
+            return;
+        }
+    }
+
+    // --- Navigateur / PWA classique : API Web standard (premier plan uniquement) ---
+    if (!navigator.geolocation) {
+        alert("La géolocalisation n'est pas supportée par ce navigateur.");
+        return;
+    }
 
     gpsWatchId = navigator.geolocation.watchPosition(handleGPSUpdate, handleGPSError, {
         enableHighAccuracy: true,
@@ -1584,7 +2006,15 @@ function startGPSTracking() {
     acquireGpsWakeLock();
 }
 
-function stopGPSTracking() {
+async function stopGPSTracking() {
+    if (isNativeApp() && nativeBgWatcherId !== null && window.BackgroundGeolocation) {
+        try {
+            await window.BackgroundGeolocation.removeWatcher({ id: nativeBgWatcherId });
+        } catch (e) {
+            console.warn('Erreur arrêt BackgroundGeolocation :', e);
+        }
+        nativeBgWatcherId = null;
+    }
     if (gpsWatchId !== null) {
         navigator.geolocation.clearWatch(gpsWatchId);
         gpsWatchId = null;
@@ -1714,6 +2144,7 @@ function updateStepsUI() {
 function resetStepsGPS() {
     gpsTotalSteps = 0;
     gpsTotalDistance = 0;
+    gpsStepsCountedInCalories = 0;
     updateStepsUI();
 }
 
@@ -1847,11 +2278,11 @@ function connecterAuReseau() {
 
     // Identifiant unique et persistant lié à ce profil (généré une seule fois,
     // réutilisé à chaque connexion — sert aussi d'identifiant Communauté).
-    let deviceSuffix = localStorage.getItem('nattyP2PSuffix');
+    let deviceSuffix = localStorage.getItem('shredP2PSuffix') || localStorage.getItem('nattyP2PSuffix');
     if (!deviceSuffix) {
         deviceSuffix = Math.random().toString(36).substring(2, 8);
-        localStorage.setItem('nattyP2PSuffix', deviceSuffix);
     }
+    localStorage.setItem('shredP2PSuffix', deviceSuffix);
     const sanitized = pseudoInput.replace(/[^a-zA-Z0-9]/g, '').substring(0, 20) || 'Athlete';
     myPeerId = `${sanitized}-${deviceSuffix}`;
 
@@ -1870,6 +2301,7 @@ function connecterAuReseau() {
         const idEl = document.getElementById('communityIdDisplay');
         if (idEl) idEl.innerText = id;
         registerSelfInDirectory();
+        restaurerGroupesEtReconnecter();
         renderGroupList();
         renderActiveChat();
     });
@@ -1934,6 +2366,7 @@ function creerGroupe() {
     activeGroupCode = roomCode;
     document.getElementById('newGroupName').value = '';
     hostedGroups[roomCode].messages.push({ type: 'system', id: genId(), timestamp: Date.now(), text: `Groupe "${nom}" créé. Partagez le code ${roomCode} pour inviter des athlètes.` });
+    sauvegarderGroupes();
     renderGroupList();
     renderActiveChat();
 }
@@ -1946,7 +2379,16 @@ function rejoindreGroupe() {
     if (hostPeerId === myPeerId && !code.includes('::')) return alert('Vous ne pouvez pas rejoindre votre propre identifiant.');
     if (joinedGroups[code] || hostedGroups[code]) return alert('Vous êtes déjà dans ce groupe.');
 
-    document.getElementById('p2pStatus').innerText = `🔄 Connexion au groupe ${code}...`;
+    document.getElementById('joinGroupCode').value = '';
+    connecterAuGroupeHote(hostPeerId, code);
+}
+
+// Établit (ou rétablit) la connexion à un groupe hébergé ailleurs. Utilisé à
+// la fois pour un "Rejoindre" manuel et pour la reconnexion automatique au
+// démarrage (silencieux = ne bloque pas l'UI ni n'affiche d'alerte d'erreur).
+function connecterAuGroupeHote(hostPeerId, code, silencieux) {
+    const statusEl = document.getElementById('p2pStatus');
+    if (statusEl && !silencieux) statusEl.innerText = `🔄 Connexion au groupe ${code}...`;
 
     const conn = myPeer.connect(hostPeerId, {
         reliable: true,
@@ -1954,10 +2396,11 @@ function rejoindreGroupe() {
     });
 
     conn.on('open', () => {
-        joinedGroups[code] = { name: '(en attente...)', hostId: hostPeerId, conn, members: [], messages: [] };
-        activeGroupCode = code;
-        document.getElementById('joinGroupCode').value = '';
-        document.getElementById('p2pStatus').innerText = '🟢 Connecté au réseau P2P.';
+        const ancien = joinedGroups[code]; // conserve nom/messages déjà connus le temps que l'hôte renvoie le roster
+        joinedGroups[code] = { name: (ancien && ancien.name) || '(en attente...)', hostId: hostPeerId, conn, members: (ancien && ancien.members) || [], messages: (ancien && ancien.messages) || [] };
+        activeGroupCode = activeGroupCode || code;
+        if (statusEl) statusEl.innerText = '🟢 Connecté au réseau P2P.';
+        sauvegarderGroupes();
         renderGroupList();
         renderActiveChat();
     });
@@ -1967,6 +2410,7 @@ function rejoindreGroupe() {
     conn.on('close', () => {
         if (joinedGroups[code]) {
             joinedGroups[code].messages.push({ type: 'system', id: genId(), timestamp: Date.now(), text: "Connexion à l'hôte du groupe perdue." });
+            sauvegarderGroupes();
             renderGroupList();
             if (activeGroupCode === code) renderActiveChat();
         }
@@ -1974,9 +2418,57 @@ function rejoindreGroupe() {
 
     conn.on('error', (err) => {
         console.error(err);
-        alert("Impossible de rejoindre ce groupe. Vérifiez le code et que l'hôte est bien connecté.");
-        document.getElementById('p2pStatus').innerText = '🟢 Connecté au réseau P2P.';
+        if (!silencieux) {
+            alert("Impossible de rejoindre ce groupe. Vérifiez le code et que l'hôte est bien connecté.");
+            if (statusEl) statusEl.innerText = '🟢 Connecté au réseau P2P.';
+        }
     });
+}
+
+// =====================================================
+// PERSISTANCE DES GROUPES (corrige le bug des groupes qui disparaissaient)
+// =====================================================
+// hostedGroups/joinedGroups ne vivaient qu'en mémoire : au moindre rechargement
+// de l'app, tout était perdu. On sauvegarde maintenant un instantané léger
+// (sans les connexions live, non sérialisables) et on reconnecte automatiquement
+// au démarrage.
+function sauvegarderGroupes() {
+    try {
+        const snapshot = {
+            hosted: Object.fromEntries(Object.entries(hostedGroups).map(([code, g]) => [code, {
+                name: g.name, roomCode: g.roomCode, members: g.members, messages: g.messages
+            }])),
+            joined: Object.fromEntries(Object.entries(joinedGroups).map(([code, g]) => [code, {
+                name: g.name, hostId: g.hostId, members: g.members, messages: g.messages
+            }]))
+        };
+        localStorage.setItem('shred_groups', JSON.stringify(snapshot));
+    } catch (e) {
+        console.warn('Erreur sauvegarde des groupes :', e);
+    }
+}
+
+function restaurerGroupesEtReconnecter() {
+    let snapshot;
+    try {
+        snapshot = JSON.parse(localStorage.getItem('shred_groups') || 'null');
+    } catch (e) { snapshot = null; }
+    if (!snapshot) return;
+
+    // Groupes qu'on héberge : on restaure le nom/historique, prêts à ré-accepter
+    // les membres qui se reconnecteront de leur côté.
+    Object.entries(snapshot.hosted || {}).forEach(([code, g]) => {
+        hostedGroups[code] = { name: g.name, roomCode: g.roomCode, connections: {}, members: g.members || [], messages: g.messages || [] };
+    });
+
+    // Groupes rejoints ailleurs : on tente une reconnexion automatique et silencieuse.
+    Object.entries(snapshot.joined || {}).forEach(([code, g]) => {
+        joinedGroups[code] = { name: g.name, hostId: g.hostId, conn: null, members: g.members || [], messages: g.messages || [] };
+        connecterAuGroupeHote(g.hostId, code, true);
+    });
+
+    renderGroupList();
+    renderActiveChat();
 }
 
 function handleIncomingConnection(conn) {
@@ -1994,6 +2486,7 @@ function handleIncomingConnection(conn) {
             grp.messages.push(sysMsg);
             broadcastToGroup(grp, { type: 'system', text: sysMsg.text, members: grp.members }, conn.peer);
 
+            sauvegarderGroupes();
             renderGroupList();
             if (activeGroupCode === grp.roomCode) renderActiveChat();
         } else {
@@ -2017,6 +2510,7 @@ function handleIncomingConnection(conn) {
                 grp.messages.push(sysMsg);
                 broadcastToGroup(grp, { type: 'system', text: sysMsg.text, members: grp.members });
             }
+            sauvegarderGroupes();
             renderGroupList();
             if (activeGroupCode === grp.roomCode) renderActiveChat();
         }
@@ -2034,6 +2528,8 @@ function handleGroupData(groupCode, data, conn, isHost) {
         if (data.type === 'chat') {
             grp.messages.push(data);
             broadcastToGroup(grp, data, conn.peer);
+            notifierNouveauMessageSiBesoin(data, grp.roomCode);
+            sauvegarderGroupes();
             renderGroupList();
             if (activeGroupCode === grp.roomCode) renderActiveChat();
         }
@@ -2047,15 +2543,19 @@ function handleGroupData(groupCode, data, conn, isHost) {
         grp.name = data.name;
         grp.members = data.members;
         grp.messages = data.history || [];
+        sauvegarderGroupes();
         renderGroupList();
         if (activeGroupCode === groupCode) renderActiveChat();
     } else if (data.type === 'system') {
         grp.messages.push({ type: 'system', id: genId(), timestamp: Date.now(), text: data.text });
         if (data.members) grp.members = data.members;
+        sauvegarderGroupes();
         renderGroupList();
         if (activeGroupCode === groupCode) renderActiveChat();
     } else if (data.type === 'chat') {
         grp.messages.push(data);
+        notifierNouveauMessageSiBesoin(data, groupCode);
+        sauvegarderGroupes();
         renderGroupList();
         if (activeGroupCode === groupCode) renderActiveChat();
     }
@@ -2065,6 +2565,45 @@ function broadcastToGroup(group, data, excludePeerId) {
     Object.entries(group.connections).forEach(([peerId, conn]) => {
         if (peerId !== excludePeerId && conn.open) conn.send(data);
     });
+}
+
+// =====================================================
+// NOTIFICATIONS LOCALES (appel entrant / message reçu)
+// =====================================================
+// Fonctionnent tant que le processus de l'app tourne (premier plan ou récent
+// arrière-plan) — comme pour le GPS, une vraie notification "app totalement
+// fermée" nécessiterait un vrai serveur de push (FCM), absent ici puisque
+// tout le réseau social/chat est en pair-à-pair sans serveur central.
+async function initLocalNotificationsNative() {
+    if (isNativeApp() && window.Capacitor.Plugins.LocalNotifications) {
+        try { await window.Capacitor.Plugins.LocalNotifications.requestPermissions(); }
+        catch (e) { console.warn('Permission notifications locales refusée/indisponible :', e); }
+    }
+}
+
+async function envoyerNotificationLocale(titre, corps) {
+    if (!(isNativeApp() && window.Capacitor.Plugins.LocalNotifications)) return;
+    try {
+        await window.Capacitor.Plugins.LocalNotifications.schedule({
+            notifications: [{
+                title: titre,
+                body: corps,
+                id: Math.floor(Math.random() * 1000000),
+                schedule: { at: new Date(Date.now() + 200) }
+            }]
+        });
+    } catch (e) { console.warn('Envoi notification locale échoué :', e); }
+}
+
+// Notifie seulement si on n'est pas déjà en train de regarder cette conversation
+// à l'écran (évite les notifications redondantes pendant une discussion active).
+function notifierNouveauMessageSiBesoin(data, groupCode) {
+    if (!data || data.pseudo === myPseudoP2P) return;
+    const regardeDejaCetteConv = (document.visibilityState === 'visible') && (activeGroupCode === groupCode)
+        && document.getElementById('communityTab') && document.getElementById('communityTab').classList.contains('active');
+    if (regardeDejaCetteConv) return;
+    const apercu = data.kind === 'text' ? data.text : (data.kind === 'image' ? '📷 Photo' : '🎬 Vidéo');
+    envoyerNotificationLocale(`💬 ${data.pseudo || 'Quelqu\'un'}`, apercu || 'Nouveau message');
 }
 
 function getActiveGroupObj() {
@@ -2087,6 +2626,7 @@ function sendGroupMessage(msg) {
         renderActiveChat();
         renderGroupList();
     }
+    sauvegarderGroupes();
 }
 
 function envoyerMessageGroupe() {
@@ -2205,13 +2745,19 @@ function renderMessageBubble(msg) {
     `;
 }
 
+// Contrainte vidéo réaliste : 720p visée / 1080p max, 30 img/s.
+// (Pas de 4K/60fps en P2P mobile : aucune connexion pair-à-pair mobile ne
+// tiendrait ce débit correctement, même les grosses apps type Zoom plafonnent bien plus bas.)
+const VIDEO_CALL_CONSTRAINTS = { width: { ideal: 1280, max: 1920 }, height: { ideal: 720, max: 1080 }, frameRate: { ideal: 30, max: 30 } };
+
 function appelerMembre(peerId, pseudo, withVideo) {
     if (activeCall) return alert('Vous êtes déjà en appel.');
 
-    navigator.mediaDevices.getUserMedia({ audio: true, video: withVideo })
+    navigator.mediaDevices.getUserMedia({ audio: true, video: withVideo ? VIDEO_CALL_CONSTRAINTS : false })
         .then(stream => {
             const call = myPeer.call(peerId, stream, { metadata: { pseudo: myPseudoP2P, video: withVideo } });
             startCallUI(call, stream, pseudo, withVideo, true);
+            jouerSonnerie('appel');
         })
         .catch(err => {
             alert("Impossible d'accéder au micro/caméra : " + err.message);
@@ -2228,14 +2774,17 @@ function handleIncomingCall(call) {
     document.getElementById('incomingCallModal').style.display = 'flex';
 
     pendingIncomingCall = { call, wantsVideo, pseudo: meta.pseudo || 'Athlète' };
+    jouerSonnerie('sonnerie');
+    envoyerNotificationLocale(`📞 ${meta.pseudo || 'Quelqu\'un'}`, wantsVideo ? 'Appel vidéo entrant' : 'Appel audio entrant');
 }
 
 function accepterAppel() {
     if (!pendingIncomingCall) return;
     const pending = pendingIncomingCall;
     document.getElementById('incomingCallModal').style.display = 'none';
+    arreterSonnerie();
 
-    navigator.mediaDevices.getUserMedia({ audio: true, video: pending.wantsVideo })
+    navigator.mediaDevices.getUserMedia({ audio: true, video: pending.wantsVideo ? VIDEO_CALL_CONSTRAINTS : false })
         .then(stream => {
             pending.call.answer(stream);
             startCallUI(pending.call, stream, pending.pseudo, pending.wantsVideo, false);
@@ -2248,9 +2797,45 @@ function accepterAppel() {
 }
 
 function refuserAppel() {
+    arreterSonnerie();
     if (pendingIncomingCall) pendingIncomingCall.call.close();
     pendingIncomingCall = null;
     document.getElementById('incomingCallModal').style.display = 'none';
+}
+
+// =====================================================
+// SONNERIE D'APPEL (générée, aucun fichier audio nécessaire)
+// =====================================================
+let sonnerieAudioCtx = null;
+let sonnerieIntervalId = null;
+
+function jouerSonnerie(type) {
+    arreterSonnerie();
+    try {
+        sonnerieAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const jouerBip = () => {
+            if (!sonnerieAudioCtx) return;
+            const osc = sonnerieAudioCtx.createOscillator();
+            const gain = sonnerieAudioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = type === 'sonnerie' ? 880 : 440; // aigu pour "on vous appelle", grave pour "ça sonne chez l'autre"
+            gain.gain.setValueAtTime(0.0001, sonnerieAudioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.25, sonnerieAudioCtx.currentTime + 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.0001, sonnerieAudioCtx.currentTime + 0.4);
+            osc.connect(gain).connect(sonnerieAudioCtx.destination);
+            osc.start();
+            osc.stop(sonnerieAudioCtx.currentTime + 0.45);
+        };
+        jouerBip();
+        sonnerieIntervalId = setInterval(jouerBip, 1500);
+    } catch (e) {
+        console.warn('Sonnerie indisponible :', e);
+    }
+}
+
+function arreterSonnerie() {
+    if (sonnerieIntervalId) { clearInterval(sonnerieIntervalId); sonnerieIntervalId = null; }
+    if (sonnerieAudioCtx) { try { sonnerieAudioCtx.close(); } catch (e) {} sonnerieAudioCtx = null; }
 }
 
 function startCallUI(call, localStream, pseudo, withVideo, isCaller) {
@@ -2267,11 +2852,16 @@ function startCallUI(call, localStream, pseudo, withVideo, isCaller) {
 
     document.getElementById('toggleCamBtn').style.display = withVideo ? 'inline-block' : 'none';
     document.getElementById('toggleMuteBtn').innerText = '🎤';
+    const screenBtn = document.getElementById('toggleScreenShareBtn');
+    // Le partage d'écran remplace la piste vidéo existante : impossible sur un
+    // appel audio-only (aucune piste vidéo négociée dans la connexion à remplacer).
+    if (screenBtn) { screenBtn.style.display = withVideo ? 'inline-block' : 'none'; screenBtn.innerText = '🖥️'; }
 
     call.on('stream', remoteStream => {
         activeCall.remoteStream = remoteStream;
         document.getElementById('remoteCallVideo').srcObject = remoteStream;
         document.getElementById('callStatusText').innerText = 'Connecté';
+        arreterSonnerie();
     });
 
     call.on('close', endCall);
@@ -2284,8 +2874,12 @@ function raccrocher() {
 }
 
 function endCall() {
+    arreterSonnerie();
     if (activeCall && activeCall.localStream) {
         activeCall.localStream.getTracks().forEach(t => t.stop());
+    }
+    if (activeCall && activeCall.screenStream) {
+        activeCall.screenStream.getTracks().forEach(t => t.stop());
     }
     activeCall = null;
     document.getElementById('callScreen').style.display = 'none';
@@ -2309,6 +2903,53 @@ function toggleCam() {
         videoTrack.enabled = !videoTrack.enabled;
         document.getElementById('toggleCamBtn').innerText = videoTrack.enabled ? '🎥' : '📷';
     }
+}
+
+// Partage d'écran : remplace la piste vidéo envoyée à l'autre personne par
+// l'écran (sans recréer la connexion), plafonné à 1080p/30fps pour rester
+// fluide sur une connexion P2P mobile. Redémarre la caméra automatiquement à
+// l'arrêt (bouton, ou via le bouton natif "Arrêter le partage" du navigateur).
+async function toggleScreenShare() {
+    if (!activeCall || !activeCall.call || !activeCall.call.peerConnection) return;
+    const btn = document.getElementById('toggleScreenShareBtn');
+
+    if (activeCall.screenStream) {
+        arreterPartageEcran();
+        return;
+    }
+
+    try {
+        const screenStream = await navigator.mediaDevices.getDisplayMedia({
+            video: { width: { ideal: 1920, max: 1920 }, height: { ideal: 1080, max: 1080 }, frameRate: { ideal: 30, max: 30 } },
+            audio: false
+        });
+        const screenTrack = screenStream.getVideoTracks()[0];
+        const sender = activeCall.call.peerConnection.getSenders().find(s => s.track && s.track.kind === 'video');
+        if (sender) await sender.replaceTrack(screenTrack);
+
+        document.getElementById('localCallVideo').srcObject = screenStream;
+        activeCall.screenStream = screenStream;
+        if (btn) btn.innerText = '🛑';
+
+        // Si l'utilisateur arrête le partage depuis le bouton natif du navigateur/OS
+        screenTrack.onended = () => arreterPartageEcran();
+    } catch (e) {
+        console.warn('Partage d\'écran annulé ou indisponible :', e);
+    }
+}
+
+function arreterPartageEcran() {
+    if (!activeCall || !activeCall.screenStream) return;
+    activeCall.screenStream.getTracks().forEach(t => t.stop());
+    activeCall.screenStream = null;
+
+    const camTrack = activeCall.localStream.getVideoTracks()[0];
+    const sender = activeCall.call.peerConnection && activeCall.call.peerConnection.getSenders().find(s => s.track === null || (s.track && s.track.kind === 'video'));
+    if (sender && camTrack) sender.replaceTrack(camTrack);
+
+    document.getElementById('localCallVideo').srcObject = activeCall.localStream;
+    const btn = document.getElementById('toggleScreenShareBtn');
+    if (btn) btn.innerText = '🖥️';
 }
 
 // =====================================================
@@ -2365,31 +3006,376 @@ function initThemeWheels() {
 // =====================================================
 const TIPS = {
     fr: [
+        // Échauffement & technique
         "Échauffe-toi 10 minutes avant chaque séance pour réduire le risque de blessure.",
-        "L'hydratation influence directement tes performances : bois régulièrement dans la journée.",
+        "Priorise toujours la technique avant la charge : une bonne exécution légère bat une mauvaise exécution lourde.",
+        "Fais 2-3 séries d'approche légères avant ta série la plus lourde pour préparer articulations et système nerveux.",
+        "Filme-toi de temps en temps pendant tes séries : on voit souvent des défauts qu'on ne sent pas sur le coup.",
+        "Contrôle la phase négative (descente) du mouvement autant que la montée : c'est là que se construit le muscle.",
+        "Respire en expirant à l'effort (montée) et en inspirant à la descente pour stabiliser le tronc.",
+        "Un échauffement articulaire (chevilles, hanches, épaules) avant la charge réduit les compensations.",
+        "Ne saute jamais l'échauffement les jours de charges lourdes, même si tu es pressé.",
+        "Travaille l'amplitude complète du mouvement plutôt que de tricher avec des reps partielles.",
+        "Garde le dos neutre sur les mouvements de tirage/soulevé pour protéger ta colonne vertébrale.",
+
+        // Force & hypertrophie
         "La progressivité de la charge prime sur l'intensité brute pour progresser durablement.",
-        "Un sommeil de 7 à 9h est aussi important que l'entraînement pour la récupération.",
         "Varie les angles de travail pour un développement musculaire plus complet.",
+        "Le repos entre les séries influe sur l'objectif : force = repos long (2-4min), hypertrophie = repos moyen (60-90s).",
+        "Ne change pas de programme toutes les semaines : laisse 4-6 semaines à un cycle pour porter ses fruits.",
+        "Travaille aussi les mouvements unilatéraux pour corriger les déséquilibres gauche/droite.",
+        "La dernière répétition d'une série doit être difficile mais techniquement propre, pas dégradée.",
+        "N'oublie pas les exercices polyarticulaires (squat, soulevé de terre, développé) : ils recrutent le plus de muscles.",
+        "Un volume d'entraînement régulier bat un volume énorme mais irrégulier sur le long terme.",
+        "Renforce aussi les muscles stabilisateurs (mollets, avant-bras, gainage) souvent négligés.",
+        "Change l'ordre des exercices de temps en temps pour ne pas toujours arriver fatigué sur les mêmes zones.",
+        "La surcharge progressive peut se faire par plus de charge, plus de reps, ou plus de séries : varie le levier.",
+        "Un deload (semaine allégée) toutes les 6-8 semaines aide à prévenir le surentraînement.",
+
+        // Cardio, endurance & pas GPS
+        "10 000 pas par jour reste un excellent repère, mais la régularité compte plus que le chiffre exact.",
+        "Alterne les allures pendant tes sorties cardio (fractionné) pour progresser plus vite qu'à allure constante.",
+        "Un cardio léger les jours de repos actif favorise la récupération sans ajouter de fatigue.",
+        "La marche rapide après un repas aide à la digestion et stabilise la glycémie.",
+        "Le suivi GPS ne compte les pas qu'entre 1,5 et 7 km/h : pense à garder ce rythme pour un comptage fiable.",
+        "Prends l'habitude de marcher pendant tes appels téléphoniques : les pas s'accumulent sans y penser.",
+        "Le cardio à basse intensité (marche, vélo tranquille) brûle proportionnellement plus de graisses.",
+        "Ajoute une sortie longue et lente par semaine à ton cardio pour développer ton endurance de fond.",
+        "Ne néglige pas l'échauffement avant un cardio intense : les tendons ont aussi besoin de préparation.",
+        "Le rameur et le ski erg sollicitent le haut du corps : idéal pour varier si tu cours déjà beaucoup.",
+
+        // Nutrition
+        "Vise environ 1,6 à 2,2g de protéines par kg de poids de corps si ton objectif est la prise de muscle.",
+        "Répartis tes apports en protéines sur la journée plutôt qu'en un seul gros repas.",
+        "Les glucides autour de l'entraînement (avant/après) optimisent l'énergie et la récupération.",
+        "Ne diabolise pas les graisses : elles sont essentielles à la production hormonale, vise 20-30% des calories.",
+        "Un déficit calorique trop agressif ralentit ton métabolisme et fait fondre du muscle, pas que du gras.",
+        "Privilégie les aliments peu transformés 80% du temps, et savoure les 20% restants sans culpabiliser.",
+        "Les fibres (légumes, légumineuses, céréales complètes) améliorent satiété et digestion.",
+        "Manger lentement et sans écran aide à mieux percevoir la satiété.",
+        "Un excédent calorique léger (+10-15%) suffit pour prendre du muscle sans trop de gras.",
+        "Prépare tes repas à l'avance les jours chargés : c'est le meilleur rempart contre le grignotage.",
+        "Les fruits entiers sont préférables aux jus : plus de fibres, moins de pic de glycémie.",
+        "Une collation protéinée avant de dormir peut soutenir la récupération musculaire nocturne.",
+        "Le sel n'est pas l'ennemi en soi : adapte tes apports à ta transpiration et ton activité.",
+        "Pense micronutriments (fer, magnésium, vitamine D) : ils sont aussi importants que les macros.",
+        "La régularité de tes apports caloriques semaine après semaine compte plus qu'un repas parfait isolé.",
+
+        // Hydratation
+        "L'hydratation influence directement tes performances : bois régulièrement dans la journée.",
+        "Bois un grand verre d'eau au réveil pour compenser la déshydratation nocturne.",
+        "La couleur de tes urines est un bon indicateur : jaune pâle = bien hydraté, foncé = bois davantage.",
+        "En cas d'entraînement intense et prolongé, pense aux électrolytes en plus de l'eau.",
+        "La sensation de faim est parfois de la soif déguisée : bois un verre d'eau avant de grignoter par réflexe.",
+        "Bois un peu avant, pendant et après l'effort plutôt qu'une grande quantité d'un coup.",
+        "Le café et le thé comptent aussi dans ton hydratation totale, contrairement à une idée reçue.",
+        "Garde une bouteille d'eau visible sur ton bureau : on boit plus quand c'est à portée de main.",
+
+        // Récupération & sommeil
+        "Un sommeil de 7 à 9h est aussi important que l'entraînement pour la récupération.",
+        "Une routine de coucher régulière améliore la qualité du sommeil plus que sa durée seule.",
+        "Évite les écrans 30-60 minutes avant de dormir pour faciliter l'endormissement.",
+        "Les jours de repos complet sont productifs : c'est là que le muscle se répare et se renforce.",
+        "Les étirements légers ou le yoga doux les jours off favorisent la récupération active.",
+        "Un bain chaud ou une douche froide en fin de séance peuvent aider selon tes préférences personnelles.",
+        "Écoute les signaux de fatigue excessive : baisse de perf, irritabilité, sommeil perturbé = besoin de repos.",
+        "La récupération n'est pas une perte de temps, c'est une partie de l'entraînement à part entière.",
+        "Une sieste courte (20 min) en journée peut compenser une nuit un peu courte.",
+        "Masser ou utiliser un rouleau de mobilité sur les zones tendues aide à réduire les courbatures.",
+
+        // Mental, régularité & motivation
         "Note tes performances : ce qui est mesuré est plus facile à progresser.",
-        "Le repos entre les séries influe sur l'objectif : force = repos long, endurance = repos court."
+        "La régularité sur des mois bat l'intensité sur quelques semaines.",
+        "Fixe-toi des objectifs de processus (ex : 3 séances/semaine) plutôt que seulement des objectifs de résultat.",
+        "Célèbre les petites victoires : elles construisent la motivation sur le long terme.",
+        "Une mauvaise séance ne défait pas des semaines de travail : reste concentré sur la moyenne, pas l'instant.",
+        "Prépare tes affaires de sport la veille pour réduire les excuses du matin.",
+        "Trouve un partenaire d'entraînement ou un groupe : la responsabilité sociale aide à tenir sur la durée.",
+        "Varie tes objectifs (force, look, santé, performance) pour garder la motivation intacte dans la durée.",
+        "Accepte les semaines plus faibles : la vie professionnelle et personnelle influence forcément l'énergie.",
+        "Visualise ta séance avant de la commencer : ça améliore la concentration et la qualité d'exécution.",
+        "Le calendrier de régularité de l'app est fait pour repérer les tendances, pas pour culpabiliser un jour raté.",
+        "Un objectif écrit noir sur blanc a statistiquement plus de chances d'être atteint qu'un objectif juste pensé.",
+
+        // Prévention des blessures & mobilité
+        "Ne repousse jamais une douleur articulaire vive : elle est différente d'une simple courbature musculaire.",
+        "Travaille ta mobilité de hanches et de chevilles : elles limitent souvent la profondeur du squat.",
+        "Renforce la coiffe des rotateurs si tu fais beaucoup de développé/tirage pour protéger tes épaules.",
+        "Augmente les charges progressivement : plus de 10% par semaine augmente le risque de blessure.",
+        "Un gainage solide protège le bas du dos sur tous les mouvements debout chargés.",
+        "N'ignore jamais une asymétrie de force marquée entre les deux côtés du corps sur la durée.",
+        "Les étirements dynamiques avant, statiques après : c'est l'ordre le plus sûr pour la performance et la sécurité.",
+        "Un échauffement spécifique au mouvement (ex : squats à vide) prépare mieux qu'un échauffement générique.",
+        "Écoute la fatigue accumulée sur plusieurs séances : c'est souvent elle, pas une seule séance, qui blesse.",
+        "Adapte ta technique aux exercices selon ta morphologie (longueur de fémurs, mobilité) plutôt qu'un modèle unique.",
+
+        // Suivi & mesure de progrès
+        "Pèse-toi toujours dans les mêmes conditions (à jeun, le matin) pour des données comparables.",
+        "Le poids sur la balance fluctue avec l'eau et la digestion : regarde la tendance sur 2-3 semaines, pas un jour isolé.",
+        "Les photos de progression sont souvent plus parlantes que le chiffre de la balance.",
+        "Un tour de taille stable ou en baisse est un bon signe même si le poids stagne (recomposition corporelle).",
+        "Note tes records personnels dans l'app : ils sont la preuve concrète de tes progrès sur les jours de doute.",
+        "Compare-toi à toi-même d'il y a 3 mois, pas aux autres : chaque parcours est différent.",
+        "Le pentagone de compétences aide à repérer les points faibles à travailler en priorité.",
+        "Exporte ton bilan régulièrement : relire ses progrès passés est un excellent boost de motivation.",
+
+        // Explosion, vitesse & plyométrie
+        "Les mouvements explosifs (sauts, lancers) se travaillent frais, jamais en fin de séance fatiguée.",
+        "Priorise la qualité sur la quantité pour la pliométrie : quelques sauts bien exécutés valent mieux que beaucoup de sauts fatigués.",
+        "Un bon amorti à la réception est aussi important que la puissance du saut lui-même pour éviter les blessures.",
+        "Le travail de vitesse pure demande une récupération complète entre les répétitions (walk-back, pas jogging).",
+        "Renforce les mollets et les tendons d'Achille avant d'intensifier le travail pliométrique.",
+        "La vitesse de départ (accélération) se travaille différemment de la vitesse de pointe (sprint lancé) : varie les distances.",
+        "Un sol adapté (piste, herbe) réduit l'impact articulaire du travail explosif répété.",
+        "La force maximale soutient l'explosivité : un bon programme allie les deux plutôt que de les opposer."
     ],
     en: [
+        // Warm-up & technique
         "Warm up for 10 minutes before every session to reduce injury risk.",
-        "Hydration directly affects performance: drink water regularly throughout the day.",
+        "Always prioritize technique over load: good light form beats bad heavy form.",
+        "Do 2-3 light warm-up sets before your heaviest set to prep joints and nervous system.",
+        "Film yourself occasionally during sets: you'll often spot flaws you can't feel in the moment.",
+        "Control the negative (lowering) phase as much as the lift itself: that's where muscle is built.",
+        "Exhale on effort (lifting) and inhale on the way down to stabilize your core.",
+        "A joint warm-up (ankles, hips, shoulders) before loading reduces compensations.",
+        "Never skip the warm-up on heavy-load days, even when short on time.",
+        "Train full range of motion rather than cheating with partial reps.",
+        "Keep a neutral spine on pulling/deadlifting movements to protect your back.",
+
+        // Strength & hypertrophy
         "Progressive overload beats raw intensity for long-term gains.",
+        "Vary your training angles for more complete muscle development.",
+        "Rest between sets depends on your goal: strength = long rest (2-4min), hypertrophy = medium rest (60-90s).",
+        "Don't switch programs every week: give a cycle 4-6 weeks to pay off.",
+        "Train unilateral movements too, to correct left/right imbalances.",
+        "The last rep of a set should be hard but technically clean, not sloppy.",
+        "Don't neglect compound lifts (squat, deadlift, bench press): they recruit the most muscle.",
+        "Consistent training volume beats a huge but irregular volume long-term.",
+        "Strengthen stabilizer muscles too (calves, forearms, core), often neglected.",
+        "Change exercise order occasionally so you don't always hit the same muscles tired.",
+        "Progressive overload can come from more load, more reps, or more sets: vary the lever.",
+        "A deload (lighter week) every 6-8 weeks helps prevent overtraining.",
+
+        // Cardio, endurance & GPS steps
+        "10,000 steps a day is a great benchmark, but consistency matters more than the exact number.",
+        "Alternate paces during cardio sessions (intervals) to progress faster than at a steady pace.",
+        "Light cardio on active recovery days boosts recovery without adding fatigue.",
+        "A brisk walk after a meal aids digestion and stabilizes blood sugar.",
+        "GPS tracking only counts steps between 1.5 and 7 km/h: keep that pace for reliable counting.",
+        "Get in the habit of walking during phone calls: steps add up without you noticing.",
+        "Low-intensity cardio (walking, easy cycling) burns proportionally more fat.",
+        "Add one long, slow session a week to your cardio to build your aerobic base.",
+        "Don't skip the warm-up before intense cardio: tendons need preparation too.",
+        "Rowing and the ski erg work the upper body: great for variety if you already run a lot.",
+
+        // Nutrition
+        "Aim for about 1.6 to 2.2g of protein per kg of bodyweight if your goal is muscle gain.",
+        "Spread your protein intake across the day rather than one big meal.",
+        "Carbs around training (before/after) optimize energy and recovery.",
+        "Don't demonize fats: they're essential for hormone production, aim for 20-30% of calories.",
+        "Too aggressive a calorie deficit slows your metabolism and melts muscle, not just fat.",
+        "Favor minimally processed foods 80% of the time, and enjoy the other 20% guilt-free.",
+        "Fiber (vegetables, legumes, whole grains) improves satiety and digestion.",
+        "Eating slowly and screen-free helps you better notice fullness.",
+        "A light calorie surplus (+10-15%) is enough to build muscle without excess fat.",
+        "Prep meals ahead on busy days: it's the best defense against impulsive snacking.",
+        "Whole fruits are better than juice: more fiber, less of a blood sugar spike.",
+        "A protein snack before bed can support overnight muscle recovery.",
+        "Salt isn't the enemy by itself: adjust intake to your sweat rate and activity level.",
+        "Think micronutrients too (iron, magnesium, vitamin D): they matter as much as macros.",
+        "Consistency in calorie intake week after week matters more than one perfect isolated meal.",
+
+        // Hydration
+        "Hydration directly affects performance: drink water regularly throughout the day.",
+        "Drink a big glass of water on waking to offset overnight dehydration.",
+        "Urine color is a good indicator: pale yellow = well hydrated, dark = drink more.",
+        "For intense, prolonged training, think electrolytes in addition to water.",
+        "Hunger is sometimes disguised thirst: drink a glass of water before reflexively snacking.",
+        "Sip before, during, and after effort rather than chugging a large amount at once.",
+        "Coffee and tea count toward total hydration too, contrary to popular belief.",
+        "Keep a water bottle visible on your desk: you drink more when it's within reach.",
+
+        // Recovery & sleep
         "7-9 hours of sleep matters as much as training for recovery.",
-        "Vary your angles of work for more complete muscle development.",
+        "A consistent bedtime routine improves sleep quality more than duration alone.",
+        "Avoid screens 30-60 minutes before bed to fall asleep more easily.",
+        "Full rest days are productive: that's when muscle repairs and grows stronger.",
+        "Light stretching or gentle yoga on off days supports active recovery.",
+        "A hot bath or cold shower after a session can help, depending on personal preference.",
+        "Watch for signs of excess fatigue: performance drop, irritability, disrupted sleep = need for rest.",
+        "Recovery isn't wasted time, it's a full part of training in its own right.",
+        "A short nap (20 min) during the day can offset a slightly short night.",
+        "Massaging or foam rolling tight areas helps reduce soreness.",
+
+        // Mindset, consistency & motivation
         "Track your performances: what gets measured gets improved.",
-        "Rest between sets depends on your goal: strength = longer rest, endurance = shorter rest."
+        "Consistency over months beats intensity over a few weeks.",
+        "Set process goals (e.g., 3 sessions/week) rather than only outcome goals.",
+        "Celebrate small wins: they build long-term motivation.",
+        "One bad session doesn't undo weeks of work: focus on the average, not the moment.",
+        "Lay out your workout gear the night before to cut down on morning excuses.",
+        "Find a training partner or a group: social accountability helps you stick with it.",
+        "Vary your goals (strength, looks, health, performance) to keep motivation alive long-term.",
+        "Accept weaker weeks: work and personal life will inevitably affect your energy.",
+        "Visualize your session before starting it: it improves focus and execution quality.",
+        "The app's consistency calendar is meant to spot trends, not to guilt-trip you over one missed day.",
+        "A goal written down statistically has better odds of being reached than one just thought about.",
+
+        // Injury prevention & mobility
+        "Never push through a sharp joint pain: it's different from ordinary muscle soreness.",
+        "Work on hip and ankle mobility: they often limit squat depth.",
+        "Strengthen the rotator cuff if you do a lot of pressing/pulling to protect your shoulders.",
+        "Increase loads gradually: more than 10% per week raises injury risk.",
+        "Solid core bracing protects the lower back on all loaded standing movements.",
+        "Never ignore a marked strength asymmetry between the two sides of your body over time.",
+        "Dynamic stretches before, static ones after: the safest order for performance and safety.",
+        "A movement-specific warm-up (e.g., bodyweight squats) prepares better than a generic one.",
+        "Watch for fatigue built up over several sessions: it's often that, not one single session, that causes injury.",
+        "Adapt your technique to your body proportions (femur length, mobility) rather than a one-size-fits-all model.",
+
+        // Progress tracking
+        "Weigh yourself under the same conditions (fasted, in the morning) for comparable data.",
+        "Scale weight fluctuates with water and digestion: watch the 2-3 week trend, not a single day.",
+        "Progress photos are often more telling than the number on the scale.",
+        "A stable or shrinking waistline is a good sign even if weight stalls (body recomposition).",
+        "Log your personal records in the app: they're concrete proof of progress on doubtful days.",
+        "Compare yourself to who you were 3 months ago, not to others: everyone's journey differs.",
+        "The skill pentagon helps spot weak points to prioritize.",
+        "Export your report regularly: reviewing past progress is a great motivation boost.",
+
+        // Explosiveness, speed & plyometrics
+        "Explosive movements (jumps, throws) should be trained fresh, never at the end of a tired session.",
+        "Prioritize quality over quantity for plyometrics: a few well-executed jumps beat many tired ones.",
+        "Good landing mechanics matter as much as jump power itself to avoid injury.",
+        "Pure speed work needs full recovery between reps (walk back, not jogging).",
+        "Strengthen calves and Achilles tendons before ramping up plyometric work.",
+        "Starting speed (acceleration) trains differently from top speed (flying sprint): vary the distances.",
+        "Proper ground surface (track, grass) reduces joint impact from repeated explosive work.",
+        "Maximal strength underpins explosiveness: a good program builds both rather than picking one."
     ],
     es: [
+        // Calentamiento y técnica
         "Calienta 10 minutos antes de cada sesión para reducir el riesgo de lesión.",
-        "La hidratación influye directamente en tu rendimiento: bebe agua regularmente.",
-        "La progresión de la carga es más importante que la intensidad bruta.",
-        "Dormir de 7 a 9 horas es tan importante como entrenar para la recuperación.",
+        "Prioriza siempre la técnica sobre la carga: una buena ejecución ligera vence a una mala ejecución pesada.",
+        "Haz 2-3 series de aproximación ligeras antes de tu serie más pesada para preparar articulaciones y sistema nervioso.",
+        "Grábate de vez en cuando durante tus series: a menudo se ven fallos que no se sienten en el momento.",
+        "Controla la fase negativa (bajada) tanto como la subida: ahí es donde se construye el músculo.",
+        "Exhala en el esfuerzo (subida) e inhala en la bajada para estabilizar el tronco.",
+        "Un calentamiento articular (tobillos, caderas, hombros) antes de cargar reduce las compensaciones.",
+        "Nunca te saltes el calentamiento en días de cargas pesadas, aunque tengas prisa.",
+        "Trabaja el rango de movimiento completo en vez de hacer trampa con repeticiones parciales.",
+        "Mantén la espalda neutra en los movimientos de tirón/peso muerto para proteger tu columna.",
+
+        // Fuerza e hipertrofia
+        "La progresión de la carga es más importante que la intensidad bruta para progresar de forma duradera.",
         "Varía los ángulos de trabajo para un desarrollo muscular más completo.",
+        "El descanso entre series depende del objetivo: fuerza = descanso largo (2-4min), hipertrofia = descanso medio (60-90s).",
+        "No cambies de programa cada semana: dale 4-6 semanas a un ciclo para dar sus frutos.",
+        "Trabaja también los movimientos unilaterales para corregir desequilibrios izquierda/derecha.",
+        "La última repetición de una serie debe ser difícil pero técnicamente limpia, no degradada.",
+        "No olvides los ejercicios poliarticulares (sentadilla, peso muerto, press): reclutan más músculo.",
+        "Un volumen de entrenamiento constante vence a un volumen enorme pero irregular a largo plazo.",
+        "Refuerza también los músculos estabilizadores (gemelos, antebrazos, core), a menudo descuidados.",
+        "Cambia el orden de los ejercicios de vez en cuando para no llegar siempre cansado a las mismas zonas.",
+        "La sobrecarga progresiva puede lograrse con más carga, más repeticiones o más series: varía la palanca.",
+        "Una descarga (semana ligera) cada 6-8 semanas ayuda a prevenir el sobreentrenamiento.",
+
+        // Cardio, resistencia y pasos GPS
+        "10.000 pasos al día sigue siendo una buena referencia, pero la constancia importa más que la cifra exacta.",
+        "Alterna ritmos durante tus sesiones de cardio (interválico) para progresar más rápido que a ritmo constante.",
+        "Un cardio ligero los días de descanso activo favorece la recuperación sin añadir fatiga.",
+        "Caminar rápido después de comer ayuda a la digestión y estabiliza la glucemia.",
+        "El seguimiento GPS solo cuenta pasos entre 1,5 y 7 km/h: mantén ese ritmo para un conteo fiable.",
+        "Acostúmbrate a caminar durante tus llamadas telefónicas: los pasos se acumulan sin darte cuenta.",
+        "El cardio de baja intensidad (caminar, bici suave) quema proporcionalmente más grasa.",
+        "Añade una salida larga y lenta a la semana para desarrollar tu resistencia de base.",
+        "No descuides el calentamiento antes de un cardio intenso: los tendones también necesitan preparación.",
+        "El remo y el ski erg trabajan la parte superior del cuerpo: ideal para variar si ya corres mucho.",
+
+        // Nutrición
+        "Apunta a unos 1,6 a 2,2g de proteína por kg de peso corporal si tu objetivo es ganar músculo.",
+        "Reparte tu ingesta de proteína a lo largo del día en vez de en una sola comida grande.",
+        "Los carbohidratos alrededor del entrenamiento (antes/después) optimizan la energía y la recuperación.",
+        "No demonices las grasas: son esenciales para la producción hormonal, apunta al 20-30% de las calorías.",
+        "Un déficit calórico demasiado agresivo ralentiza tu metabolismo y derrite músculo, no solo grasa.",
+        "Prioriza alimentos poco procesados el 80% del tiempo, y disfruta el 20% restante sin culpa.",
+        "La fibra (verduras, legumbres, cereales integrales) mejora la saciedad y la digestión.",
+        "Comer despacio y sin pantallas ayuda a percibir mejor la saciedad.",
+        "Un ligero superávit calórico (+10-15%) basta para ganar músculo sin demasiada grasa.",
+        "Prepara tus comidas con antelación los días ocupados: es la mejor defensa contra los picoteos.",
+        "La fruta entera es preferible a los zumos: más fibra, menos pico de glucemia.",
+        "Un snack proteico antes de dormir puede apoyar la recuperación muscular nocturna.",
+        "La sal no es el enemigo en sí: ajusta tu ingesta a tu sudoración y actividad.",
+        "Piensa también en micronutrientes (hierro, magnesio, vitamina D): importan tanto como los macros.",
+        "La constancia de tu ingesta calórica semana tras semana importa más que una comida perfecta aislada.",
+
+        // Hidratación
+        "La hidratación influye directamente en tu rendimiento: bebe agua regularmente durante el día.",
+        "Bebe un buen vaso de agua al despertar para compensar la deshidratación nocturna.",
+        "El color de tu orina es un buen indicador: amarillo pálido = bien hidratado, oscuro = bebe más.",
+        "En entrenamientos intensos y prolongados, piensa en electrolitos además de agua.",
+        "El hambre a veces es sed disfrazada: bebe un vaso de agua antes de picar por reflejo.",
+        "Bebe un poco antes, durante y después del esfuerzo en vez de una gran cantidad de golpe.",
+        "El café y el té también cuentan en tu hidratación total, al contrario de lo que se suele pensar.",
+        "Mantén una botella de agua visible en tu escritorio: se bebe más cuando está a mano.",
+
+        // Recuperación y sueño
+        "Dormir de 7 a 9 horas es tan importante como entrenar para la recuperación.",
+        "Una rutina de sueño regular mejora la calidad del descanso más que la duración por sí sola.",
+        "Evita las pantallas 30-60 minutos antes de dormir para conciliar el sueño más fácilmente.",
+        "Los días de descanso completo son productivos: ahí es cuando el músculo se repara y se fortalece.",
+        "Los estiramientos suaves o el yoga ligero en días de descanso favorecen la recuperación activa.",
+        "Un baño caliente o una ducha fría al final de la sesión pueden ayudar según tus preferencias.",
+        "Escucha las señales de fatiga excesiva: bajón de rendimiento, irritabilidad, sueño alterado = necesitas descanso.",
+        "La recuperación no es tiempo perdido, es una parte del entrenamiento por derecho propio.",
+        "Una siesta corta (20 min) durante el día puede compensar una noche algo corta.",
+        "Masajear o usar un rodillo de movilidad en zonas tensas ayuda a reducir las agujetas.",
+
+        // Mentalidad, constancia y motivación
         "Anota tus resultados: lo que se mide es más fácil de mejorar.",
-        "El descanso entre series depende del objetivo: fuerza = descanso largo, resistencia = corto."
+        "La constancia durante meses vence a la intensidad durante unas semanas.",
+        "Fíjate objetivos de proceso (ej: 3 sesiones/semana) en vez de solo objetivos de resultado.",
+        "Celebra las pequeñas victorias: construyen la motivación a largo plazo.",
+        "Una mala sesión no deshace semanas de trabajo: concéntrate en el promedio, no en el momento.",
+        "Prepara tu ropa de deporte la noche anterior para reducir las excusas matutinas.",
+        "Busca un compañero de entrenamiento o un grupo: la responsabilidad social ayuda a mantener el ritmo.",
+        "Varía tus objetivos (fuerza, estética, salud, rendimiento) para mantener la motivación intacta.",
+        "Acepta las semanas más flojas: la vida laboral y personal siempre influye en la energía.",
+        "Visualiza tu sesión antes de empezarla: mejora la concentración y la calidad de ejecución.",
+        "El calendario de constancia de la app está para detectar tendencias, no para culpabilizarte por un día fallido.",
+        "Un objetivo escrito tiene estadísticamente más probabilidades de cumplirse que uno solo pensado.",
+
+        // Prevención de lesiones y movilidad
+        "Nunca ignores un dolor articular agudo: es diferente de unas simples agujetas musculares.",
+        "Trabaja la movilidad de caderas y tobillos: a menudo limitan la profundidad de la sentadilla.",
+        "Refuerza el manguito rotador si haces mucho press/tirón para proteger tus hombros.",
+        "Aumenta las cargas de forma gradual: más de un 10% semanal incrementa el riesgo de lesión.",
+        "Un core sólido protege la zona lumbar en todos los movimientos de pie con carga.",
+        "Nunca ignores una asimetría de fuerza marcada entre ambos lados del cuerpo con el tiempo.",
+        "Estiramientos dinámicos antes, estáticos después: el orden más seguro para rendimiento y seguridad.",
+        "Un calentamiento específico del movimiento (ej: sentadillas sin peso) prepara mejor que uno genérico.",
+        "Presta atención a la fatiga acumulada en varias sesiones: suele ser ella, no una sola sesión, la que lesiona.",
+        "Adapta tu técnica según tu morfología (longitud de fémures, movilidad) en vez de un modelo único.",
+
+        // Seguimiento del progreso
+        "Pésate siempre en las mismas condiciones (en ayunas, por la mañana) para datos comparables.",
+        "El peso en la báscula fluctúa con el agua y la digestión: mira la tendencia de 2-3 semanas, no un día aislado.",
+        "Las fotos de progreso suelen ser más reveladoras que la cifra de la báscula.",
+        "Un contorno de cintura estable o en descenso es buena señal aunque el peso se estanque (recomposición corporal).",
+        "Anota tus récords personales en la app: son la prueba concreta de tu progreso en los días de duda.",
+        "Compárate contigo mismo de hace 3 meses, no con los demás: cada camino es diferente.",
+        "El pentágono de habilidades ayuda a detectar los puntos débiles a priorizar.",
+        "Exporta tu balance regularmente: repasar el progreso pasado es un gran impulso de motivación.",
+
+        // Explosividad, velocidad y pliometría
+        "Los movimientos explosivos (saltos, lanzamientos) se trabajan frescos, nunca al final de una sesión cansada.",
+        "Prioriza la calidad sobre la cantidad en pliometría: pocos saltos bien ejecutados valen más que muchos saltos cansados.",
+        "Una buena amortiguación en la recepción es tan importante como la potencia del salto para evitar lesiones.",
+        "El trabajo de velocidad pura necesita recuperación completa entre repeticiones (vuelta caminando, no trotando).",
+        "Refuerza los gemelos y tendones de Aquiles antes de intensificar el trabajo pliométrico.",
+        "La velocidad de salida (aceleración) se trabaja diferente de la velocidad máxima (sprint lanzado): varía las distancias.",
+        "Un suelo adecuado (pista, césped) reduce el impacto articular del trabajo explosivo repetido.",
+        "La fuerza máxima sostiene la explosividad: un buen programa combina ambas en vez de oponerlas."
     ]
 };
 
@@ -2517,6 +3503,25 @@ function initGpsMap() {
         );
     } else {
         setTimeout(() => gpsLeafletMap.invalidateSize(), 200);
+    }
+}
+
+// Partage un résumé du parcours du jour (distance, pas, durée) via le partage
+// natif du téléphone (Web Share API) quand disponible, sinon copie dans le
+// presse-papiers. On ne tente pas de capturer la carte elle-même en image :
+// les tuiles OpenStreetMap sont chargées depuis un serveur externe et ne
+// peuvent pas être rendues fidèlement sur un <canvas> sans un vrai service
+// de capture — le texte reste l'option fiable partout.
+function partagerCarteDuJour() {
+    const distanceKm = (gpsTotalDistance / 1000).toFixed(2);
+    const texte = `🏃 Mon parcours du jour sur Shred\n📏 ${distanceKm} km parcourus\n🚶 ${gpsTotalSteps.toLocaleString('fr-FR')} pas\n📅 ${dateKeyLocale()}`;
+
+    if (navigator.share) {
+        navigator.share({ title: 'Mon parcours du jour — Shred', text: texte }).catch(() => {});
+    } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(texte).then(() => alert('Résumé copié dans le presse-papiers ! Colle-le où tu veux le partager.'));
+    } else {
+        alert(texte);
     }
 }
 
@@ -2844,8 +3849,8 @@ function formatDuration(sec) {
     return h > 0 ? `${h}h ${m}min` : `${m}min`;
 }
 
-function renderMonthlyReport() {
-    const monthLogs = routineLogs.filter(l => isSameMonth(l.date));
+function renderMonthlyReport(fromStr, toStr) {
+    const monthLogs = (fromStr && toStr) ? getLogsInDateRange(fromStr, toStr) : routineLogs.filter(l => isSameMonth(l.date));
     const totalDuration = monthLogs.reduce((sum, l) => sum + l.durationSec, 0);
     let totalVolume = 0, totalSets = 0;
     const bodyCount = {};
@@ -2921,6 +3926,7 @@ function currentMonthRangeStrings() {
 }
 
 // Recalcule le pentagone + points forts/faibles pour la période choisie dans Profil
+// Recalcule le pentagone musculaire pour la période choisie (dates personnalisées)
 function applyProfileDateRange() {
     const fromEl = document.getElementById('profileRangeFrom');
     const toEl = document.getElementById('profileRangeTo');
@@ -2929,6 +3935,192 @@ function applyProfileDateRange() {
     const bodyCount = {};
     logs.forEach(l => l.sets.forEach(s => { bodyCount[s.body] = (bodyCount[s.body] || 0) + 1; }));
     renderMuscleRadar(bodyCount);
+}
+
+// Recalcule pentagone musculaire + calendrier de régularité + bilan de séances
+// pour la période choisie (boutons rapides ou dates personnalisées).
+function appliquerPeriodeBilan() {
+    applyProfileDateRange();
+    const fromEl = document.getElementById('profileRangeFrom');
+    const toEl = document.getElementById('profileRangeTo');
+    if (!fromEl || !toEl || !fromEl.value || !toEl.value) return;
+    renderRegularityCalendarAndBar(fromEl.value, toEl.value);
+    renderMonthlyReport(fromEl.value, toEl.value);
+}
+
+function definirPeriodePreset(preset) {
+    const now = new Date();
+    let from, to;
+    if (preset === 'jour') {
+        from = new Date(now);
+        to = new Date(now);
+    } else if (preset === 'semaine') {
+        const jourSemaine = (now.getDay() + 6) % 7; // lundi = 0
+        from = new Date(now); from.setDate(now.getDate() - jourSemaine);
+        to = new Date(from); to.setDate(from.getDate() + 6);
+    } else if (preset === 'mois') {
+        from = new Date(now.getFullYear(), now.getMonth(), 1);
+        to = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+    } else if (preset === 'annee') {
+        from = new Date(now.getFullYear(), 0, 1);
+        to = new Date(now.getFullYear(), 11, 31);
+    } else {
+        return;
+    }
+    document.getElementById('profileRangeFrom').value = dateKeyLocale(from);
+    document.getElementById('profileRangeTo').value = dateKeyLocale(to);
+    appliquerPeriodeBilan();
+}
+
+// Un jour est "réussi" si les calories consommées sont restées dans une marge
+// de ±15% de l'objectif nutritionnel de ce jour (hypothèse par défaut, la plus
+// directement mesurable avec les données déjà suivies par l'app).
+function estJourReussi(jourData) {
+    if (!jourData.calObjectif || jourData.calObjectif <= 0) return jourData.calConsommees > 0;
+    const ratio = jourData.calConsommees / jourData.calObjectif;
+    return ratio >= 0.85 && ratio <= 1.15;
+}
+
+function renderRegularityCalendarAndBar(fromStr, toStr) {
+    const calendarEl = document.getElementById('regularityCalendar');
+    const barEl = document.getElementById('regularityBar');
+    const statsEl = document.getElementById('regularityStats');
+    if (!calendarEl || !barEl || !statsEl) return;
+
+    const from = new Date(fromStr + 'T00:00:00');
+    const to = new Date(toStr + 'T00:00:00');
+    const todayKey = dateKeyLocale();
+    const jours = [];
+    for (let d = new Date(from); d <= to; d.setDate(d.getDate() + 1)) jours.push(dateKeyLocale(new Date(d)));
+
+    let succes = 0, echecs = 0, sansDonnee = 0;
+    const résultats = jours.map(clé => {
+        const jourData = (clé === todayKey) ? { calConsommees: nutritionConsumed.cal, calObjectif: nutritionGoals.cal } : dailyHistory[clé];
+        if (!jourData || !jourData.calConsommees) { sansDonnee++; return { clé, statut: 'empty' }; }
+        const reussi = estJourReussi(jourData);
+        if (reussi) succes++; else echecs++;
+        return { clé, statut: reussi ? 'success' : 'fail' };
+    });
+
+    if (jours.length <= 31) {
+        calendarEl.style.display = 'grid';
+        const premierJourSemaine = (from.getDay() + 6) % 7;
+        let html = '';
+        for (let i = 0; i < premierJourSemaine; i++) html += `<div class="regularity-day empty"></div>`;
+        résultats.forEach(r => {
+            const jourNum = parseInt(r.clé.split('-')[2], 10);
+            html += `<div class="regularity-day ${r.statut}" title="${r.clé}">${jourNum}</div>`;
+        });
+        calendarEl.innerHTML = html;
+    } else {
+        calendarEl.style.display = 'none';
+        calendarEl.innerHTML = '';
+    }
+
+    const totalAvecDonnee = succes + echecs;
+    if (totalAvecDonnee > 0) {
+        const pctSucces = Math.round((succes / totalAvecDonnee) * 100);
+        barEl.innerHTML = `
+            <div class="regularity-bar-segment success" style="width:${pctSucces}%"></div>
+            <div class="regularity-bar-segment fail" style="width:${100 - pctSucces}%"></div>
+        `;
+        statsEl.innerText = `${succes}/${totalAvecDonnee} jour(s) réussi(s) (${pctSucces}%)${sansDonnee ? ` · ${sansDonnee} jour(s) sans donnée` : ''}`;
+    } else {
+        barEl.innerHTML = '';
+        statsEl.innerText = 'Aucune donnée nutritionnelle sur cette période pour le moment.';
+    }
+}
+
+// Génère une image PNG partageable résumant le bilan de la période choisie
+// (rang, 5 compétences, muscles travaillés, régularité) et déclenche le téléchargement.
+function exporterBilan() {
+    const fromEl = document.getElementById('profileRangeFrom');
+    const toEl = document.getElementById('profileRangeTo');
+    const periode = (fromEl && toEl && fromEl.value && toEl.value) ? `${fromEl.value} → ${toEl.value}` : 'Période actuelle';
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 800;
+    canvas.height = 1000;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#0a0a0a';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = '#00d9ff';
+    ctx.font = 'bold 38px Segoe UI, sans-serif';
+    ctx.fillText('SHRED — Bilan', 40, 60);
+    ctx.fillStyle = '#9a9a9a';
+    ctx.font = '18px Segoe UI, sans-serif';
+    ctx.fillText(periode, 40, 92);
+
+    const rankIndex = Math.min(RANKS.length - 1, Math.floor(((dernierGlobalScore || 0) / 100) * RANKS.length));
+    ctx.fillStyle = '#f2f2f2';
+    ctx.font = 'bold 26px Segoe UI, sans-serif';
+    ctx.fillText(`Rang : ${RANKS[rankIndex] || '—'} (${dernierGlobalScore || 0}%)`, 40, 150);
+
+    // 5 compétences
+    const cats = [['Maîtrise', dernieresMoyennes ? dernieresMoyennes.maitrise : 0, '#00d9ff'],
+                  ['Force', dernieresMoyennes ? dernieresMoyennes.force : 0, '#00ffaa'],
+                  ['Vitesse', dernieresMoyennes ? dernieresMoyennes.vitesse : 0, '#ff007f'],
+                  ['Endurance', dernieresMoyennes ? dernieresMoyennes.endurance : 0, '#ffaa00'],
+                  ['Explosion', dernieresMoyennes ? dernieresMoyennes.explosion : 0, '#9d00ff']];
+    let y = 200;
+    ctx.font = '18px Segoe UI, sans-serif';
+    cats.forEach(([label, val, color]) => {
+        ctx.fillStyle = '#f2f2f2';
+        ctx.fillText(`${label} — ${val}%`, 40, y);
+        ctx.fillStyle = '#1c1c1c';
+        ctx.fillRect(40, y + 8, 720, 14);
+        ctx.fillStyle = color;
+        ctx.fillRect(40, y + 8, 720 * (val / 100), 14);
+        y += 50;
+    });
+
+    // Muscles travaillés (période)
+    y += 20;
+    ctx.fillStyle = '#00ffaa';
+    ctx.font = 'bold 22px Segoe UI, sans-serif';
+    ctx.fillText('Muscles travaillés', 40, y);
+    y += 30;
+    const logs = (fromEl && toEl) ? getLogsInDateRange(fromEl.value, toEl.value) : [];
+    const bodyCount = {};
+    logs.forEach(l => l.sets.forEach(s => { bodyCount[s.body] = (bodyCount[s.body] || 0) + 1; }));
+    const maxCount = Math.max(1, ...Object.values(bodyCount), 0);
+    ctx.font = '16px Segoe UI, sans-serif';
+    Object.entries(bodyCount).sort((a, b) => b[1] - a[1]).forEach(([body, count]) => {
+        ctx.fillStyle = '#f2f2f2';
+        ctx.fillText(`${body} (${count})`, 40, y);
+        ctx.fillStyle = '#1c1c1c';
+        ctx.fillRect(220, y - 12, 540, 12);
+        ctx.fillStyle = '#00d9ff';
+        ctx.fillRect(220, y - 12, 540 * (count / maxCount), 12);
+        y += 28;
+    });
+    if (Object.keys(bodyCount).length === 0) {
+        ctx.fillStyle = '#9a9a9a';
+        ctx.fillText('Aucune séance enregistrée sur cette période.', 40, y);
+        y += 28;
+    }
+
+    // Régularité
+    y += 20;
+    ctx.fillStyle = '#00ffaa';
+    ctx.font = 'bold 22px Segoe UI, sans-serif';
+    ctx.fillText('Régularité nutrition', 40, y);
+    y += 30;
+    const statsTxt = document.getElementById('regularityStats');
+    ctx.fillStyle = '#f2f2f2';
+    ctx.font = '16px Segoe UI, sans-serif';
+    ctx.fillText(statsTxt ? statsTxt.innerText : '—', 40, y);
+
+    canvas.toBlob(blob => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `shred-bilan-${dateKeyLocale()}.png`;
+        a.click();
+        URL.revokeObjectURL(url);
+    });
 }
 
 function renderMuscleRadar(bodyCountArg) {
@@ -3136,6 +4328,8 @@ window.onload = () => {
     if (dateEl) dateEl.valueAsDate = new Date();
 
     initFirebase();
+    initGoogleAuthNative();
+    initLocalNotificationsNative();
     chargerDepuisLocalStorage();
     chargerHistoriqueQuotidien();
     verifierChangementDeJour();

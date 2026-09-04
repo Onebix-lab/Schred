@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0">
-    <title>Système de Rang Élite Natty</title>
+    <title>Système de Rang Shred</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0a0a0a">
 
@@ -11,9 +11,11 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Élite Natty">
+    <meta name="apple-mobile-web-app-title" content="Shred">
     <meta name="format-detection" content="telephone=no">
     <link rel="apple-touch-icon" href="https://via.placeholder.com/192">
+    <!-- Connexion Google (fallback web / initialisation du plugin natif) -->
+    <meta name="google-signin-client_id" content="953699005517-mhb8fonnksr8kj1hj3b56oe8kqefu4k7.apps.googleusercontent.com">
 
     <!-- CDNs -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -43,7 +45,7 @@
 
         <!-- Authentification -->
         <div class="auth-section">
-            <div id="authStatus" class="auth-status">☁️ Mode hors-ligne (Stockage Local)</div>
+            <div id="authStatus" class="auth-status">⏳ Vérification du compte cloud...</div>
             <div id="authForm" class="auth-form">
                 <input type="email" id="authEmail" placeholder="Email">
                 <input type="password" id="authPassword" placeholder="Mot de passe">
@@ -99,16 +101,16 @@
 
         <!-- Navigation -->
         <div class="sidebar-group">
-            <label for="tabSelect" data-i18n="nav_label">📌 Navigation :</label>
-            <select id="tabSelect" onchange="switchTabFromSelect(this.value)">
-                <option value="homeTab" data-i18n="tab_home">🏠 Accueil</option>
-                <option value="evalTab" data-i18n="tab_eval">⚡ Évaluation</option>
-                <option value="profileTab" data-i18n="tab_profile">👤 Profil & Suivi</option>
-                <option value="nutritionTab" data-i18n="tab_nutrition">🍎 Nutrition & Énergie</option>
-                <option value="routineTab" data-i18n="tab_routine">📋 Routine</option>
-                <option value="communityTab" data-i18n="tab_community">🤝 Communauté</option>
-                <option value="leaderboardTab" data-i18n="tab_leaderboard">🏆 Classement En Ligne</option>
-            </select>
+            <label data-i18n="nav_label">📌 Navigation</label>
+            <nav class="sidebar-nav-list" id="sidebarNavList">
+                <button class="sidebar-nav-btn" data-tab="homeTab" data-i18n="tab_home" onclick="switchTabFromSelect('homeTab')">🏠 Accueil</button>
+                <button class="sidebar-nav-btn active" data-tab="evalTab" data-i18n="tab_eval" onclick="switchTabFromSelect('evalTab')">⚡ Évaluation</button>
+                <button class="sidebar-nav-btn" data-tab="profileTab" data-i18n="tab_profile" onclick="switchTabFromSelect('profileTab')">👤 Profil & Suivi</button>
+                <button class="sidebar-nav-btn" data-tab="nutritionTab" data-i18n="tab_nutrition" onclick="switchTabFromSelect('nutritionTab')">🍎 Nutrition & Énergie</button>
+                <button class="sidebar-nav-btn" data-tab="routineTab" data-i18n="tab_routine" onclick="switchTabFromSelect('routineTab')">📋 Routine</button>
+                <button class="sidebar-nav-btn" data-tab="communityTab" data-i18n="tab_community" onclick="switchTabFromSelect('communityTab')">🤝 Communauté</button>
+                <button class="sidebar-nav-btn" data-tab="leaderboardTab" data-i18n="tab_leaderboard" onclick="switchTabFromSelect('leaderboardTab')">🏆 Classement En Ligne</button>
+            </nav>
         </div>
     </aside>
 
@@ -316,16 +318,39 @@
             </div>
 
             <div class="panel">
-                <h2 data-i18n="report_muscle_pentagon">Pentagone Musculaire</h2>
-                <p style="color: #9a9a9a; font-size: 0.85rem; margin-top: -5px;">Répartition des groupes musculaires travaillés sur la période choisie, calculée à partir de vos séances enregistrées dans l'onglet Routine.</p>
+                <h2>📅 Régularité & Bilan</h2>
+                <p style="color: #9a9a9a; font-size: 0.85rem; margin-top: -5px;">
+                    Un jour est marqué <strong style="color:#4ade80;">réussi</strong> si tes calories consommées sont restées dans une marge raisonnable (±15%) de ton objectif nutritionnel de ce jour-là.
+                </p>
+
+                <div class="period-preset-row">
+                    <button class="action-btn small" onclick="definirPeriodePreset('jour')">Jour</button>
+                    <button class="action-btn small" onclick="definirPeriodePreset('semaine')">Semaine</button>
+                    <button class="action-btn small" onclick="definirPeriodePreset('mois')">Mois</button>
+                    <button class="action-btn small" onclick="definirPeriodePreset('annee')">Année</button>
+                </div>
 
                 <div class="grid-3">
                     <div class="input-group"><label>Du</label><input type="date" id="profileRangeFrom"></div>
                     <div class="input-group"><label>Au</label><input type="date" id="profileRangeTo"></div>
                     <div class="input-group" style="display:flex; align-items:flex-end;">
-                        <button class="action-btn small" style="width:100%;" onclick="applyProfileDateRange()">🔄 Recalculer</button>
+                        <button class="action-btn small" style="width:100%;" onclick="appliquerPeriodeBilan()">🔄 Recalculer</button>
                     </div>
                 </div>
+
+                <div id="regularityCalendar" class="regularity-calendar"></div>
+
+                <div class="regularity-bar-wrap">
+                    <div class="regularity-bar" id="regularityBar"></div>
+                </div>
+                <p id="regularityStats" class="empty-note" style="text-align:center;"></p>
+
+                <button class="action-btn" onclick="exporterBilan()" style="margin-top: 10px;">📤 Exporter le bilan (image)</button>
+            </div>
+
+            <div class="panel">
+                <h2 data-i18n="report_muscle_pentagon">Pentagone Musculaire</h2>
+                <p style="color: #9a9a9a; font-size: 0.85rem; margin-top: -5px;">Répartition des groupes musculaires travaillés sur la période choisie ci-dessus, calculée à partir de vos séances enregistrées dans l'onglet Routine.</p>
 
                 <div class="chart-container radar-hud">
                     <canvas id="muscleRadarChart"></canvas>
@@ -453,6 +478,7 @@
                 </div>
                 <div id="steps-victory" class="victory-text">🎉 OBJECTIF 10 000 PAS ATTEINT ! 🎉</div>
 
+                <button class="action-btn" onclick="ajouterPasAuBilanCalorique()" style="margin-top: 12px; border-color: var(--neon-green); color: var(--neon-green);">🔥 Ajouter mes pas au bilan calorique</button>
                 <button class="action-btn" onclick="resetStepsGPS()" style="margin-top: 12px; border-color: #ff5555; color: #ff5555;">🔄 Réinitialiser le compteur</button>
 
                 <div class="doctor-badge" style="margin-top: 12px; font-size: 0.75rem;">
@@ -462,8 +488,7 @@
                     📱 <strong>Important :</strong> gardez l'app ouverte (au premier plan ou en multitâche récent) pendant le suivi. Sur iOS et Android, le navigateur/PWA <strong>coupe le GPS quand l'app est totalement fermée</strong> — c'est une limite du système, pas de l'application. L'app tente d'empêcher l'écran de se verrouiller (Wake Lock) et sauvegarde votre progression en continu pour ne rien perdre. Pour un suivi GPS garanti même app fermée, une version installée nativement (via Capacitor) serait nécessaire.
                 </div>
 
-                <h3 class="category-title" data-i18n="map_title">🗺️ Carte de Suivi GPS</h3>
-                <div id="gpsMap" class="gps-map"></div>
+                <p style="color: #9a9a9a; font-size: 0.8rem; margin-top: 10px;">🗺️ La carte de ton parcours du jour a déménagé dans l'onglet <strong>Routine</strong>, à côté de tes séances.</p>
 
                 <h3 class="category-title" data-i18n="health_sync_title">🔗 Synchronisation Santé</h3>
                 <p style="color: #9a9a9a; font-size: 0.85rem; margin-top: -5px;" data-i18n="health_connect_note">Connectez une application de santé externe pour importer vos données automatiquement.</p>
@@ -512,6 +537,19 @@
                 </div>
 
                 <h3 class="category-title">🍎 Ajouter un Aliment</h3>
+
+                <div class="input-group food-search-group">
+                    <label>🔍 Rechercher un aliment (base de données réelle, des millions de produits)</label>
+                    <input type="text" id="foodSearchInput" placeholder="ex : yaourt nature, poulet rôti, riz basmati..." oninput="onFoodSearchInput()" autocomplete="off">
+                    <div id="foodSearchResults" class="food-search-results"></div>
+                    <div id="foodSearchStatus" class="food-search-status"></div>
+                </div>
+
+                <div class="input-group" id="foodPortionGroup" style="display:none;">
+                    <label>Portion sélectionnée (grammes)</label>
+                    <input type="number" id="food-portion-g" value="100" min="1" oninput="recalculerPortionAliment()">
+                </div>
+
                 <div class="input-group">
                     <label>Nom</label>
                     <input type="text" id="food-nom" placeholder="ex : Poulet + Riz">
@@ -657,17 +695,24 @@
 
 <div id="routineTab" class="tab-content">
     <div class="panel">
+        <h2 data-i18n="map_title">🗺️ Carte du Jour</h2>
+        <p style="color: #9a9a9a; font-size: 0.85rem;">Ton parcours GPS du jour (démarré depuis l'onglet Nutrition). Partage-le pour montrer ta séance à tes potes.</p>
+        <div id="gpsMap" class="gps-map"></div>
+        <button class="action-btn" onclick="partagerCarteDuJour()" style="margin-top: 10px;">📤 Partager ma carte du jour</button>
+    </div>
+
+    <div class="panel">
         <h2 data-i18n="routine_title">🏋️ Bibliothèque d'Exercices</h2>
         <p style="color: #9a9a9a; font-size: 0.85rem;">Filtrez, cherchez et ajoutez des exercices à une routine, ou journalisez directement une série pendant une séance en cours.</p>
         <div class="filter-container grid-3">
             <div class="input-group">
                 <label data-i18n="filter_skill">🎯 Compétence</label>
                 <select id="skill-filter" onchange="filterExercises()">
-                    <option value="force">🏋️ Force (100 exos)</option>
-                    <option value="maitrise">🎯 Maîtrise (20 exos)</option>
-                    <option value="vitesse">⚡ Vitesse (20 exos)</option>
-                    <option value="endurance">🫀 Endurance (20 exos)</option>
-                    <option value="explosion">💥 Explosion (20 exos)</option>
+                    <option value="force">🏋️ Force (250 exos)</option>
+                    <option value="maitrise">🎯 Maîtrise (40 exos)</option>
+                    <option value="vitesse">⚡ Vitesse (30 exos)</option>
+                    <option value="endurance">🫀 Endurance (30 exos)</option>
+                    <option value="explosion">💥 Explosion (30 exos)</option>
                 </select>
             </div>
             <div class="input-group">
@@ -884,6 +929,7 @@
             <div class="call-controls">
                 <button class="call-control-btn" id="toggleMuteBtn" onclick="toggleMute()">🎤</button>
                 <button class="call-control-btn" id="toggleCamBtn" onclick="toggleCam()">🎥</button>
+                <button class="call-control-btn" id="toggleScreenShareBtn" onclick="toggleScreenShare()" title="Partager l'écran">🖥️</button>
                 <button class="call-control-btn hangup" onclick="raccrocher()">📴</button>
             </div>
         </div>
@@ -891,31 +937,6 @@
 </div>
 
     </main>
-
-    <!-- Barre de navigation mobile (iOS / Android) -->
-    <nav class="mobile-tabbar" id="mobileTabbar">
-        <button class="mobile-tab-btn" data-tab="homeTab" onclick="switchTabFromBottomNav('homeTab')">
-            <span class="mtb-icon">🏠</span><span class="mtb-label">Accueil</span>
-        </button>
-        <button class="mobile-tab-btn active" data-tab="evalTab" onclick="switchTabFromBottomNav('evalTab')">
-            <span class="mtb-icon">⚡</span><span class="mtb-label">Éval</span>
-        </button>
-        <button class="mobile-tab-btn" data-tab="profileTab" onclick="switchTabFromBottomNav('profileTab')">
-            <span class="mtb-icon">👤</span><span class="mtb-label">Profil</span>
-        </button>
-        <button class="mobile-tab-btn" data-tab="nutritionTab" onclick="switchTabFromBottomNav('nutritionTab')">
-            <span class="mtb-icon">🍎</span><span class="mtb-label">Nutrition</span>
-        </button>
-        <button class="mobile-tab-btn" data-tab="routineTab" onclick="switchTabFromBottomNav('routineTab')">
-            <span class="mtb-icon">📋</span><span class="mtb-label">Routine</span>
-        </button>
-        <button class="mobile-tab-btn" data-tab="communityTab" onclick="switchTabFromBottomNav('communityTab')">
-            <span class="mtb-icon">🤝</span><span class="mtb-label">Groupe</span>
-        </button>
-        <button class="mobile-tab-btn" data-tab="leaderboardTab" onclick="switchTabFromBottomNav('leaderboardTab')">
-            <span class="mtb-icon">🏆</span><span class="mtb-label">Classmt</span>
-        </button>
-    </nav>
 
     <script src="app.js"></script>
 </body>
